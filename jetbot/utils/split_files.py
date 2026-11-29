@@ -1,14 +1,20 @@
 import os
 import random
 import shutil
+import stat
 from pathlib import Path
 
+def remove_readonly(func, path, exc_info):
+    # 移除唯讀屬性，並重新執行刪除動作
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
 
 def dataset_splitter(src_dir, dest_dir, test_ratio=0.1):
     src = Path(src_dir)
     dest = Path(dest_dir)
     if os.path.isdir(dest):
-        shutil.rmtree(dest)
+        shutil.rmtree(dest, onexc=remove_readonly)
+    os.makedirs(dest, exist_ok=True)
     # 1. 撈出所有圖片檔案（支援 jpg, jpeg, png 等常見格式）
     valid_extensions = {'.jpg', '.jpeg', '.png', '.bmp', '.webp'}
     files = [f for f in src.iterdir() if f.is_file() and f.suffix.lower() in valid_extensions]
