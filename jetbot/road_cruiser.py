@@ -153,7 +153,7 @@ class RoadCruiser(HasTraits):
         self.load_road_cruiser()
         if self.is_loaded:
             print("start running!")
-            self.enable_rc_exec = TrueS
+            self.enable_rc_exec = True
             self.capturer.observe(self.execute_rc, names='value')
         else:
             print("The model can not be loaded, start stopping!")
