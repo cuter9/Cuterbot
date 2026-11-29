@@ -1,6 +1,7 @@
 import os
 import random
 import shutil
+import stat
 from pathlib import Path
 
 
@@ -8,6 +9,7 @@ def dataset_splitter(src_dir, dest_dir, test_ratio=0.1):
     src = Path(src_dir)
     dest = Path(dest_dir)
     if os.path.isdir(dest):
+        os.chmod(dest, stat.S_IWRITE)
         shutil.rmtree(dest)
     # 1. 撈出所有圖片檔案（支援 jpg, jpeg, png 等常見格式）
     valid_extensions = {'.jpg', '.jpeg', '.png', '.bmp', '.webp'}
