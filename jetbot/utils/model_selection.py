@@ -335,17 +335,14 @@ def load_model(pth_model_name="resnet18", pretrained=True):
 
     elif pth_model_name == 'vgg11':  # VGGNet
         model_type = "VggNet"
-        model_type = "MobileNet"
         #
 
     elif 'efficientnet' in pth_model_name:  # ResNet
         model_type = "EfficientNet"
-        model_type = "MobileNet"
         #
 
     elif pth_model_name == 'inception_v3':  # Inception_v3
         model_type = "InceptionNet"
-        model_type = "MobileNet"
         #
 
     elif pth_model_name == 'googlenet':  # Inception_v3
@@ -362,17 +359,14 @@ def load_model(pth_model_name="resnet18", pretrained=True):
 
     elif "densenet" in pth_model_name:  # densenet121, densenet161, densenet169, densenet201
         model_type = "DenseNet"
-        model_type = "MobileNet"
         #
 
     elif "shufflenet_v2" in pth_model_name:  # shufflenet_v2_x1_0 or shufflenet_v2_x0_5
         model_type = "ShuffleNet"
-        model_type = "MobileNet"
         #
 
     elif "mnasnet" in pth_model_name:  # mnasnet1_0 or mnasnet0_5
         model_type = "MnasNet"
-        model_type = "MobileNet"
         #
 
     elif "vit" in pth_model_name:  #  vit_b_16,  vit_b_32, vit_l_16, vit_l_32, vit_h_14
@@ -381,7 +375,6 @@ def load_model(pth_model_name="resnet18", pretrained=True):
         # vit model is not available for jetson nano run in a torch vision version < 0.12
         model_type = "ViTNet"
         # enter the code to convert pytorch 'vit' model so that can be used in Jetbot application.
-        model_type = "MobileNet"
         #
 
     return model, model_type, preprocess
