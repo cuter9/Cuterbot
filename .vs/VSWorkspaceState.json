@@ -1,0 +1,18 @@
+{
+  "OutputFoldersPerTargetSystem": {
+    "Local Machine": [
+      "out\\build\\x64-Debug",
+      "out\\install\\x64-Debug"
+    ]
+  },
+  "ExpandedNodes": [
+    "",
+    "\\.venv",
+    "\\jetbot",
+    "\\notebooks",
+    "\\notebooks\\road_following",
+    "\\notebooks\\teleoperation"
+  ],
+  "SelectedNode": "\\notebooks\\road_following\\train_model_PC.ipynb",
+  "PreviewInSolutionExplorer": false
+}

@@ -1,0 +1,92 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.1"
+					},
+					"projectIndex" : 0,
+					"source" : "."
+				},
+				{
+					"build" : "jetbot",
+					"childIndexes" : 
+					[
+						2
+					],
+					"jsonFile" : "directory-jetbot-Debug-0e2949e8e9669b8a83d0.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.1"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "jetbot"
+				},
+				{
+					"build" : "jetbot/ssd_tensorrt",
+					"jsonFile" : "directory-jetbot.ssd_tensorrt-Debug-54e9bdecb8c5cae29b42.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.1"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "jetbot/ssd_tensorrt",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2
+					],
+					"name" : "ssd_tensorrt",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 2,
+					"id" : "ssd_tensorrt::@427fef6760e59896be52",
+					"jsonFile" : "target-ssd_tensorrt-Debug-47b61d7274c25b474c8c.json",
+					"name" : "ssd_tensorrt",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "F:/Courses/Course_Demos/NTUC/AI_Lecture_Demos/Cuterbot/out/build/x64-Debug",
+		"source" : "F:/Courses/Course_Demos/NTUC/AI_Lecture_Demos/Cuterbot"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 8
+	}
+}
