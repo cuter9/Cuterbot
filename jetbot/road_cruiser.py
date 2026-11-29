@@ -153,6 +153,7 @@ class RoadCruiser(HasTraits):
         self.load_road_cruiser()
         if self.is_loaded:
             print("start running!")
+            self.enable_rc_exec = TrueS
             self.capturer.observe(self.execute_rc, names='value')
         else:
             print("The model can not be loaded, start stopping!")
@@ -160,6 +161,7 @@ class RoadCruiser(HasTraits):
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
+        self.enable_rc_exec = False
         print("start stopping!")
         # self.camera.unobserve(self.execute, names='value')
         self.capturer.unobserve_all()
