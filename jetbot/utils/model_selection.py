@@ -375,7 +375,6 @@ def load_model(pth_model_name="resnet18", pretrained=True):
         # vit model is not available for jetson nano run in a torch vision version < 0.12
         model_type = "ViTNet"
         # enter the code to convert pytorch 'vit' model so that can be used in Jetbot application.
-        model_type = "MobileNet"
         #
 
     return model, model_type, preprocess
