@@ -21,6 +21,7 @@ class GstCamera(object):
         self.mainloop = GObject.MainLoop()
         
         print(sensor_mode)
+        """
         GST_STRING = 'nvarguscamerasrc sensor-mode={sensor_mode} '\
             '! video/x-raw(memory:NVMM), width={capture_width}, height={capture_height}, format=(string)NV12, framerate=(fraction){fps}/1 !'\
             ' nvvidconv '\
@@ -35,6 +36,12 @@ class GstCamera(object):
             capture_width=capture_width,
             capture_height=capture_height
         )
+        """
+        GST_STRING = f'nvarguscamerasrc sensor-mode={sensor_mode} ! '\
+                     f'video/x-raw(memory:NVMM), width={capture_width}, height={capture_height}, format=(string)NV12, framerate=(fraction){fps}/1 ! '\
+                     f'nvvidconv ! video/x-raw, width=(int){width}, height=(int){height}, format=(string)BGRx ! videoconvert ! '\
+                     f'video/x-raw, format=(string)BGR ! appsink name=sink'
+
         print(GST_STRING)
         
         self.pipeline = Gst.parse_launch(GST_STRING)
