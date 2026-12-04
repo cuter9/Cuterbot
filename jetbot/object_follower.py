@@ -167,8 +167,16 @@ class ObjectFollower(ObjectDetector):
     def execute_of(self, change):
         if not self.enable_of_exec:
             return
-        # print("start execution !")
+
         start_time = time.time()
+        self.execute(change)
+        end_time = time.time()
+        self.execution_time_of.append(end_time - start_time)
+
+        if not self.is_detected:
+            self.robot.left(0.3)       # turn left around to find an object
+
+    def execute(self, change):
 
         self.current_image = change['new']
 
@@ -176,8 +184,7 @@ class ObjectFollower(ObjectDetector):
         # ** execute collision model to determine if blocked
         # turn left if blocked
         if self.blocked > 0.5:
-            #      # robot.left(0.3)
-            self.robot.left(0.05)
+            self.robot.left(0.3)
             self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
                                                      (self.width_display, self.height_display),
                                                      interpolation=cv2.INTER_LINEAR))
@@ -233,11 +240,6 @@ class ObjectFollower(ObjectDetector):
             max(min(float(self.speed_of + self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0),
             max(min(float(self.speed_of - self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0)
         )
-
-        end_time = time.time()
-        # self.execution_time.append(end_time - start_time + self.capturer.cap_time)
-        self.execution_time_of.append(end_time - start_time)
-        # self.fps.append(1/(end_time - start_time))
 
         self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
                                                  (self.width_display, self.height_display),
