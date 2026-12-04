@@ -151,8 +151,7 @@ class ObjectFollower(ObjectDetector):
                 #    self.closest_object = det
                 if self.closest_object is None:
                      self.closest_object = det
-                elif norm(object_center_detection(self.closest_object)) < norm(
-                        object_center_detection(self.closest_object)):
+                elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
                     self.closest_object = det
             print(self.closest_object['bbox'])
 
