@@ -16,8 +16,9 @@ Gst.init(None)
 
 class GstCamera(object):
     
-    def __init__(self, sensor_mode=0, width=224, height=224, fps=21, capture_width=816, capture_height=616):
-        
+    # def __init__(self, sensor_mode=0, width=224, height=224, fps=21, capture_width=816, capture_height=616):
+    def __init__(self, sensor_id=0, sensor_mode=3, fps=30, capture_width=640, capture_height=640):
+
         self.mainloop = GObject.MainLoop()
         
         print(sensor_mode)
@@ -37,10 +38,9 @@ class GstCamera(object):
             capture_height=capture_height
         )
         """
-        GST_STRING = f'nvarguscamerasrc sensor-mode={sensor_mode} ! '\
-                     f'video/x-raw(memory:NVMM), width={capture_width}, height={capture_height}, format=(string)NV12, framerate=(fraction){fps}/1 ! '\
-                     f'nvvidconv ! video/x-raw, width=(int){width}, height=(int){height}, format=(string)BGRx ! videoconvert ! '\
-                     f'video/x-raw, format=(string)BGR ! appsink name=sink'
+        GST_STRING = f'nvarguscamerasrc sensor_id={sensor_id} sensor_mode={sensor_mode}  ! nvvidconv flip-method=0 ! '\
+                     f'video/x-raw, width={capture_width}, height={capture_height}, format=(string)BGRx ! videoconvert ! '\
+                     f'appsink name=sink'
 
         print(GST_STRING)
         
@@ -109,12 +109,13 @@ if __name__ == '__main__':
     
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=1807)
-    parser.add_argument('--sensor_mode', type=int, default=0)
-    parser.add_argument('--width', type=int, default=224)
-    parser.add_argument('--height', type=int, default=224)
-    parser.add_argument('--fps', type=int, default=21)
-    parser.add_argument('--capture_width', type=int, default=816)
-    parser.add_argument('--capture_height', type=int, default=616)
+    parser.add_argument('--sensor_id', type=int, default=0)
+    parser.add_argument('--sensor_mode', type=int, default=3)
+    # parser.add_argument('--width', type=int, default=224)
+    # parser.add_argument('--height', type=int, default=224)
+    parser.add_argument('--fps', type=int, default=30)
+    parser.add_argument('--capture_width', type=int, default=640)
+    parser.add_argument('--capture_height', type=int, default=640)
     args = parser.parse_args()
     
         
@@ -126,9 +127,9 @@ if __name__ == '__main__':
 
     camera = GstCamera(
         sensor_mode=args.sensor_mode,
-        width=args.width,
-        height=args.height,
-        fps=args.fps,
+        # width=args.width,
+        # height=args.height,
+        # fps=args.fps,
         capture_width=args.capture_width,
         capture_height=args.capture_height
     )
