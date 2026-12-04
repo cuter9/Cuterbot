@@ -167,8 +167,20 @@ class ObjectFollower(ObjectDetector):
     def execute_of(self, change):
         if not self.enable_of_exec:
             return
-        # print("start execution !")
+
         start_time = time.time()
+        self.execute(change)
+        end_time = time.time()
+        self.execution_time_of.append(end_time - start_time)
+
+        if not self.is_detected:
+            self.robot.left(0.05)       # turn left around to find an object
+
+    def execute(self, change):
+        # if not self.enable_of_exec:
+        #    return
+        # print("start execution !")
+        # start_time = time.time()
 
         self.current_image = change['new']
 
@@ -197,7 +209,7 @@ class ObjectFollower(ObjectDetector):
         # select detections that match selected class label and
         # get detection closest to center of field of view and draw it
         if self.closest_object is not None:
-            self.is_detected = False
+            self.is_detected = True
             bbox = self.closest_object['bbox']
             cv2.rectangle(self.current_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
                            (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (0, 255, 0), 5)
@@ -234,9 +246,9 @@ class ObjectFollower(ObjectDetector):
             max(min(float(self.speed_of - self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0)
         )
 
-        end_time = time.time()
+        # end_time = time.time()
         # self.execution_time.append(end_time - start_time + self.capturer.cap_time)
-        self.execution_time_of.append(end_time - start_time)
+        # self.execution_time_of.append(end_time - start_time)
         # self.fps.append(1/(end_time - start_time))
 
         self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
@@ -257,7 +269,6 @@ class ObjectFollower(ObjectDetector):
         # plot execution time of object follower model processing
         model_name = "object follower model"
         model_name_str = self.follower_model.split('/')[-1].split('.')[0]
-        print(f'OF execution time: {self.execution_time_of}')
         plot_exec_time(self.execution_time_of[1:], model_name, model_name_str)
         # plot_exec_time(self.execution_time[1:], self.fps[1:], model_name, self.follower_model.split('.')[0])
         # plt.show()
