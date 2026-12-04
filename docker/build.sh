@@ -17,7 +17,7 @@ else
 fi
 
 # shellcheck disable=SC2129
-echo -e "\n\e[48;5;172m Building jetbo image! \e[0m"
+echo -e "\n\e[48;5;172m Building jetbot image! \e[0m"
 cd jetbot && ./build.sh && cd .. >> "$LOG_FILE"
 # cd models && ./build.sh && cd .. >> $LOG_FILE
 
