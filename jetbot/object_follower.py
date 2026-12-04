@@ -257,6 +257,7 @@ class ObjectFollower(ObjectDetector):
         # plot execution time of object follower model processing
         model_name = "object follower model"
         model_name_str = self.follower_model.split('/')[-1].split('.')[0]
+        print(f'OF execution time: {self.execution_time_of}')
         plot_exec_time(self.execution_time_of[1:], model_name, model_name_str)
         # plot_exec_time(self.execution_time[1:], self.fps[1:], model_name, self.follower_model.split('.')[0])
         # plt.show()
