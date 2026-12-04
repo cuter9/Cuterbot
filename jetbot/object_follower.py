@@ -151,8 +151,8 @@ class ObjectFollower(ObjectDetector):
                 #    self.closest_object = det
                 if self.closest_object is None:
                      self.closest_object = det
-                elif norm(object_center_detection(self.closest_object)) < norm(
-                        object_center_detection(self.closest_object)):
+                # elif norm(object_center_detection(self.closest_object)) < norm(
+                elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
                     self.closest_object = det
             print(self.closest_object['bbox'])
 
@@ -177,10 +177,6 @@ class ObjectFollower(ObjectDetector):
             self.robot.left(0.3)       # turn left around to find an object
 
     def execute(self, change):
-        # if not self.enable_of_exec:
-        #    return
-        # print("start execution !")
-        # start_time = time.time()
 
         self.current_image = change['new']
 
@@ -188,7 +184,6 @@ class ObjectFollower(ObjectDetector):
         # ** execute collision model to determine if blocked
         # turn left if blocked
         if self.blocked > 0.5:
-            #      # robot.left(0.3)
             self.robot.left(0.3)
             self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
                                                      (self.width_display, self.height_display),
@@ -223,7 +218,7 @@ class ObjectFollower(ObjectDetector):
             self.mean_view_prev_of = self.mean_view_of
             self.e_view_prev_of = self.e_view_of
 
-        # otherwise go forward or turn arround if no target detected
+        # otherwise go forward or turn around if no target detected
         else:
             if self.ob_detect_count <= 0:
                 # self.robot.forward(float(self.speed_gain_of))
@@ -245,11 +240,6 @@ class ObjectFollower(ObjectDetector):
             max(min(float(self.speed_of + self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0),
             max(min(float(self.speed_of - self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0)
         )
-
-        # end_time = time.time()
-        # self.execution_time.append(end_time - start_time + self.capturer.cap_time)
-        # self.execution_time_of.append(end_time - start_time)
-        # self.fps.append(1/(end_time - start_time))
 
         self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
                                                  (self.width_display, self.height_display),
