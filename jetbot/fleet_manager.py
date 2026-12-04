@@ -104,7 +104,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.speed_fm = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
             self.enable_rc_exec = True
         else:
-            self.enable_rc_exec =False
+            self.enable_rc_exec = False
 
     def start_fm(self):
         self.load_object_detector()  # load object detector function in object follower module
@@ -196,9 +196,9 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         # self.road_cruiser.stop_cruising(change)
         # plot execution time of road cruiser model processing
-        cruiser_model_name = "road cruiser model"
-        cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
-        plot_exec_time(self.execution_time_rc[1:], cruiser_model_name, cruiser_model_str)
+        # cruiser_model_name = "road cruiser model"
+        # cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
+        # plot_exec_time(self.execution_time_rc[1:], cruiser_model_name, cruiser_model_str)
 
         # plot execution time of fleet controller model processing
         follower_model_name = "fleet controller model"
