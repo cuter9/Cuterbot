@@ -176,7 +176,6 @@ class ObjectFollower(ObjectDetector):
             self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
 
     def execute(self, change):
-
         self.current_image = change['new']
 
         # print(image)
