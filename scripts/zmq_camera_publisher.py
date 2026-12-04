@@ -126,6 +126,7 @@ if __name__ == '__main__':
     socket.bind(f"tcp://*:{args.port}")
 
     camera = GstCamera(
+        sensor_id=args.sensor_id,
         sensor_mode=args.sensor_mode,
         # width=args.width,
         # height=args.height,
