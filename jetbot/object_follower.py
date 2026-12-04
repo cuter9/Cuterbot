@@ -174,7 +174,7 @@ class ObjectFollower(ObjectDetector):
         self.execution_time_of.append(end_time - start_time)
 
         if not self.is_detected:
-            self.robot.left(0.05)       # turn left around to find an object
+            self.robot.left(0.3)       # turn left around to find an object
 
     def execute(self, change):
         # if not self.enable_of_exec:
@@ -189,7 +189,7 @@ class ObjectFollower(ObjectDetector):
         # turn left if blocked
         if self.blocked > 0.5:
             #      # robot.left(0.3)
-            self.robot.left(0.05)
+            self.robot.left(0.3)
             self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
                                                      (self.width_display, self.height_display),
                                                      interpolation=cv2.INTER_LINEAR))
