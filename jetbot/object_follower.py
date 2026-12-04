@@ -204,7 +204,7 @@ class ObjectFollower(ObjectDetector):
         # select detections that match selected class label and
         # get detection closest to center of field of view and draw it
         if self.closest_object is not None:
-            self.is_detected = False
+            self.is_detected = True
             bbox = self.closest_object['bbox']
             cv2.rectangle(self.current_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
                            (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (0, 255, 0), 5)
