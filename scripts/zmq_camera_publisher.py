@@ -121,7 +121,8 @@ if __name__ == '__main__':
     context = zmq.Context()
     socket = context.socket(zmq.PUB)
 #     socket.setsockopt(zmq.CONFLATE, 1)  # latest 1 message
-    socket.bind("tcp://*:%d" % args.port)
+    # socket.bind("tcp://*:%d" % args.port)
+    socket.bind(f"tcp://*:{args.port}")
 
     camera = GstCamera(
         sensor_mode=args.sensor_mode,
