@@ -44,7 +44,7 @@ Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資�
         """
         GST_STRING = f'nvarguscamerasrc sensor_id={sensor_id} sensor_mode={sensor_mode} ! nvvidconv flip-method=0 ! '\
                      f'video/x-raw, width=(int){capture_width}, height=(int){capture_height}, format=(string)BGRx ! videoconvert ! '\
-                     f'video/x-raw, format=(string)BGR ! appsink name=sink emit-signals=True max-buffers=1 drop=True'
+                     f'appsink name=sink emit-signals=True max-buffers=1 drop=True'
 
         print(GST_STRING)
         
@@ -91,12 +91,11 @@ Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資�
         (result, mapinfo) = buf.map(Gst.MapFlags.READ)
         if result:
             try:
+                bgra = np.ndarray(shape=(height, width, 4), buffer=mapinfo.data, dtype=np.uint8)
+                image = np.ascontiguousarray(bgra[:, :, :3])
+
                 # 直接從 mapinfo 建立陣列並 copy，避免離開函式後記憶體失效
-                image = np.ndarray(
-                    shape=(height, width, 3),
-                    buffer=mapinfo.data,
-                    dtype=np.uint8
-                ).copy()
+                # image = np.ndarray(shape=(height, width, 3), buffer=mapinfo.data, dtype=np.uint8).copy()
 
                 for cb in self._on_image_callbacks:
                     cb(image)
