@@ -51,8 +51,9 @@ Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資�
         self.pipeline = Gst.parse_launch(GST_STRING)
         
         appsink = self.pipeline.get_by_name('sink')
-        # appsink.set_property('emit-signals', True)
-        # appsink.set_property('max-buffers', 1)
+        appsink.set_property('emit-signals', True)
+        appsink.set_property('max-buffers', 1)
+        appsink.set_property('drop', True)
         appsink.connect('new-sample', self._on_new_sample)
         
         
