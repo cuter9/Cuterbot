@@ -38,8 +38,8 @@ class GstCamera(object):
             capture_height=capture_height
         )
         """
-        GST_STRING = f'nvarguscamerasrc sensor_id={sensor_id} sensor_mode={sensor_mode}  ! nvvidconv flip-method=0 ! '\
-                     f'video/x-raw, width={capture_width}, height={capture_height}, format=(string)BGRx ! videoconvert ! '\
+        GST_STRING = f'nvarguscamerasrc sensor_id={sensor_id} sensor_mode={sensor_mode} ! nvvidconv flip-method=0 ! '\
+                     f'video/x-raw, width=(int){capture_width}, height=(int){capture_height}, format=(string)BGRx ! videoconvert ! '\
                      f'appsink name=sink'
 
         print(GST_STRING)
