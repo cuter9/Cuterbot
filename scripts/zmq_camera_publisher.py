@@ -16,44 +16,36 @@ Gst.init(None)
 
 class GstCamera(object):
     
-    # def __init__(self, sensor_mode=0, width=224, height=224, fps=21, capture_width=816, capture_height=616):
-    def __init__(self, sensor_id=0, sensor_mode=3, fps=30, capture_width=640, capture_height=640):
+    def __init__(self, sensor_id=0, sensor_mode=0, width=224, height=224, fps=21, capture_width=816, capture_height=616):
+    # def __init__(self, sensor_id=0, sensor_mode=3, fps=30, capture_width=640, capture_height=640):
 
         self.mainloop = GObject.MainLoop()
         
         print(sensor_mode)
-        """
-        GST_STRING = 'nvarguscamerasrc sensor-mode={sensor_mode} '\
-            '! video/x-raw(memory:NVMM), width={capture_width}, height={capture_height}, format=(string)NV12, framerate=(fraction){fps}/1 !'\
-            ' nvvidconv '\
-            '! video/x-raw, width=(int){width}, height=(int){height}, format=(string)BGRx !'\
-            ' videoconvert '\
-            '! video/x-raw, format=(string)BGR !'\
-            ' appsink name=sink'.format(
-            sensor_mode=sensor_mode,
-            width=width, 
-            height=height, 
-            fps=fps, 
-            capture_width=capture_width,
-            capture_height=capture_height
-        )
-        """
+
+        GST_STRING = (f'nvarguscamerasrc sensor_id={sensor_id} sensor-mode={sensor_mode} ! '
+                      f'video/x-raw(memory:NVMM), width={capture_width}, height={capture_height}, format=(string)NV12, framerate=(fraction){fps}/1 ! '
+                      f'nvvidconv  ! video/x-raw, width=(int){width}, height=(int){height}, format=(string)BGRx ! '
+                      f'videoconvert ! video/x-raw, format=(string)BGR ! appsink name=sink')
+
         """
         1. 硬體記憶體對齊（32-bit Alignment）：
 Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資料效率最高，因此它只支援輸出 BGRx 或 RGBA，不支援直接輸出 3-byte 的 BGR。
         """
+        """
         GST_STRING = f'nvarguscamerasrc sensor_id={sensor_id} sensor_mode={sensor_mode} ! nvvidconv flip-method=0 ! '\
                      f'video/x-raw, width=(int){capture_width}, height=(int){capture_height}, format=(string)BGRx ! videoconvert ! '\
                      f'appsink name=sink emit-signals=True max-buffers=1 drop=True'
-
+        """
         print(GST_STRING)
         
         self.pipeline = Gst.parse_launch(GST_STRING)
         
         appsink = self.pipeline.get_by_name('sink')
 
-        # appsink.set_property('emit-signals', True)
-        # appsink.set_property('max-buffers', 1)
+        appsink.set_property('emit-signals', True)
+        appsink.set_property('max-buffers', 1)
+        appsink.set_property('drop', True)
         appsink.connect('new-sample', self._on_new_sample)
         
         
@@ -91,11 +83,11 @@ Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資�
         (result, mapinfo) = buf.map(Gst.MapFlags.READ)
         if result:
             try:
-                bgra = np.ndarray(shape=(height, width, 4), buffer=mapinfo.data, dtype=np.uint8)
-                image = np.ascontiguousarray(bgra[:, :, :3])
+                # bgra = np.ndarray(shape=(height, width, 4), buffer=mapinfo.data, dtype=np.uint8)
+                # image = np.ascontiguousarray(bgra[:, :, :3])
 
                 # 直接從 mapinfo 建立陣列並 copy，避免離開函式後記憶體失效
-                # image = np.ndarray(shape=(height, width, 3), buffer=mapinfo.data, dtype=np.uint8).copy()
+                image = np.ndarray(shape=(height, width, 3), buffer=mapinfo.data, dtype=np.uint8).copy()
 
                 for cb in self._on_image_callbacks:
                     cb(image)
