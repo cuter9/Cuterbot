@@ -75,22 +75,44 @@ Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資�
         
     def _on_new_sample(self, appsink):
         sample = appsink.emit('pull-sample')
+        if not sample:
+            return Gst.FlowReturn.ERROR
+
         buf = sample.get_buffer()
         caps = sample.get_caps()
-        height = caps.get_structure(0).get_value('height')
-        width = caps.get_structure(0).get_value('width')
+        structure = caps.get_structure(0)
+        height = structure.get_value('height')
+        width = structure.get_value('width')
+        print(f"cap structure: {structure}")
+        # buf = sample.get_buffer()
+        # caps = sample.get_caps()
+        # height = caps.get_structure(0).get_value('height')
+        # width = caps.get_structure(0).get_value('width')
         (result, mapinfo) = buf.map(Gst.MapFlags.READ)
+        if result:
+            try:
+                # 直接從 mapinfo 建立陣列並 copy，避免離開函式後記憶體失效
+                image = np.ndarray(
+                    shape=(height, width, 3),
+                    buffer=mapinfo.data,
+                    dtype=np.uint8
+                ).copy()
 
-        image = np.ndarray(
-            shape=(height, width, 3),
-            buffer=buf.extract_dup(0, buf.get_size()),  # extract_dup to copy
-            dtype=np.uint8
-        )
-        
-        for cb in self._on_image_callbacks:
-            cb(image)
+                for cb in self._on_image_callbacks:
+                    cb(image)
+            finally:
+                buf.unmap(mapinfo)
+
+        # image = np.ndarray(
+        #    shape=(height, width, 3),
+        #    buffer=buf.extract_dup(0, buf.get_size()),  # extract_dup to copy
+        #    dtype=np.uint8
+        #)
+
+        # for cb in self._on_image_callbacks:
+        #     cb(image)
             
-        buf.unmap(mapinfo)
+        # buf.unmap(mapinfo)
         
         return Gst.FlowReturn.OK
     
