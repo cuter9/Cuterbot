@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="PublishConfigData" autoUpload="Always" serverName="cuterbot@192.168.0.68:22 password" remoteFilesAllowedToDisappearOnAutoupload="false">
+  <component name="PublishConfigData" autoUpload="Always" serverName="cuterbot@192.168.0.68:22" remoteFilesAllowedToDisappearOnAutoupload="false">
     <serverData>
-      <paths name="cuterbot@192.168.0.68:22 password">
+      <paths name="cuterbot@192.168.0.68:22">
         <serverdata>
           <mappings>
-            <mapping deploy="/home/cuterbot/Cuterbot" local="$PROJECT_DIR$" web="/" />
+            <mapping deploy="/home/cuterbot/Cuterbot" local="$PROJECT_DIR$" />
           </mappings>
         </serverdata>
       </paths>
