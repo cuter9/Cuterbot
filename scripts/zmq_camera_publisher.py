@@ -44,7 +44,7 @@ Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資�
         """
         GST_STRING = f'nvarguscamerasrc sensor_id={sensor_id} sensor_mode={sensor_mode} ! nvvidconv flip-method=0 ! '\
                      f'video/x-raw, width=(int){capture_width}, height=(int){capture_height}, format=(string)BGRx ! videoconvert ! '\
-                     f'video/x-raw, format=(string)BGR ! appsink name=sink'
+                     f'video/x-raw, format=(string)BGR ! appsink name=sink emit-signals=True max-buffers=1 drop=True'
 
         print(GST_STRING)
         
@@ -52,8 +52,8 @@ Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資�
         
         appsink = self.pipeline.get_by_name('sink')
 
-        appsink.set_property('emit-signals', True)
-        appsink.set_property('max-buffers', 1)
+        # appsink.set_property('emit-signals', True)
+        # appsink.set_property('max-buffers', 1)
         appsink.connect('new-sample', self._on_new_sample)
         
         
