@@ -127,12 +127,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=1807)
     parser.add_argument('--sensor_id', type=int, default=0)
-    parser.add_argument('--sensor_mode', type=int, default=3)
-    # parser.add_argument('--width', type=int, default=224)
-    # parser.add_argument('--height', type=int, default=224)
-    parser.add_argument('--fps', type=int, default=30)
-    parser.add_argument('--capture_width', type=int, default=640)
-    parser.add_argument('--capture_height', type=int, default=640)
+    parser.add_argument('--sensor_mode', type=int, default=0)
+    parser.add_argument('--width', type=int, default=224)
+    parser.add_argument('--height', type=int, default=224)
+    parser.add_argument('--fps', type=int, default=21)
+    parser.add_argument('--capture_width', type=int, default=816)
+    parser.add_argument('--capture_height', type=int, default=616)
     args = parser.parse_args()
     
         
@@ -145,9 +145,9 @@ if __name__ == '__main__':
     camera = GstCamera(
         sensor_id=args.sensor_id,
         sensor_mode=args.sensor_mode,
-        # width=args.width,
-        # height=args.height,
-        # fps=args.fps,
+        width=args.width,
+        height=args.height,
+        fps=args.fps,
         capture_width=args.capture_width,
         capture_height=args.capture_height
     )
