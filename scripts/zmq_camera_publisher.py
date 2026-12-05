@@ -40,7 +40,7 @@ class GstCamera(object):
         """
         """
         1. 硬體記憶體對齊（32-bit Alignment）：
-Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資料效率最高，因此它只支援輸出 BGRx 或 RGBA，不支援直接輸出 3-byte 的 BGR。
+            Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資料效率最高，因此它只支援輸出 BGRx 或 RGBA，不支援直接輸出 3-byte 的 BGR。
         """
         GST_STRING = f'nvarguscamerasrc sensor_id={sensor_id} sensor_mode={sensor_mode} ! nvvidconv flip-method=0 ! '\
                      f'video/x-raw, width=(int){capture_width}, height=(int){capture_height}, format=(string)BGRx ! videoconvert ! '\
