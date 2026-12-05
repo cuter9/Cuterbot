@@ -5,10 +5,7 @@ os.environ["JETBOT_DEFAULT_CAMERA"] = "zmq_camera"
 WINDOW_NAME = 'Zqm_Camera_Test'
 # from jetbot import Camera, bgr8_to_jpeg
 
-current = os.path.dirname(os.path.realpath(__file__))
-parent = os.path.dirname(current)
-sys.path.append(parent)
-
+# sys.path.append('../jetbot')
 from jetbot.camera import Camera
 
 cap = Camera()
