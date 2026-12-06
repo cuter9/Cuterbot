@@ -124,8 +124,7 @@ if __name__ == '__main__':
     parser.add_argument('--capture_width', type=int, default=640)
     parser.add_argument('--capture_height', type=int, default=640)
     args = parser.parse_args()
-    
-        
+
     context = zmq.Context()
     socket = context.socket(zmq.PUB)
 #     socket.setsockopt(zmq.CONFLATE, 1)  # latest 1 message

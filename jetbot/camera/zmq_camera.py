@@ -16,7 +16,6 @@ def recv_image(socket, dtype, shape):
     
 class ZmqCamera(CameraBase):
     
-    # value = traitlets.Any(value=np.zeros((224, 224, 3), dtype=np.uint8), default_value=np.zeros((224, 224, 3), dtype=np.uint8))
     value = traitlets.Any()
 
     width = traitlets.Integer(default_value=640).tag(config=True)
