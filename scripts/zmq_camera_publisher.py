@@ -49,14 +49,12 @@ class GstCamera(object):
         print(GST_STRING)
         
         self.pipeline = Gst.parse_launch(GST_STRING)
-        
         appsink = self.pipeline.get_by_name('sink')
         appsink.set_property('emit-signals', True)
         appsink.set_property('max-buffers', 1)
         appsink.set_property('drop', True)
         appsink.connect('new-sample', self._on_new_sample)
-        
-        
+
         self.bus = self.pipeline.get_bus()
         self.bus.add_signal_watch()
         self.bus.connect("message::eos", self._on_eos)
@@ -83,11 +81,6 @@ class GstCamera(object):
         structure = caps.get_structure(0)
         height = structure.get_value('height')
         width = structure.get_value('width')
-        print(f"cap structure: {structure}")
-        # buf = sample.get_buffer()
-        # caps = sample.get_caps()
-        # height = caps.get_structure(0).get_value('height')
-        # width = caps.get_structure(0).get_value('width')
         (result, mapinfo) = buf.map(Gst.MapFlags.READ)
         if result:
             try:
@@ -102,18 +95,6 @@ class GstCamera(object):
                     cb(image)
             finally:
                 buf.unmap(mapinfo)
-
-        # image = np.ndarray(
-        #    shape=(height, width, 3),
-        #    buffer=buf.extract_dup(0, buf.get_size()),  # extract_dup to copy
-        #    dtype=np.uint8
-        #)
-
-        # for cb in self._on_image_callbacks:
-        #     cb(image)
-            
-        # buf.unmap(mapinfo)
-        
         return Gst.FlowReturn.OK
     
     def start(self):

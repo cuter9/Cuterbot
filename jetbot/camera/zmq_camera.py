@@ -21,20 +21,17 @@ class ZmqCamera(CameraBase):
 
     width = traitlets.Integer(default_value=640).tag(config=True)
     height = traitlets.Integer(default_value=640).tag(config=True)
-    # fps = traitlets.Integer(default_value=30).tag(config=True)
 
     width_display = traitlets.Integer(default_value=224).tag(config=True)
     height_display = traitlets.Integer(default_value=224).tag(config=True)
 
     def __init__(self, *args, **kwargs):
-        # self.value = np.zeros((224, 224, 3), dtype=np.uint8)  # set default image
         self.value = np.zeros((self.height, self.width, 3), dtype=np.uint8)
 
         super().__init__(self, *args, **kwargs)
         
         self._running = False
         self._port = 1807
-        # self._image_shape = (224, 224, 3)
         self._image_shape = (self.height, self.width, 3)
         self._image_dtype = np.uint8
         self.start()
