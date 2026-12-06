@@ -60,6 +60,7 @@ class ZmqCamera(CameraBase):
         self._running = True
         self._thread = threading.Thread(target=self._run)
         self._thread.start()
+        print("Subscription thread for Capture service is started ")
 
     def stop(self):
         if not self._running:
