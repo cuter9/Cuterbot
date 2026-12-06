@@ -67,7 +67,7 @@ class ZmqCamera(CameraBase):
             return
         self._running = False
         self._thread.join()
-        print("Capture thread is stopped")
+        print("Subscription thread for Capture service is stopped")
         
     @staticmethod
     def instance(*args, **kwargs):
