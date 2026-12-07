@@ -10,6 +10,4 @@ sudo docker run -it -d \
     -v "$HOME"/.Xauthority:/root/.Xauthority \
     "$JETBOT_DOCKER_REMOTE"/jetbot:display-"$JETBOT_VERSION"-"$L4T_VERSION"
 
-    # -v /run/jtop.sock:/run/jtop.sock \
-    # --env POWER_STATES_DIR="/sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0" \
 sudo systemctl restart jtop.service
