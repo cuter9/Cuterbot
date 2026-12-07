@@ -12,7 +12,7 @@ if [ "$JETBOT_CAMERA" = "zmq_camera" ]; then
 	./camera/enable.sh
 fi
 
-./display/enable.sh
+./display/enable.sh $JETBOT_CAMERA
 ./jupyter/enable.sh $JUPYTER_WORKSPACE $JETBOT_CAMERA
 
 cd "$HOME"

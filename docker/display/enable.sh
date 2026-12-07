@@ -1,9 +1,12 @@
+JETBOT_CAMERA=${1:-opencv_gst_camera}
+
 sudo docker run -it -d \
     --restart always \
     --runtime nvidia \
     --network host \
     --privileged \
     --name=jetbot_display \
+    --env JETBOT_DEFAULT_CAMERA="$JETBOT_CAMERA" \
     --env DISPLAY="$DISPLAY" \
     -v /sys/bus/i2c/drivers:/sys/bus/i2c/drivers \
     -v /tmp/.X11-unix:/tmp/.X11-unix \
