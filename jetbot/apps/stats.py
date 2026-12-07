@@ -165,7 +165,6 @@ while True:
     # sudo ls /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/
     cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_current0_input"
     IN_CURR = float(subprocess.check_output(cmd, shell=True)) / 1000
-    # IN_CURR = float(subprocess.run(cmd, shell=True, check=True, stdout=subprocess.PIPE, universal_newlines=True).stdout.strip()) / 1000
 
     cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_voltage0_input"
     IN_VOLT = float(subprocess.check_output(cmd, shell=True)) / 1000
