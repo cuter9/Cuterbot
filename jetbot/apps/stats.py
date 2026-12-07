@@ -21,7 +21,7 @@
 import time
 
 # For Jetson Hardware
-from jetbot.utils.utils import get_ip_address
+from jetbot.utils.utils import get_ip_address, get_power_states
 
 #
 # use ian3221 power monitor i2c device to get the jetson nano power status, the modules are ian3221.py and ian3221_jetbot.py in /jetbot/apps, 
@@ -161,8 +161,12 @@ while True:
     DiskUsage = subprocess.check_output(cmd, shell=True)
 
     # Power Status
+    # ref. https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3276/index.html#page/Tegra%20Linux%20Driver%20Package%20Development%20Guide/power_management_nano.html#wwpID0E0BF0HA
     # to list and check all the states provided by ina3221x in jetson nano
     # sudo ls /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/
+    IN_CURR, IN_VOLT, IN_PWR = get_power_states()
+
+    """
     cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_current0_input"
     IN_CURR = float(subprocess.check_output(cmd, shell=True)) / 1000
 
@@ -171,17 +175,7 @@ while True:
 
     cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_power0_input"
     IN_PWR = float(subprocess.check_output(cmd, shell=True)) / 1000
-    # channel : 1 (default) : board level; 2: GPU level; 3: CPU level
-    # POM_5V_IN = js.pwr_states(channel=1)		# use INA3221
-    # POM_5V_IN = js.pwr_states  # jtop app
-    # print(POM_5V_IN)
-    # IN_VOLT = POM_5V_IN['in_volt']
-    # IN_CURR = POM_5V_IN['in_current']
-    # IN_PWR = POM_5V_IN['in_pwr']
-    # POM_5V_CPU = js.pwr_states(channel=3)
-    # POM_5V_GPU = js.pwr_states(channel=2)
-    # print("Load Voltage:  %3.2f V" % IN_VOLT)
-    # print("Current:  %3.2f mA" % IN_CURR)
+    """
 
     try:
         # 128x32 display (default)-------------------------------------------------
