@@ -23,9 +23,10 @@ import time
 # For Jetson Hardware
 from jetbot.utils.utils import get_ip_address
 
+#
 # use ian3221 power monitor i2c device to get the jetson nano power status, the modules are ian3221.py and ian3221_jetbot.py in /jetbot/apps, 
-from jetbot.apps.jetbot_states import NanoStates
-# from jetbot.apps.jetbot_states import jetbot_states
+# to list and check all the states provided by ina3221x in jetson nano
+# sudo ls /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/
 
 import subprocess
 
@@ -37,9 +38,6 @@ import Adafruit_SSD1306
 from PIL import Image
 from PIL import ImageDraw
 from PIL import ImageFont
-
-# js = jetbot_states()	# use INA3221
-js = NanoStates()  # use jtop app
 
 # Scan for devices on I2C bus
 addresses = qwiic.scan()
@@ -163,13 +161,24 @@ while True:
     DiskUsage = subprocess.check_output(cmd, shell=True)
 
     # Power Status
+    # to list and check all the states provided by ina3221x in jetson nano
+    # sudo ls /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/
+    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_current0_input"
+    IN_CURR = float(subprocess.check_output(cmd, shell=True)) / 1000
+    # IN_CURR = float(subprocess.run(cmd, shell=True, check=True, stdout=subprocess.PIPE, universal_newlines=True).stdout.strip()) / 1000
+
+    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_voltage0_input"
+    IN_VOLT = float(subprocess.check_output(cmd, shell=True)) / 1000
+
+    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_power0_input"
+    IN_PWR = float(subprocess.check_output(cmd, shell=True)) / 1000
     # channel : 1 (default) : board level; 2: GPU level; 3: CPU level
     # POM_5V_IN = js.pwr_states(channel=1)		# use INA3221
-    POM_5V_IN = js.pwr_states  # jtop app
-    print(POM_5V_IN)
-    IN_VOLT = POM_5V_IN['in_volt']
-    IN_CURR = POM_5V_IN['in_current']
-    IN_PWR = POM_5V_IN['in_pwr']
+    # POM_5V_IN = js.pwr_states  # jtop app
+    # print(POM_5V_IN)
+    # IN_VOLT = POM_5V_IN['in_volt']
+    # IN_CURR = POM_5V_IN['in_current']
+    # IN_PWR = POM_5V_IN['in_pwr']
     # POM_5V_CPU = js.pwr_states(channel=3)
     # POM_5V_GPU = js.pwr_states(channel=2)
     # print("Load Voltage:  %3.2f V" % IN_VOLT)
