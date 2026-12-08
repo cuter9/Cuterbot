@@ -86,7 +86,8 @@ class ObjectFollower(ObjectDetector):
         self.matching_detections = None
         self.object_center = None
         self.closest_object = None
-        self.speed_of = self.speed_gain_of
+        # self.speed_of = self.speed_gain_of
+        # self.speed_of = 0.0
         # self.is_detecting = True
 
         self.robot = None
@@ -223,6 +224,7 @@ class ObjectFollower(ObjectDetector):
                 self.robot.left(self.search_speed_of)
                 self.mean_view_of = 0.0
                 self.mean_view_prev_of = 0.0
+                self.speed_of = 0.0
                 self.is_detected = False
             else:
                 self.ob_detect_count -= 1
