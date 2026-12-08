@@ -4,7 +4,7 @@
 cd "$HOME"/Cuterbot/docker
 source configure.sh
 
-JETBOT_CAMERA=${2:-zmq_camera}  # default to zmq_camera
+JETBOT_CAMERA=${1:-opencv_gst_camera}  # default to opencv
 
 if [ "$JETBOT_CAMERA" = "zmq_camera" ]; then
   docker stop jetbot_camera
