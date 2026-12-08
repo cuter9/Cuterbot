@@ -66,7 +66,7 @@ class ObjectFollower(ObjectDetector):
     cap_image = traitlets.Any()
     label = traitlets.Integer(default_value=1).tag(config=True)
     label_text = traitlets.Unicode(default_value='').tag(config=True)
-    speed_of = traitlets.Float(default_value=0).tag(config=True)
+    speed_of = traitlets.Float(default_value=0.2).tag(config=True)
     speed_gain_of = traitlets.Float(default_value=0.15).tag(config=True)
     speed_dev_of = traitlets.Float(default_value=0.5).tag(config=True)
     turn_gain_of = traitlets.Float(default_value=0.3).tag(config=True)
@@ -224,7 +224,7 @@ class ObjectFollower(ObjectDetector):
                 self.robot.left(self.search_speed_of)
                 self.mean_view_of = 0.0
                 self.mean_view_prev_of = 0.0
-                self.speed_of = 0.0
+                self.speed_of = 0.2
                 self.is_detected = False
             else:
                 self.ob_detect_count -= 1
