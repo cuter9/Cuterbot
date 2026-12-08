@@ -161,21 +161,7 @@ while True:
     DiskUsage = subprocess.check_output(cmd, shell=True)
 
     # Power Status
-    # ref. https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3276/index.html#page/Tegra%20Linux%20Driver%20Package%20Development%20Guide/power_management_nano.html#wwpID0E0BF0HA
-    # to list and check all the states provided by ina3221x in jetson nano
-    # sudo ls /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/
     IN_CURR, IN_VOLT, IN_PWR = get_power_states()
-
-    """
-    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_current0_input"
-    IN_CURR = float(subprocess.check_output(cmd, shell=True)) / 1000
-
-    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_voltage0_input"
-    IN_VOLT = float(subprocess.check_output(cmd, shell=True)) / 1000
-
-    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_power0_input"
-    IN_PWR = float(subprocess.check_output(cmd, shell=True)) / 1000
-    """
 
     try:
         # 128x32 display (default)-------------------------------------------------
