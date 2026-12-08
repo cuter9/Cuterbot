@@ -5,6 +5,8 @@ sudo docker run -it -d \
     --privileged \
     --name=jetbot_display \
     --env DISPLAY="$DISPLAY" \
+    --device /dev/video* \
+    --volume /tmp/argus_socket:/tmp/argus_socket \
     -v /tmp/.X11-unix:/tmp/.X11-unix \
     -v "$HOME"/.Xauthority:/root/.Xauthority \
     -v /run/jtop.sock:/run/jtop.sock \
