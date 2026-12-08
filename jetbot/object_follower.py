@@ -74,7 +74,7 @@ class ObjectFollower(ObjectDetector):
     target_view_of = traitlets.Float(default_value=0.6).tag(config=True)
     mean_view_of = traitlets.Float(default_value=0).tag(config=True)
     e_view_of = traitlets.Float(default_value=0).tag(config=True)
-    search_speed_of = traitlets.Float(default_value=0.2).tag(config=True)
+    search_speed_of = traitlets.Float(default_value=0.3).tag(config=True)
     blocked = traitlets.Float(default_value=0).tag(config=True)
     is_detecting = traitlets.Bool(default_value=True).tag(config=True)
 
