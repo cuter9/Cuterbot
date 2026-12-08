@@ -16,11 +16,13 @@ Gst.init(None)
 
 class GstCamera(object):
     
-    def __init__(self, sensor_mode=0, width=224, height=224, fps=21, capture_width=816, capture_height=616):
-        
+    # def __init__(self, sensor_mode=0, width=224, height=224, fps=21, capture_width=816, capture_height=616):
+    def __init__(self, sensor_id=0, sensor_mode=3, fps=30, capture_width=640, capture_height=640):
+
         self.mainloop = GObject.MainLoop()
         
         print(sensor_mode)
+        """
         GST_STRING = 'nvarguscamerasrc sensor-mode={sensor_mode} '\
             '! video/x-raw(memory:NVMM), width={capture_width}, height={capture_height}, format=(string)NV12, framerate=(fraction){fps}/1 !'\
             ' nvvidconv '\
@@ -35,17 +37,24 @@ class GstCamera(object):
             capture_width=capture_width,
             capture_height=capture_height
         )
+        """
+        """
+        1. 硬體記憶體對齊（32-bit Alignment）：
+            Jetson 的硬體影像轉換器 nvvidconv 處理 4-byte（32-bit）對齊的資料效率最高，因此它只支援輸出 BGRx 或 RGBA，不支援直接輸出 3-byte 的 BGR。
+        """
+        GST_STRING = f'nvarguscamerasrc sensor_id={sensor_id} sensor_mode={sensor_mode} ! nvvidconv flip-method=0 ! '\
+                     f'video/x-raw, width=(int){capture_width}, height=(int){capture_height}, format=(string)BGRx ! videoconvert ! '\
+                     f'video/x-raw, format=(string)BGR ! appsink name=sink emit-signals=True max-buffers=1 drop=True'
+
         print(GST_STRING)
         
         self.pipeline = Gst.parse_launch(GST_STRING)
-        
         appsink = self.pipeline.get_by_name('sink')
-
         appsink.set_property('emit-signals', True)
         appsink.set_property('max-buffers', 1)
+        appsink.set_property('drop', True)
         appsink.connect('new-sample', self._on_new_sample)
-        
-        
+
         self.bus = self.pipeline.get_bus()
         self.bus.add_signal_watch()
         self.bus.connect("message::eos", self._on_eos)
@@ -64,23 +73,28 @@ class GstCamera(object):
         
     def _on_new_sample(self, appsink):
         sample = appsink.emit('pull-sample')
+        if not sample:
+            return Gst.FlowReturn.ERROR
+
         buf = sample.get_buffer()
         caps = sample.get_caps()
-        height = caps.get_structure(0).get_value('height')
-        width = caps.get_structure(0).get_value('width')
+        structure = caps.get_structure(0)
+        height = structure.get_value('height')
+        width = structure.get_value('width')
         (result, mapinfo) = buf.map(Gst.MapFlags.READ)
+        if result:
+            try:
+                # 直接從 mapinfo 建立陣列並 copy，避免離開函式後記憶體失效
+                image = np.ndarray(
+                    shape=(height, width, 3),
+                    buffer=mapinfo.data,
+                    dtype=np.uint8
+                ).copy()
 
-        image = np.ndarray(
-            shape=(height, width, 3),
-            buffer=buf.extract_dup(0, buf.get_size()),  # extract_dup to copy
-            dtype=np.uint8
-        )
-        
-        for cb in self._on_image_callbacks:
-            cb(image)
-            
-        buf.unmap(mapinfo)
-        
+                for cb in self._on_image_callbacks:
+                    cb(image)
+            finally:
+                buf.unmap(mapinfo)
         return Gst.FlowReturn.OK
     
     def start(self):
@@ -102,25 +116,27 @@ if __name__ == '__main__':
     
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=1807)
-    parser.add_argument('--sensor_mode', type=int, default=0)
-    parser.add_argument('--width', type=int, default=224)
-    parser.add_argument('--height', type=int, default=224)
-    parser.add_argument('--fps', type=int, default=21)
-    parser.add_argument('--capture_width', type=int, default=816)
-    parser.add_argument('--capture_height', type=int, default=616)
+    parser.add_argument('--sensor_id', type=int, default=0)
+    parser.add_argument('--sensor_mode', type=int, default=3)
+    # parser.add_argument('--width', type=int, default=224)
+    # parser.add_argument('--height', type=int, default=224)
+    parser.add_argument('--fps', type=int, default=30)
+    parser.add_argument('--capture_width', type=int, default=640)
+    parser.add_argument('--capture_height', type=int, default=640)
     args = parser.parse_args()
-    
-        
+
     context = zmq.Context()
     socket = context.socket(zmq.PUB)
 #     socket.setsockopt(zmq.CONFLATE, 1)  # latest 1 message
-    socket.bind("tcp://*:%d" % args.port)
+    # socket.bind("tcp://*:%d" % args.port)
+    socket.bind(f"tcp://*:{args.port}")
 
     camera = GstCamera(
+        sensor_id=args.sensor_id,
         sensor_mode=args.sensor_mode,
-        width=args.width,
-        height=args.height,
-        fps=args.fps,
+        # width=args.width,
+        # height=args.height,
+        # fps=args.fps,
         capture_width=args.capture_width,
         capture_height=args.capture_height
     )

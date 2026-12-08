@@ -173,8 +173,8 @@ class ObjectFollower(ObjectDetector):
         self.execution_time_of.append(end_time - start_time)
 
         if not self.is_detected:
-            # self.robot.left(self.search_speed_of)       # turn left around to find an object
-            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)
+            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
+
     def execute(self, change):
         self.current_image = change['new']
 
@@ -216,9 +216,10 @@ class ObjectFollower(ObjectDetector):
             self.mean_view_prev_of = self.mean_view_of
             self.e_view_prev_of = self.e_view_of
 
-        # otherwise go forward or turn around if no target detected
+        # otherwise go forward or turn arround if no target detected
         else:
             if self.ob_detect_count <= 0:
+                # self.robot.forward(float(self.speed_gain_of))
                 self.robot.left(self.search_speed_of)
                 self.mean_view_of = 0.0
                 self.mean_view_prev_of = 0.0
@@ -246,7 +247,6 @@ class ObjectFollower(ObjectDetector):
 
     def stop_of(self):
         from jetbot.utils import plot_exec_time
-        self.enable_of_exec = False
         print("stop running!")
         self.capturer.unobserve_all()
         time.sleep(1.0)

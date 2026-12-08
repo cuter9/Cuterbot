@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/Cuterbot_WS.iml" filepath="$PROJECT_DIR$/.idea/Cuterbot_WS.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/Cuterbot.iml" filepath="$PROJECT_DIR$/.idea/Cuterbot.iml" />
     </modules>
   </component>
 </project>

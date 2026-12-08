@@ -26,7 +26,7 @@ def platform_is_nano():
 
 def get_ip_address(interface):
     state = get_network_interface_state(interface)
-    if state == 'down' or state == None:
+    if state == 'down' or state is None:
         return None
 
     cmd = "ifconfig %s | grep -Eo 'inet (addr:)?([0-9]*\.){3}[0-9]*' | grep -Eo '([0-9]*\.){3}[0-9]*' | grep -v '127.0.0.1'" % interface
@@ -45,4 +45,29 @@ def get_network_interface_state(interface):
         return None
     else:
         return status
+
+    # Power Status
+    # ref. https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3276/index.html#page/Tegra%20Linux%20Driver%20Package%20Development%20Guide/power_management_nano.html#wwpID0E0BF0HA
+    # to list and check all the states provided by ina3221x in jetson nano
+    # sudo ls /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/
+def get_power_states():
+    pwr_states_path='/sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/'
+    if not os.path.exists(pwr_states_path):
+        print(f"{pwr_states_path} path of power states does NOT exist" )
+        return None
+    try:
+        cmd = f"cat {pwr_states_path}/in_current0_input"
+        in_curr = float(subprocess.check_output(cmd, shell=True)) / 1000
+
+        cmd = f"cat {pwr_states_path}/in_voltage0_input"
+        in_volt = float(subprocess.check_output(cmd, shell=True)) / 1000
+
+        cmd = f"cat {pwr_states_path}/in_power0_input"
+        in_pwr = float(subprocess.check_output(cmd, shell=True)) / 1000
+
+    except Exception as err:
+        print("Exception: {0}".format(err))
+        return None
+    else:
+        return in_curr, in_volt, in_pwr
 

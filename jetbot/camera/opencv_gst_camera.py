@@ -8,7 +8,7 @@ from .camera_base import CameraBase
 # import os
 import time
 
-from ..image import bgr8_to_jpeg
+# from ..image import bgr8_to_jpeg
 
 SudoPass = 'cuterbot'
 
