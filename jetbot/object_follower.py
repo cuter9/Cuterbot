@@ -209,7 +209,7 @@ class ObjectFollower(ObjectDetector):
                            (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (0, 255, 0), 5)
             self.ob_detect_count = self.ob_detect_duration_max
 
-            self.mean_view_of = 0.6 * (bbox[2] - bbox[0]) + 0.4 * self.mean_view_prev_of
+            self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.4* self.mean_view_prev_of
             self.e_view_of = self.target_view_of - self.mean_view_of
             if np.abs(self.e_view_of / self.target_view_of) > 0.1:
                 self.speed_of = self.speed_of + self.speed_gain_of * self.e_view_of + self.speed_dev_of * (
