@@ -1,0 +1,831 @@
+Index: notebooks/road_following/.ipynb_checkpoints/train_model_PC-checkpoint.ipynb
+===================================================================
+diff --git a/notebooks/road_following/.ipynb_checkpoints/train_model_PC-checkpoint.ipynb b/notebooks/road_following/.ipynb_checkpoints/train_model_PC-checkpoint.ipynb
+deleted file mode 100644
+--- a/notebooks/road_following/.ipynb_checkpoints/train_model_PC-checkpoint.ipynb	(revision 486bd3284f2eef84d1d54cb7d5f53c453fb00a00)
++++ /dev/null	(revision 486bd3284f2eef84d1d54cb7d5f53c453fb00a00)
+@@ -1,648 +0,0 @@
+-{
+- "cells": [
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Road Follower - Train Model by using host PC\n",
+-    "\n",
+-    "In this notebook, the neural network will be trained to take an input image, and output a set of x, y values corresponding to a target.\n",
+-    "\n",
+-    "PyTorch deep learning framework will be used to train pytorch model, e.g. ResNet18, neural network architecture model for road follower application.\n",
+-    "\n",
+-    "Before executing this script for training pytroch models, the system should install python3 and some packages as followings:\n",
+-    "1. Create a virtual environment by \"Add New Interpreter\" with Python3.6 or above (e.g., python3.8), and use the created virtual environment (.vent) as the Pycharm project interpreter.\n",
+-    "\n",
+-    "2. \"Add New Interpreter\" is a \"settings\" tool provided by Pycharm under the \"Files\" for creating a environment for running python project.\n",
+-    "\n",
+-    "3. Make sure Nvidia CUDA has been installed in your PC. To install CUDA, you may select the CUDA version and follow the instructions with reference to the Nvidia Website below. https://developer.nvidia.com/cuda-toolkit-archive\n",
+-    "\n",
+-    "4. Check by executing \"nvidia-smi\" in command window, you would find the value of \"CUDA UMD Version:\", e.g., 12.4.1\n",
+-    "\n",
+-    "5. Install pytorch and torchvision packages with an `Nvidia CUDA version` in host PC by executing the command in a Windows PowerShell command window as following (the pytorch version 2.4.1+cu124 and torchvision version 0.19.1+cu124 is workable for python 3.8). You may refer to: https://pytorch.org/get-started/previous-versions/\n",
+-    ">       (python 3.8)    pip install torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu124\n",
+-    ">       (python 3.12)   pip install torch==2.9.0 torchvision==0.24.0 torchaudio==2.9.0 --index-url https://download.pytorch.org/whl/cu126\n",
+-    ">       (python 3.14)   pip install torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu130\n",
+-    "\n",
+-    "6. Install python packages jupyter and jupyterlab:\n",
+-    ">       pip install jupyter jupyterlab\n",
+-    "\n",
+-    "7. Then you can run command \"jupyter lab\" in a command window to start the training.\n",
+-    "7During training, you may get `Import Error` of some python packages need for executing the installation, you have to install the python packages as required."
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### The Models for Classification\n",
+-    "#### *** The models from torchvision :\n",
+-    "https://docs.pytorch.org/vision/stable/models.html#classification; <br>\n",
+-    "https://github.com/pytorch/vision/blob/main/torchvision/models/_api.py  <br>  <br>\n",
+-    "To list the available models, you add a cell below and run <br>\n",
+-    "from torchvision import models <br>\n",
+-    "print(f\"The models for Torchvision: {models._api.list_models()}\")\n",
+-    "#### **** The models from timm :\n",
+-    " https://huggingface.co/timm; <br>\n",
+-    " https://github.com/pytorch/vision/blob/main/torchvision/models/_api.py  <br>  <br>\n",
+-    "To list the available models, you can add a new cell below and run <br>\n",
+-    "import timm <br>\n",
+-    "print(f\"The models for timm: {models._api.list_models()}\") <br>\n",
+-    "\n",
+-    "#### NOTE:\n",
+-    "The available models depends on the version of torchvision and timm you use, the version of torchvision and timm you used in Jetson Nano would be different from you trained the model on the HOST PC, To make the trained model can be use in Jetson Nano, you have to check the available models that can be used in Jetson Nano, and carry out the training!"
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "from platform import platform\n",
+-    "\n",
+-    "import torch.optim as optim\n",
+-    "import torch.nn.functional as tf\n",
+-    "import glob\n",
+-    "import PIL.Image\n",
+-    "import os\n",
+-    "\n",
+-    "### The following pytorch models may be used for images classification. \n",
+-    "### The \"mobilenet_X\" models would have some supporting issues when converting them to TensorRT engine using torch2trt.\n",
+-    "### Thus using mobilenet could be only applicable for pytorch simulation but not for TensorRT.\n",
+-    "# vgg11\n",
+-    "# googlenet\n",
+-    "# inception_v3\n",
+-    "# resnet18, resnet34, resnet50, resnet101; 18, 34, 50, ...: the no of layers of network\n",
+-    "# densenet121, densenet161, densenet169, densenet201; 121, 161, ... : the no of layers of network\n",
+-    "# shufflenet_v2_x2_0, shufflenet_v2_x1_5, shufflenet_v2_x1_0, shufflenet_v2_x0_5; xy_y: factor determines the depth of tensor (no. of channels or no. of filters of each stage)\n",
+-    "# mnasnet1_3, mnasnet1_0, mnasnet0_75, mnasnet0_5; y_y: MnasNet_A1 model, \"A1\" determines the depth multiplier determines depth of tensor (no. of channel, no. of filters)\n",
+-    "# mobilenet, mobilenet_v2, mobilenet_v3_large, mobilenet_v3_small\n",
+-    "# efficientnet_b0~b5, bx: is the factor for create model of different compound coefficient \"phi\"\n",
+-    "\n",
+-    "### NOTE: The trained models below are not applicable to Jetsno Nano because the version of applicable torchvision and timm repository.\n",
+-    "# mobilenetv4_conv_small, mobilenetv4_conv_medium, mobilenetv4_conv_large\n",
+-    "# efficientnet_v2_s, efficientnet_v2_m, efficientnet_v2_l\n",
+-    "# vit_x_xx : x: b, l, h; xx: 16, 32, 14(for x=h only)\n",
+-    "\n",
+-    "TRAIN_MODEL = 'resnet34'"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Define Neural Network Model\n",
+-    "\n",
+-    "1. In a process called $transfer$  $learning$, we can repurpose a pre-trained model (trained on millions of images) for a new task that has possibly much less data available.\n",
+-    "More Details on Transfer Learning: https://www.youtube.com/watch?v=yofjFQddwHE\n",
+-    "\n",
+-    "2. The $transfer$  $learning$ will be used for training the model for road following simulation.\n",
+-    "\n",
+-    "3. You can use the models (by setting the parameter TRAIN_MODEL above) available in PyTorch TorchVision package, such as resnet18, resnet34, resnet50, resnet101, mobilenet_v2, vgg11, mobilenet_v3_large, inception_v3, efficientnet_b4, googlenet, vit, densenet, shufflenet..., etc.\n",
+-    "\n",
+-    "4. Before you can use the pre-trained pytorch model for transfer learning, you have to find and modify the parameters of classifier node which can be found from the source codes of the selected neural model architecture.\n",
+-    "\n",
+-    "5. The modification should be done through modifying the function `load_model` in `model_selection.py` which is located in the directory jetbot/utils/.\n",
+-    "> e.g., ResNet model uses a fully connected (fc) as its final \"classifier\" layer with \"in_features\" size of 512 and \"out_features\" size of 1000; thus, for transfer learning, the \"out_features\" size of the classifier layer must be modified to 2, because the target of images gathering for training road cruising model only has 2 values, i.e. x and y coordinates.\n",
+-    "\n",
+-    "6. The following websites can be referred for modifying pytorch pre-trained models:\n",
+-    "* classifier : https://pytorch.org/vision/0.19/models.html#classification\n",
+-    "* github : https://github.com/pytorch/vision/tree/release/0.19/torchvision/models\n",
+-    "* More details on ResNet-18 and other variants: https://github.com/pytorch/vision/blob/release/0.19/torchvision/models/resnet.py\n",
+-    "\n",
+-    "7. After modifying the classifier, load the model below:\n"
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "%cd \"../../jetbot/utils\"\n",
+-    "from utils.model_selection import load_model\n",
+-    "model, model_type, preprocess = load_model(pth_model_name=TRAIN_MODEL, pretrained=True)"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Create the data directory for downloading the training datatsets\n",
+-    "\n",
+-    "1. Before you start, you should turn on Jetson Nano and make sure the zip data file for training has been created by using ``data_collection.ipynb`` notebook, stored in the jetbot.\n",
+-    "\n",
+-    "2. You should download the zip data file from Jetson Nano for training to the PC host directory set by `dir_depo` in the cell below.　All the training will be worked on the `dir_depo` directory.\n",
+-    "\n",
+-    "3. If you want to use another directory, you may set the variable `dir_depo`, and make a directory with the name you set before you proceed the training.\n",
+-    "\n",
+-    "4. For Window system, the default `dir_depo` is `D:\\\\AI_Lecture_Demos\\\\Data_Repo\\\\Cuterbot_Repo`. For Ubuntu system, the default `dir_depo` is ` $HOME/Data_Repo/Cuterbot_Repo`.\n",
+-    "\n",
+-    "5. NOTES: If you train the models on the JetBot that you collected data on, you can skip the following step!\n",
+-    "\n",
+-    "6. After training is finished, the trained model will be stored in the directory `dir_depo`."
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "import sys\n",
+-    "from pathlib import Path\n",
+-    "import platform\n",
+-    "\n",
+-    "print(f\"Platform Identifier: {platform.uname()}\")\n",
+-    "# The dir_depo parameter can be set as you required:\n",
+-    "if platform.uname().system == 'Windows':\n",
+-    "    dir_depo = 'D:\\\\AI_Lecture_Demos\\\\Data_Repo\\\\Cuterbot_Repo'\n",
+-    "    # dir_depo = 'D:\\\\AI_Lecture_Demos\\\\Data_Repo\\\\Cuterbot_Repo_Whole'\n",
+-    "else:\n",
+-    "    home_directory = Path.home()\n",
+-    "    dir_depo = os.path.join(home_directory, 'Data_Repo/Cuterbot_Repo')\n",
+-    "os.makedirs(dir_depo, exist_ok=True)"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Download and Extract the dataset for training\n",
+-    "1. The data set file name (variable name: `training_datafile`) should set to the exact same file name that you used in `data_collection.ipynb`, which would have format `road_following_{DATASET_DIR}_{timestr()}.zip`. In this example, the variable `training_datafile` used here is `road_following_dataset_xy_2024-12-25_04-45-04.zip`.\n",
+-    "\n",
+-    "2. The `dir_datafile` should be the exact same path name you used to store the `training_datafile` in Jetson Nano, which is `/home/cuterbot/Cuterbot/notebooks/road_following/dataset_xy/`\n",
+-    "3. Before downloading the dataset on the Jetson Nano, you should confirm the ip address of Jetson Nano and set in `remote_nano_ip` which is `192.168.1.115` here, and the ip could be changed when you restart Jetson Nano.\n",
+-    "\n",
+-    "3. The scripts bellow can be used to download and then extract the dataset for training."
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "%cd \"../../jetbot/utils\"\n",
+-    "# !unzip -q road_following.zip\n",
+-    "from zipfile import ZipFile\n",
+-    "from utils.remote_files_management import download_files_from_remote\n",
+-    "\n",
+-    "remote_nano_ip = \"192.168.1.104\"\n",
+-    "remote_dir_datafile = \"/home/cuterbot/Cuterbot/notebooks/road_following/dataset_xy/\"\n",
+-    "remote_dir_model_repo = \"/home/cuterbot/Cuterbot/model_repo\"    # the directory on Jetson Nano to keep the trained model\n",
+-    "training_datafile = 'road_following_dataset_xy_2024-12-25_04-45-04.zip'  # check the data file is loaded to dir_depo\n",
+-    "if not os.path.isfile(os.path.join(dir_depo, training_datafile)):\n",
+-    "    download_files_from_remote(remote_host=remote_nano_ip, remote_dir=remote_dir_datafile, remote_data_file=training_datafile, local_path=dir_depo)\n",
+-    "else:\n",
+-    "    print(\"The training datafile on the host exist and will be used for training\")\n",
+-    "\n",
+-    "with ZipFile(os.path.join(dir_depo, training_datafile), 'r') as zObject:\n",
+-    "    zObject.extractall(path=dir_depo)"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "You may check if a folder named ``dataset_xy``  in the file directory as set in variable `dir_depo`."
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Create Dataset Instance\n",
+-    "\n",
+-    "Here we create a custom ``torch.utils.data.Dataset`` implementation, which implements the ``__len__`` and ``__getitem__`` functions.  This class\n",
+-    "is responsible for loading images and parsing the x, y values from the image filenames.  Because we implement the ``torch.utils.data.Dataset`` class,\n",
+-    "we can use all of the torch data utilities :)\n",
+-    "\n",
+-    "We hard coded some transformations (like color jitter) into our dataset through the class ClassifierPreprocess in modle_selection module in ./jetbot/utils folder.  The random horizontal flips optional is a default. In case you want to follow a non-symmetric path, like a road\n",
+-    "where we need to 'stay right', you may comment out the tf.RandomHorizontalFlip in the ClassifierPreprocess.  If it doesn't matter whether your robot follows some convention, you could keep the tf.RandomHorizontalFlip in ClassifierPreprocess to augment the dataset."
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "import torch\n",
+-    "def get_x(path, width):\n",
+-    "    \"\"\"Gets the x value from the image filename\"\"\"\n",
+-    "    # print(path.split(\"_\")[1])\n",
+-    "    return (float(int(path.split(\"_\")[1])) - width/2) / (width/2)\n",
+-    "\n",
+-    "def get_y(path, height):\n",
+-    "    \"\"\"Gets the y value from the image filename\"\"\"\n",
+-    "    # print(path.split(\"_\")[2])\n",
+-    "    return (float(int(path.split(\"_\")[2])) - height/2) / (height/2)\n",
+-    "\n",
+-    "class XYDataset(torch.utils.data.Dataset):\n",
+-    "    \n",
+-    "    def __init__(self, directory, preprocess, is_training=True):\n",
+-    "        self.directory = directory\n",
+-    "        self.preprocess = preprocess     # use weights.transform() for torchvision with version > 0.13\n",
+-    "        self.image_paths = glob.glob(os.path.join(self.directory, '*.jpg'))\n",
+-    "        self.is_training = is_training\n",
+-    "    \n",
+-    "    def __len__(self):\n",
+-    "        return len(self.image_paths)\n",
+-    "    \n",
+-    "    def __getitem__(self, index):\n",
+-    "        image_path = str(self.image_paths[index])\n",
+-    "        \n",
+-    "        image = PIL.Image.open(image_path)\n",
+-    "        width, height = image.size\n",
+-    "        # print(width, height)\n",
+-    "        x = float(get_x(os.path.basename(image_path), width))\n",
+-    "        y = float(get_y(os.path.basename(image_path), height))\n",
+-    "        offset = [x, y]\n",
+-    "\n",
+-    "        image_tf, offset_tf = self.preprocess(image, offset, self.is_training)\n",
+-    "        '''\n",
+-    "        if TRAIN_MODEL == 'inception_v3':\n",
+-    "            image = transforms.functional.resize(image, (299, 299))\n",
+-    "        else:\n",
+-    "            image = transforms.functional.resize(image, (224, 224))\n",
+-    "        image = transforms.functional.to_tensor(image)\n",
+-    "        image = image.numpy()[::-1].copy()\n",
+-    "        image = torch.from_numpy(image)\n",
+-    "        image = transforms.functional.normalize(image, [0.485, 0.456, 0.406], [0.229, 0.224, 0.225])\n",
+-    "        '''\n",
+-    "        # return image, torch.tensor([x, y]).float()\n",
+-    "        return image_tf, offset_tf\n",
+-    "\n",
+-    "#dataset = XYDataset(os.path.join(dir_depo, 'dataset_xy'), preprocess[0], random_hflips=False)  # preprocess[0] : preprocess for model"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Split dataset into train and test sets\n",
+-    "Once we read dataset, we will split data set in train and test sets. In this example we split train and test a 90%-10%. The test set will be used to verify the accuracy of the model we train."
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "%cd \"../../jetbot/utils\"\n",
+-    "import os\n",
+-    "from utils.split_files import dataset_splitter\n",
+-    "test_percent = 0.1\n",
+-    "dir_data_files = os.path.join(dir_depo, 'dataset_xy')\n",
+-    "dir_split_files = os.path.join(dir_data_files+\"_split\")\n",
+-    "dataset_splitter(dir_data_files, dir_split_files, test_percent)\n",
+-    "\n",
+-    "train_dataset = XYDataset(os.path.join(dir_split_files, 'train'), preprocess[1], is_training=True)\n",
+-    "test_dataset =XYDataset(os.path.join(dir_split_files, 'test'), preprocess[1], is_training=False)"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Create data loaders to load data sets in batches\n",
+-    "\n",
+-    "We use ``DataLoader`` class to load data in batches, shuffle data and allow using multi-subprocesses. In this example we use batch size of 8. Batch size will be based on memory available with your GPU and it can impact accuracy of the model, e.g. batch_size=64."
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "train_loader = torch.utils.data.DataLoader(\n",
+-    "    train_dataset,\n",
+-    "    batch_size=8,\n",
+-    "    shuffle=True,\n",
+-    "    num_workers=0\n",
+-    ")\n",
+-    "\n",
+-    "test_loader = torch.utils.data.DataLoader(\n",
+-    "    test_dataset,\n",
+-    "    batch_size=8,\n",
+-    "    shuffle=True,\n",
+-    "    num_workers=0\n",
+-    ")"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Processor used for training\n",
+-    "1. You may use CPU or GPU for training the model by checking the check widget below.\n",
+-    "2. If you use GPU for training, the model you selected (in \"TRAIN_MODEL\") will be transferred for execution on the GPU"
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "# ** you may use CPU or GPU for training\n",
+-    "processor = 'GPU'\n",
+-    "if processor == 'GPU':\n",
+-    "    device = torch.device('cuda')\n",
+-    "    print(\"torch cuda version : \", torch.version.cuda)\n",
+-    "    print(\"cuda is available for pytorch: \", torch.cuda.is_available())    \n",
+-    "elif processor == 'CPU':\n",
+-    "    device = torch.device('cpu')\n",
+-    "else:\n",
+-    "    device = torch.device('cpu')\n",
+-    "model = model.float()\n",
+-    "model = model.to(device, dtype=torch.float)\n"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Define Learning Algorithm for training Neural Network Model:\n",
+-    "1. You can use the following learning algorithms (the parameter setting `TRAIN_METHOD` above) for training a model:\n",
+-    "\"Adam\", \"SGD\", \"ASGD\", \"Adadelta\", \"RAdam\"; the parameters lr=0.01, momentum=0.92 is needed for SGD.\n",
+-    "2. Reference web site : https://pytorch.org/docs/stable/optim.html#algorithms"
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "TRAIN_METHOD = 'AdamW'\n",
+-    "\n",
+-    "LR = 0.0001             # 0.01\n",
+-    "WEIGHT_DECAY = 0.0001   # 5e-4,\n",
+-    "NUM_EPOCHS = 3\n",
+-    "MOMENTUM = 0.95"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Train Regression:\n",
+-    "\n",
+-    "1. The training record is stored in the directory set by variable `dir_training_records` in the cell below.\n",
+-    "2. The trained model for road following is saved in directory `DIR_RC_MODEL_REPO` with file name `BEST_MODEL_PATH` in the cell below, and the `torch_model_tbl.csv` in the directory `DIR_MODEL_REPO` will be updated accordingly. \n",
+-    "3. We train for 70 epochs and save the best model if the loss is reduced.\n",
+-    "4. The parameters or variables you may be modified as you want."
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "%cd \"../../jetbot/utils\"\n",
+-    "# %matplotlib inline\n",
+-    "\n",
+-    "from rich.panel import Panel\n",
+-    "from rich.console import Group\n",
+-    "from rich.live import Live\n",
+-    "from rich.progress import Progress, TextColumn, BarColumn, TimeElapsedColumn, TimeRemainingColumn, MofNCompleteColumn\n",
+-    "from rich.table import Column\n",
+-    "\n",
+-    "from utils.training_profile import *\n",
+-    "\n",
+-    "dir_training_records = os.path.join(dir_depo, processor, 'training records', \"road_following\", TRAIN_MODEL)\n",
+-    "os.makedirs(dir_training_records, exist_ok=True)\n",
+-    "\n",
+-    "INFO_TRAIN = f\"NoEpoch{NUM_EPOCHS:d}_LR{LR:.4E}_WD{WEIGHT_DECAY:.4E}_MT{MOMENTUM:.3f}\"\n",
+-    "info_train = [NUM_EPOCHS, LR, MOMENTUM, WEIGHT_DECAY]\n",
+-    "\n",
+-    "# The directory for saving the trained models on HOST PC\n",
+-    "DIR_MODEL_REPO = os.path.join(dir_depo, processor, 'model_repo')\n",
+-    "os.makedirs(DIR_MODEL_REPO, exist_ok=True)\n",
+-    "DIR_RC_MODEL_REPO = os.path.join(DIR_MODEL_REPO, 'road_following')\n",
+-    "os.makedirs(DIR_RC_MODEL_REPO, exist_ok=True)\n",
+-    "\n",
+-    "BEST_MODEL_NAME = \"best_steering_model_xy_\" + TRAIN_MODEL\n",
+-    "BEST_MODEL_PATH = os.path.join(DIR_RC_MODEL_REPO, BEST_MODEL_NAME + \".pth\")\n",
+-    "MODEL_PREPROCESS_PATH_NANO = os.path.join(DIR_RC_MODEL_REPO, BEST_MODEL_NAME + \"_preprocess_nano.pth\")\n",
+-    "MODEL_PREPROCESS_PATH = os.path.join(DIR_RC_MODEL_REPO, BEST_MODEL_NAME + \"_preprocess.pth\")\n",
+-    "\n",
+-    "optimizer = getattr(optim, TRAIN_METHOD)(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)\n",
+-    "\n",
+-    "loss_data = []\n",
+-    "lt_epoch = []       # learning time per epoch\n",
+-    "lt_sample = []      # learning time per epoch\n",
+-    "\n",
+-    "batch_size = len(train_loader)\n",
+-    "show_batch_progress = True   # Set True if you need to show the batch learning progress in an epoch\n",
+-    "show_training_plot = False  # Set True if you need to show the convergent profile during training\n",
+-    "\n",
+-    "best_loss = None\n",
+-    "progress = Progress(TextColumn(\"[progress.description]{task.description}\"),\n",
+-    "                    MofNCompleteColumn(table_column=Column(footer='finished/total')),\n",
+-    "                    BarColumn(),\n",
+-    "                    TextColumn(\"[progress.percentage]{task.percentage:>3.0f}%\"),\n",
+-    "                    TimeElapsedColumn(),\n",
+-    "                    TimeRemainingColumn(elapsed_when_finished=True)\n",
+-    "                    )\n",
+-    "last_epoch = 0\n",
+-    "epoch_progress = progress.add_task(description=f\"Training Progress\",\n",
+-    "                                   completed=last_epoch, total=NUM_EPOCHS)\n",
+-    "validation_progress = progress.add_task(description=f\"Validation Progress\",\n",
+-    "                                        total=len(test_loader))\n",
+-    "batch_progress = progress.add_task(description=f\"Batch Training Progress in the {last_epoch}th batch\",\n",
+-    "                                   total=len(train_loader))\n",
+-    "\n",
+-    "progress_group = Group(Panel(progress, title=f\"Progress of Training Model ----- {TRAIN_MODEL} -----\"))\n",
+-    "\n",
+-    "best_loss = 1e9\n",
+-    "with Live(progress_group):\n",
+-    "    for epoch in range(NUM_EPOCHS):\n",
+-    "        start_epoch = time.time()\n",
+-    "\n",
+-    "        model.train()\n",
+-    "        train_loss = 0.0\n",
+-    "        for idx, (images, labels) in enumerate(train_loader):\n",
+-    "            start_sample = time.time()\n",
+-    "\n",
+-    "            images = images.to(device)\n",
+-    "            labels = labels.to(device)\n",
+-    "            optimizer.zero_grad()\n",
+-    "            if TRAIN_MODEL == 'inception_v3':\n",
+-    "                outputs = model(images)\n",
+-    "                loss_main = tf.mse_loss(outputs.logits, labels, reduction='mean')\n",
+-    "                loss_aux = tf.mse_loss(outputs.aux_logits, labels, reduction='mean')\n",
+-    "                loss = loss_main + 0.3 * loss_aux  # weighting aux with 0.3 is the same as that stated in paper\n",
+-    "\n",
+-    "            elif TRAIN_MODEL == 'googlenet':\n",
+-    "                outputs = model(images)\n",
+-    "                loss_main = tf.mse_loss(outputs.logits, labels, reduction='mean')\n",
+-    "                loss_aux1 = tf.mse_loss(outputs.aux_logits1, labels, reduction='mean')\n",
+-    "                loss_aux2 = tf.mse_loss(outputs.aux_logits2, labels, reduction='mean')\n",
+-    "                loss = loss_main + 0.3 * loss_aux1 + 0.3 * loss_aux2  # weighting aux with 0.3 is the same as that stated in paper\n",
+-    "\n",
+-    "            else:\n",
+-    "                outputs = model(images)\n",
+-    "                loss = tf.mse_loss(outputs, labels, reduction='mean')\n",
+-    "\n",
+-    "            train_loss += float(loss.item())\n",
+-    "            loss.backward()\n",
+-    "            optimizer.step()\n",
+-    "\n",
+-    "            end_sample = time.time()\n",
+-    "            lt_sample.append(end_sample - start_sample)\n",
+-    "\n",
+-    "            if show_batch_progress:\n",
+-    "                progress.update(batch_progress, description=f\"Batch Training Progress in the {epoch}th epoch: \",\n",
+-    "                                advance=1)\n",
+-    "\n",
+-    "        train_loss /= len(train_loader)\n",
+-    "\n",
+-    "        model.eval()\n",
+-    "        test_loss = 0.0\n",
+-    "        for idx, (images, labels) in enumerate(test_loader):\n",
+-    "            images = images.to(device)\n",
+-    "            labels = labels.to(device)\n",
+-    "            outputs = model(images)\n",
+-    "            loss = tf.mse_loss(outputs, labels)\n",
+-    "            test_loss += float(loss.item())\n",
+-    "            progress.update(validation_progress, description=f\"Validation Progress in the {epoch}th epoch: \",\n",
+-    "                            advance=1)\n",
+-    "        test_loss /= len(test_loader)\n",
+-    "\n",
+-    "        progress.update(epoch_progress, advance=1)\n",
+-    "        progress.reset(validation_progress)\n",
+-    "        progress.reset(batch_progress)\n",
+-    "\n",
+-    "        end_epoch = time.time()\n",
+-    "        lt_epoch.append(end_epoch - start_epoch)\n",
+-    "\n",
+-    "        if best_loss is None or test_loss < best_loss :\n",
+-    "            torch.save(model.state_dict(), BEST_MODEL_PATH)\n",
+-    "            best_loss = test_loss\n",
+-    "            best_epoch = epoch\n",
+-    "\n",
+-    "        loss_data.append([train_loss, test_loss])\n",
+-    "\n",
+-    "        # function plot_loss() is imported from jetbot.utils\n",
+-    "        # if epoch % 3 == 0 or epoch == NUM_EPOCHS:\n",
+-    "        show_training_plot = True\n",
+-    "\n",
+-    "        save_plot = False\n",
+-    "        if epoch >= NUM_EPOCHS - 1:\n",
+-    "            save_plot = True\n",
+-    "        plot_loss(loss_data=loss_data, best_loss=best_loss, best_epoch=best_epoch, no_epoch=NUM_EPOCHS, epoch=epoch, info_train=info_train,\n",
+-    "                  dir_training_records=dir_training_records, # the directory stored training records\n",
+-    "                  train_model=TRAIN_MODEL, train_method=TRAIN_METHOD, processor=processor, # this 2 parameters are for plot title only\n",
+-    "                  show_training_plot=show_training_plot, save_plot=save_plot)\n",
+-    "\n",
+-    "overall_time = [t for t in progress.tasks if t.id == epoch_progress][0].finished_time\n",
+-    "\n",
+-    "# function lt_plot() is imported from jetbot.utils\n",
+-    "lt_plot(lt_epoch=lt_epoch, lt_sample=lt_sample, overall_time=overall_time, info_train=info_train,\n",
+-    "        dir_training_records=dir_training_records, # the directory stored training records\n",
+-    "        train_model=TRAIN_MODEL, train_method=TRAIN_METHOD, processor=processor, save_plot=save_plot) # this 2 parameters are for plot title only\n",
+-    "\n",
+-    "# save the preprocess module created from model_selection.py module\n",
+-    "torch.save(preprocess[0], MODEL_PREPROCESS_PATH_NANO)  # for jetson nano\n",
+-    "torch.save(preprocess,  MODEL_PREPROCESS_PATH)\n",
+-    "\n"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "### Save the file path of the trained model\n",
+-    "The file path of the trained model (model_path) and the associated preprocess module (preprocess_path) are stored in `torch_model_tbl.csv` under the directory `DIR_MODEL_REPO`."
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "import pandas as pd\n",
+-    "\n",
+-    "df_file = os.path.join(DIR_MODEL_REPO, 'torch_model_tbl.csv')\n",
+-    "model_path = \"./road_following/\" + BEST_MODEL_NAME + \".pth\"\n",
+-    "preprocess_nano_path = \"./road_following/\" + BEST_MODEL_NAME + \"_preprocess_nano.pth\"\n",
+-    "preprocess_path = \"./road_following/\" + BEST_MODEL_NAME + \"_preprocess.pth\"\n",
+-    "if os.path.isfile(df_file):\n",
+-    "    df = pd.read_csv(df_file, header=None)\n",
+-    "else:\n",
+-    "    df = pd.DataFrame(columns=['model_function', 'model_type', 'model_path', 'preprocess_nano_path', 'preprocess_path'])\n",
+-    "\n",
+-    "# 先將新資料建立成一個新的 DataFrame, 使用 concat 進行合併\n",
+-    "new_row = pd.DataFrame([[\"classifier\", model_type, model_path, preprocess_nano_path, preprocess_path]], columns=df.columns)\n",
+-    "df = pd.concat([df, new_row], axis=0, ignore_index=False)\n",
+-    "\n",
+-    "df = df.drop_duplicates()\n",
+-    "df.to_csv(df_file, header=False, index=False)\n",
+-    "print('Training is completed! \\n you can close the figures by restart/shut down the kernel!')"
+-   ]
+-  },
+-  {
+-   "cell_type": "markdown",
+-   "metadata": {},
+-   "source": [
+-    "1. Once the model is trained, it will generate a pytorch model file ``best_steering_model_xy_<TRAIN_MODEL>.pth`` and update the file `torch_model_tbl.csv` in `PC` directories as set in `DIR_RC_MODEL_REPO` and `DIR_MODEL_REPO`, respectively; then you have to  copy these 2 files to the `jetbot` directories `model_repo\\road_following` and `model_repo`, respectively. Then you can use them for inferencing by starting `jupyter lab of jetbot` and running `live_demo.ipynb`.\n",
+-    "2. To run the model with Nvidia TensorRT support, you have to create a TensorRT engine by using `live_demo_build_trt.ipynb` which will covert the  generated pytorch model file to a TensorRT engine; then you can execute `live_demo_trt.ipynb` with the created engine.\n"
+-   ]
+-  },
+-  {
+-   "cell_type": "code",
+-   "execution_count": null,
+-   "metadata": {},
+-   "outputs": [],
+-   "source": [
+-    "from ipywidgets import widgets\n",
+-    "from time import sleep\n",
+-    "\n",
+-    "def start_upload_to_jetson():\n",
+-    "    from utils.remote_files_management import save_files_to_remote\n",
+-    "    upload_to_jetson = True\n",
+-    "    sleep(10)\n",
+-    "    # The directory for uploading the trained models on Jetson Nano\n",
+-    "    JETSON_DIR_MODEL_REPO = \"/home/cuterbot/model_repo\"\n",
+-    "    if upload_to_jetson:\n",
+-    "        save_files_to_remote(remote_host=remote_nano_ip,\n",
+-    "                             remote_dir=JETSON_DIR_MODEL_REPO,\n",
+-    "                             local_dir=DIR_MODEL_REPO)\n",
+-    "\n",
+-    "button_OK = widgets.Button(description='OK', tooltip='Click to start upload the trained models', icon=\"start\")\n",
+-    "button_OK.style.button_color='lightblue'\n",
+-    "button_OK.on_click(start_upload_to_jetson)\n",
+-    "display(button_OK)"
+-   ]
+-  }
+- ],
+- "metadata": {
+-  "kernelspec": {
+-   "display_name": "Python 3 (ipykernel)",
+-   "language": "python",
+-   "name": "python3"
+-  },
+-  "language_info": {
+-   "codemirror_mode": {
+-    "name": "ipython",
+-    "version": 3
+-   },
+-   "file_extension": ".py",
+-   "mimetype": "text/x-python",
+-   "name": "python",
+-   "nbconvert_exporter": "python",
+-   "pygments_lexer": "ipython3",
+-   "version": "3.14.2"
+-  }
+- },
+- "nbformat": 4,
+- "nbformat_minor": 4
+-}
+Index: notebooks/road_following/train_model.ipynb
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>{\r\n \"cells\": [\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {\r\n    \"tags\": []\r\n   },\r\n   \"source\": [\r\n    \"# Road Follower - Train Model\\n\",\r\n    \"\\n\",\r\n    \"In this notebook we will train a neural network to take an input image, and output a set of x, y values corresponding to a target.\\n\",\r\n    \"\\n\",\r\n    \"We will be using PyTorch deep learning framework to train ResNet18 neural network architecture model for road follower application.\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": 1,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": [\r\n    \"import torch\\n\",\r\n    \"import torch.optim as optim\\n\",\r\n    \"import torch.nn.functional as F\\n\",\r\n    \"import torchvision\\n\",\r\n    \"import torchvision.datasets as datasets\\n\",\r\n    \"import torchvision.models as models\\n\",\r\n    \"import torchvision.transforms as transforms\\n\",\r\n    \"import glob\\n\",\r\n    \"import PIL.Image\\n\",\r\n    \"import os\\n\",\r\n    \"import numpy as np\\n\",\r\n    \"import ipywidgets\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"### Download and extract data\\n\",\r\n    \"\\n\",\r\n    \"Before you start, you should upload the ``road_following_<Date&Time>.zip`` file that you created in the ``data_collection.ipynb`` notebook on the robot. \\n\",\r\n    \"\\n\",\r\n    \"> If you're training on the JetBot you collected data on, you can skip this!\\n\",\r\n    \"\\n\",\r\n    \"You should then extract this dataset by calling the command below:\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": null,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": [\r\n    \"import zipfile\\n\",\r\n    \"# !unzip -q road_following.zip\\n\",\r\n    \"with zipfile.ZipFile('dataset_xy.zip', 'r') as zip_ref:\\n\",\r\n    \"    zip_ref.extractall()\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"You should see a folder named ``dataset_xy`` appear in the file browser.\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"### Create Dataset Instance\\n\",\r\n    \"\\n\",\r\n    \"Here we create a custom ``torch.utils.data.Dataset`` implementation, which implements the ``__len__`` and ``__getitem__`` functions.  This class\\n\",\r\n    \"is responsible for loading images and parsing the x, y values from the image filenames.  Because we implement the ``torch.utils.data.Dataset`` class,\\n\",\r\n    \"we can use all of the torch data utilities :)\\n\",\r\n    \"\\n\",\r\n    \"We hard coded some transformations (like color jitter) into our dataset.  We made random horizontal flips optional (in case you want to follow a non-symmetric path, like a road\\n\",\r\n    \"where we need to 'stay right').  If it doesn't matter whether your robot follows some convention, you could enable flips to augment the dataset.\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": null,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": [\r\n    \"def get_x(path, width):\\n\",\r\n    \"    \\\"\\\"\\\"Gets the x value from the image filename\\\"\\\"\\\"\\n\",\r\n    \"    return (float(int(path.split(\\\"_\\\")[1])) - width/2) / (width/2)\\n\",\r\n    \"\\n\",\r\n    \"def get_y(path, height):\\n\",\r\n    \"    \\\"\\\"\\\"Gets the y value from the image filename\\\"\\\"\\\"\\n\",\r\n    \"    return (float(int(path.split(\\\"_\\\")[2])) - height/2) / (height/2)\\n\",\r\n    \"\\n\",\r\n    \"class XYDataset(torch.utils.data.Dataset):\\n\",\r\n    \"    \\n\",\r\n    \"    def __init__(self, directory, random_hflips=False):\\n\",\r\n    \"        self.directory = directory\\n\",\r\n    \"        self.random_hflips = random_hflips\\n\",\r\n    \"        self.image_paths = glob.glob(os.path.join(self.directory, '*.jpg'))\\n\",\r\n    \"        self.color_jitter = transforms.ColorJitter(0.3, 0.3, 0.3, 0.3)\\n\",\r\n    \"    \\n\",\r\n    \"    def __len__(self):\\n\",\r\n    \"        return len(self.image_paths)\\n\",\r\n    \"    \\n\",\r\n    \"    def __getitem__(self, idx):\\n\",\r\n    \"        image_path = self.image_paths[idx]\\n\",\r\n    \"        \\n\",\r\n    \"        image = PIL.Image.open(image_path)\\n\",\r\n    \"        width, height = image.size\\n\",\r\n    \"        x = float(get_x(os.path.basename(image_path), width))\\n\",\r\n    \"        y = float(get_y(os.path.basename(image_path), height))\\n\",\r\n    \"      \\n\",\r\n    \"        if float(np.random.rand(1)) > 0.5:\\n\",\r\n    \"            image = transforms.functional.hflip(image)\\n\",\r\n    \"            x = -x\\n\",\r\n    \"        \\n\",\r\n    \"        image = self.color_jitter(image)\\n\",\r\n    \"        image = transforms.functional.resize(image, (224, 224))\\n\",\r\n    \"        image = transforms.functional.to_tensor(image)\\n\",\r\n    \"        image = image.numpy()[::-1].copy()\\n\",\r\n    \"        image = torch.from_numpy(image)\\n\",\r\n    \"        image = transforms.functional.normalize(image, [0.485, 0.456, 0.406], [0.229, 0.224, 0.225])\\n\",\r\n    \"        \\n\",\r\n    \"        return image, torch.tensor([x, y]).float()\\n\",\r\n    \"    \\n\",\r\n    \"dataset = XYDataset('dataset_xy', random_hflips=False)\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"### Split dataset into train and test sets\\n\",\r\n    \"Once we read dataset, we will split data set in train and test sets. In this example we split train and test a 90%-10%. The test set will be used to verify the accuracy of the model we train.\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": null,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": [\r\n    \"test_percent = 0.1\\n\",\r\n    \"num_test = int(test_percent * len(dataset))\\n\",\r\n    \"train_dataset, test_dataset = torch.utils.data.random_split(dataset, [len(dataset) - num_test, num_test])\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"### Create data loaders to load data in batches\\n\",\r\n    \"\\n\",\r\n    \"We use ``DataLoader`` class to load data in batches, shuffle data and allow using multi-subprocesses. In this example we use batch size of 64. Batch size will be based on memory available with your GPU and it can impact accuracy of the model.\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": null,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": [\r\n    \"train_loader = torch.utils.data.DataLoader(\\n\",\r\n    \"    train_dataset,\\n\",\r\n    \"    batch_size=8,\\n\",\r\n    \"    shuffle=True,\\n\",\r\n    \"    num_workers=0\\n\",\r\n    \")\\n\",\r\n    \"\\n\",\r\n    \"test_loader = torch.utils.data.DataLoader(\\n\",\r\n    \"    test_dataset,\\n\",\r\n    \"    batch_size=8,\\n\",\r\n    \"    shuffle=True,\\n\",\r\n    \"    num_workers=0\\n\",\r\n    \")\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"### Define Neural Network Model \\n\",\r\n    \"\\n\",\r\n    \"We use ResNet-18 model available on PyTorch TorchVision. \\n\",\r\n    \"\\n\",\r\n    \"In a process called transfer learning, we can repurpose a pre-trained model (trained on millions of images) for a new task that has possibly much less data available.\\n\",\r\n    \"\\n\",\r\n    \"\\n\",\r\n    \"More details on ResNet-18 : https://github.com/pytorch/vision/blob/master/torchvision/models/resnet.py\\n\",\r\n    \"\\n\",\r\n    \"More Details on Transfer Learning: https://www.youtube.com/watch?v=yofjFQddwHE \"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": null,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": [\r\n    \"model = models.resnet18(pretrained=True)\\n\",\r\n    \"# model = models.resnet50(pretrained=True)\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"ResNet model has fully connect (fc) final layer with 512 as ``in_features`` and we will be training for regression thus ``out_features`` as 1\\n\",\r\n    \"\\n\",\r\n    \"Finally, we transfer our model for execution on the GPU\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": null,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": [\r\n    \"# model.fc = torch.nn.Linear(512, 2)\\n\",\r\n    \"model.fc = torch.nn.Linear(model.fc.in_features, 2)\\n\",\r\n    \"device = torch.device('cuda')\\n\",\r\n    \"model = model.to(device)\"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"### Train Regression:\\n\",\r\n    \"\\n\",\r\n    \"We train for 70 epochs and save best model if the loss is reduced. \"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": null,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": [\r\n    \"%matplotlib inline\\n\",\r\n    \"import matplotlib.pyplot as plt\\n\",\r\n    \"from IPython.display import clear_output\\n\",\r\n    \"\\n\",\r\n    \"fig, ax = plt.subplots(figsize=(12, 6))\\n\",\r\n    \"font_title = {'weight': 'medium', 'fontsize': 18}\\n\",\r\n    \"font = {'weight': 'normal', 'size': 12}\\n\",\r\n    \"\\n\",\r\n    \"def plot_loss(loss_data, best_loss):\\n\",\r\n    \"    plt.cla()\\n\",\r\n    \"    epochs = range(len(loss_data))\\n\",\r\n    \"    ld_train = [ld[0] for ld in loss_data]\\n\",\r\n    \"    ld_test = [ld[1] for ld in loss_data]\\n\",\r\n    \"    ax.semilogy(epochs, ld_train, \\\"r-\\\", linewidth=1.0, label=\\\"Training Loss:{:.4f}\\\".format(ld_train[-1]))\\n\",\r\n    \"    ax.semilogy(epochs, ld_test, 'bs--', linewidth=1.0, label=\\\"Test Loss:{:.4f}\\\".format(ld_test[-1]))\\n\",\r\n    \"\\n\",\r\n    \"    ax.set_xlim(0, int(epochs[-1]*1.1) + 1)\\n\",\r\n    \"    xlim = epochs[-1] + 2\\n\",\r\n    \"    ax.set_xlim(0, xlim)\\n\",\r\n    \"    plt.legend(fontsize=12)\\n\",\r\n    \"    plt.title(\\\"Training convergence plot \\\\n current best test loss : {:.4f}\\\".format(best_loss), fontdict=font_title)\\n\",\r\n    \"    plt.xlabel('epoch', fontdict=font)\\n\",\r\n    \"    plt.ylabel('loss', fontdict=font)\\n\",\r\n    \"\\n\",\r\n    \"    display(fig)\\n\",\r\n    \"    \\n\",\r\n    \"NUM_EPOCHS = 3\\n\",\r\n    \"BEST_MODEL_PATH = 'best_steering_model_xy.pth'\\n\",\r\n    \"best_loss = 1e9\\n\",\r\n    \"\\n\",\r\n    \"optimizer = optim.Adam(model.parameters())\\n\",\r\n    \"loss_data = []\\n\",\r\n    \"\\n\",\r\n    \"for epoch in range(NUM_EPOCHS):\\n\",\r\n    \"    \\n\",\r\n    \"    model.train()\\n\",\r\n    \"    train_loss = 0.0\\n\",\r\n    \"    for images, labels in iter(train_loader):\\n\",\r\n    \"        images = images.to(device)\\n\",\r\n    \"        labels = labels.to(device)\\n\",\r\n    \"        optimizer.zero_grad()\\n\",\r\n    \"        outputs = model(images)\\n\",\r\n    \"        loss = F.mse_loss(outputs, labels)\\n\",\r\n    \"        train_loss += float(loss)\\n\",\r\n    \"        loss.backward()\\n\",\r\n    \"        optimizer.step()\\n\",\r\n    \"    train_loss /= len(train_loader)\\n\",\r\n    \"    \\n\",\r\n    \"    model.eval()\\n\",\r\n    \"    test_loss = 0.0\\n\",\r\n    \"    for images, labels in iter(test_loader):\\n\",\r\n    \"        images = images.to(device)\\n\",\r\n    \"        labels = labels.to(device)\\n\",\r\n    \"        outputs = model(images)\\n\",\r\n    \"        loss = F.mse_loss(outputs, labels)\\n\",\r\n    \"        test_loss += float(loss)\\n\",\r\n    \"    test_loss /= len(test_loader)\\n\",\r\n    \"\\n\",\r\n    \"   \\n\",\r\n    \"    if test_loss < best_loss:\\n\",\r\n    \"        torch.save(model.state_dict(), BEST_MODEL_PATH)\\n\",\r\n    \"        best_loss = test_loss\\n\",\r\n    \"    \\n\",\r\n    \"    loss_data.append([train_loss, test_loss])\\n\",\r\n    \"    plot_loss(loss_data, best_loss)\\n\",\r\n    \"    print('Training performance of the model at %ith epoch --- training lose: %f, test loss: %f' \\\\\\n\",\r\n    \"          % (epoch+1, train_loss, test_loss))\\n\",\r\n    \"    clear_output(wait=True)\\n\",\r\n    \" \"\r\n   ]\r\n  },\r\n  {\r\n   \"cell_type\": \"code\",\r\n   \"execution_count\": null,\r\n   \"metadata\": {},\r\n   \"outputs\": [],\r\n   \"source\": []\r\n  },\r\n  {\r\n   \"cell_type\": \"markdown\",\r\n   \"metadata\": {},\r\n   \"source\": [\r\n    \"Once the model is trained, it will generate ``best_steering_model_xy.pth`` file which you can use for inferencing in the live demo notebook.\\n\",\r\n    \"\\n\",\r\n    \"If you trained on a different machine other than JetBot, you'll need to upload this to the JetBot to the ``road_following`` example folder.\"\r\n   ]\r\n  }\r\n ],\r\n \"metadata\": {\r\n  \"kernelspec\": {\r\n   \"display_name\": \"Python 3\",\r\n   \"language\": \"python\",\r\n   \"name\": \"python3\"\r\n  },\r\n  \"language_info\": {\r\n   \"codemirror_mode\": {\r\n    \"name\": \"ipython\",\r\n    \"version\": 3\r\n   },\r\n   \"file_extension\": \".py\",\r\n   \"mimetype\": \"text/x-python\",\r\n   \"name\": \"python\",\r\n   \"nbconvert_exporter\": \"python\",\r\n   \"pygments_lexer\": \"ipython3\",\r\n   \"version\": \"3.6.9\"\r\n  }\r\n },\r\n \"nbformat\": 4,\r\n \"nbformat_minor\": 4\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/notebooks/road_following/train_model.ipynb b/notebooks/road_following/train_model.ipynb
+--- a/notebooks/road_following/train_model.ipynb	(revision 486bd3284f2eef84d1d54cb7d5f53c453fb00a00)
++++ b/notebooks/road_following/train_model.ipynb	(date 1796803396357)
+@@ -15,9 +15,7 @@
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": 1,
+    "metadata": {},
+-   "outputs": [],
+    "source": [
+     "import torch\n",
+     "import torch.optim as optim\n",
+@@ -31,7 +29,9 @@
+     "import os\n",
+     "import numpy as np\n",
+     "import ipywidgets"
+-   ]
++   ],
++   "outputs": [],
++   "execution_count": null
+   },
+   {
+    "cell_type": "markdown",
+@@ -48,15 +48,15 @@
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": null,
+    "metadata": {},
+-   "outputs": [],
+    "source": [
+     "import zipfile\n",
+     "# !unzip -q road_following.zip\n",
+     "with zipfile.ZipFile('dataset_xy.zip', 'r') as zip_ref:\n",
+     "    zip_ref.extractall()"
+-   ]
++   ],
++   "outputs": [],
++   "execution_count": null
+   },
+   {
+    "cell_type": "markdown",
+@@ -81,9 +81,7 @@
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": null,
+    "metadata": {},
+-   "outputs": [],
+    "source": [
+     "def get_x(path, width):\n",
+     "    \"\"\"Gets the x value from the image filename\"\"\"\n",
+@@ -126,7 +124,9 @@
+     "        return image, torch.tensor([x, y]).float()\n",
+     "    \n",
+     "dataset = XYDataset('dataset_xy', random_hflips=False)"
+-   ]
++   ],
++   "outputs": [],
++   "execution_count": null
+   },
+   {
+    "cell_type": "markdown",
+@@ -138,14 +138,14 @@
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": null,
+    "metadata": {},
+-   "outputs": [],
+    "source": [
+     "test_percent = 0.1\n",
+     "num_test = int(test_percent * len(dataset))\n",
+     "train_dataset, test_dataset = torch.utils.data.random_split(dataset, [len(dataset) - num_test, num_test])"
+-   ]
++   ],
++   "outputs": [],
++   "execution_count": null
+   },
+   {
+    "cell_type": "markdown",
+@@ -158,9 +158,7 @@
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": null,
+    "metadata": {},
+-   "outputs": [],
+    "source": [
+     "train_loader = torch.utils.data.DataLoader(\n",
+     "    train_dataset,\n",
+@@ -175,7 +173,9 @@
+     "    shuffle=True,\n",
+     "    num_workers=0\n",
+     ")"
+-   ]
++   ],
++   "outputs": [],
++   "execution_count": null
+   },
+   {
+    "cell_type": "markdown",
+@@ -195,13 +195,13 @@
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": null,
+    "metadata": {},
+-   "outputs": [],
+    "source": [
+     "model = models.resnet18(pretrained=True)\n",
+     "# model = models.resnet50(pretrained=True)"
+-   ]
++   ],
++   "outputs": [],
++   "execution_count": null
+   },
+   {
+    "cell_type": "markdown",
+@@ -214,15 +214,15 @@
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": null,
+    "metadata": {},
+-   "outputs": [],
+    "source": [
+     "# model.fc = torch.nn.Linear(512, 2)\n",
+     "model.fc = torch.nn.Linear(model.fc.in_features, 2)\n",
+     "device = torch.device('cuda')\n",
+     "model = model.to(device)"
+-   ]
++   ],
++   "outputs": [],
++   "execution_count": null
+   },
+   {
+    "cell_type": "markdown",
+@@ -235,9 +235,7 @@
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": null,
+    "metadata": {},
+-   "outputs": [],
+    "source": [
+     "%matplotlib inline\n",
+     "import matplotlib.pyplot as plt\n",
+@@ -308,14 +306,16 @@
+     "          % (epoch+1, train_loss, test_loss))\n",
+     "    clear_output(wait=True)\n",
+     " "
+-   ]
++   ],
++   "outputs": [],
++   "execution_count": null
+   },
+   {
+    "cell_type": "code",
+-   "execution_count": null,
+    "metadata": {},
++   "source": [],
+    "outputs": [],
+-   "source": []
++   "execution_count": null
+   },
+   {
+    "cell_type": "markdown",
