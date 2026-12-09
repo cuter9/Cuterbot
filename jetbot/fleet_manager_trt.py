@@ -59,7 +59,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         self.closest_object = None
         self.is_detecting = True
         self.is_detected = False
-        self.is_loaded = False
+        self.fm_is_loaded = False
 
         self.robot = None
         self.capturer = None

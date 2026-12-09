@@ -48,6 +48,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
     # blocked = Float(default_value=0).tag(config=True)
     is_detected = Bool(default_value=False).tag(config=True)
 
+
     def __init__(self, init_sensor_fm=False):
 
         # causing the  re-instantiation error of camera and robot motor,
@@ -61,7 +62,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.closest_object = None
         self.is_detecting = True
         self.is_detected = False
-        self.is_loaded = False
+        self.fm_is_loaded = False
 
         self.robot = None
         self.capturer = None
@@ -88,6 +89,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.execution_time_fm = []
         # self.fps = []
 
+
     def execute_fm(self, change):
         if not self.enable_fm_exec:
             return
@@ -111,9 +113,15 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.load_road_cruiser()  # load_road_cruiser function in road_cruiser_trt module
         self.capturer.unobserve_all()
 
-        print("start running")
-        self.capturer.observe(self.execute_fm, names='value')
-        self.capturer.observe(self.execute_rc, names='value')
+        if self.rc_is_loaded:
+            print("start running!")
+            self.capturer.observe(self.execute_fm, names='value')
+            self.capturer.observe(self.execute_rc, names='value')
+        else:
+            print("The road cruiser model can not be loaded and check if the model is available? "
+                  "Start stopping !")
+            self.stop_fm()
+
 
     def execute(self, change):
         # print("start execution !")
