@@ -138,6 +138,7 @@
       <workItem from="1796800220558" duration="40000" />
       <workItem from="1796800266527" duration="3012000" />
       <workItem from="1796807430462" duration="180000" />
+      <workItem from="1796807622880" duration="463000" />
     </task>
     <task id="LOCAL-00001" summary="change pycharm env">
       <option name="closed" value="true" />
@@ -179,7 +180,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796807390621</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="change pycharm env">
+      <option name="closed" value="true" />
+      <created>1796807688325</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796807688325</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
