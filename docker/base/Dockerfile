@@ -65,7 +65,7 @@ RUN pip3 install matplotlib pillow sympy timm paramiko
 # TF 2.7
 RUN ln -s /usr/include/locale.h /usr/include/xlocale.h
 RUN pip3 install --verbose 'protobuf<4' 'Cython<3'
-RUN wget --no-check-certificate https://developer.download.nvidia.com/compute/redist/jp/v461/tensorflow/tensorflow-2.7.0+nv22.1-cp36-cp36m-linux_aarch64.whl
+RUN wget --quiet --no-check-certificate https://developer.download.nvidia.com/compute/redist/jp/v461/tensorflow/tensorflow-2.7.0+nv22.1-cp36-cp36m-linux_aarch64.whl
 RUN pip3 install --verbose tensorflow-2.7.0+nv22.1-cp36-cp36m-linux_aarch64.whl
 RUN rm tensorflow-2.7.0+nv22.1-cp36-cp36m-linux_aarch64.whl
 

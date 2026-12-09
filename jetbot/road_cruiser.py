@@ -54,7 +54,7 @@ class RoadCruiser(HasTraits):
         self.execution_time_rc = []
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
-        self.is_loaded = True
+        self.rc_is_loaded = True
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
@@ -63,9 +63,10 @@ class RoadCruiser(HasTraits):
             pth_model_name=pth_model_name,
             pretrained=False)
         if self.cruiser_model_pth is None:
-            self.is_loaded = False
+            self.rc_is_loaded = False
             print(
-                f"{pth_model_name} is not available in the current torchvision version {torchvision.__version__}")
+                f"{pth_model_name} is not available in the current torchvision version {torchvision.__version__}; "
+                f" or check if the model is in the models repository file folder.")
             return
 
         print('path of cruiser model: %s' % self.cruiser_model)
@@ -151,8 +152,9 @@ class RoadCruiser(HasTraits):
     def start_rc(self):
         # self.execute({'new': self.camera.value})
         self.load_road_cruiser()
-        if self.is_loaded:
+        if self.rc_is_loaded:
             print("start running!")
+            self.enable_rc_exec = True
             self.capturer.observe(self.execute_rc, names='value')
         else:
             print("The model can not be loaded, start stopping!")
@@ -160,6 +162,7 @@ class RoadCruiser(HasTraits):
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
+        self.enable_rc_exec = False
         print("start stopping!")
         # self.camera.unobserve(self.execute, names='value')
         self.capturer.unobserve_all()

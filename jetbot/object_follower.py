@@ -66,7 +66,7 @@ class ObjectFollower(ObjectDetector):
     cap_image = traitlets.Any()
     label = traitlets.Integer(default_value=1).tag(config=True)
     label_text = traitlets.Unicode(default_value='').tag(config=True)
-    speed_of = traitlets.Float(default_value=0).tag(config=True)
+    speed_of = traitlets.Float(default_value=0.2).tag(config=True)
     speed_gain_of = traitlets.Float(default_value=0.15).tag(config=True)
     speed_dev_of = traitlets.Float(default_value=0.5).tag(config=True)
     turn_gain_of = traitlets.Float(default_value=0.3).tag(config=True)
@@ -74,7 +74,7 @@ class ObjectFollower(ObjectDetector):
     target_view_of = traitlets.Float(default_value=0.6).tag(config=True)
     mean_view_of = traitlets.Float(default_value=0).tag(config=True)
     e_view_of = traitlets.Float(default_value=0).tag(config=True)
-    search_speed_of = traitlets.Float(default_value=0.2).tag(config=True)
+    search_speed_of = traitlets.Float(default_value=0.3).tag(config=True)
     blocked = traitlets.Float(default_value=0).tag(config=True)
     is_detecting = traitlets.Bool(default_value=True).tag(config=True)
 
@@ -86,7 +86,8 @@ class ObjectFollower(ObjectDetector):
         self.matching_detections = None
         self.object_center = None
         self.closest_object = None
-        self.speed_of = self.speed_gain_of
+        # self.speed_of = self.speed_gain_of
+        # self.speed_of = 0.0
         # self.is_detecting = True
 
         self.robot = None
@@ -208,7 +209,7 @@ class ObjectFollower(ObjectDetector):
                            (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (0, 255, 0), 5)
             self.ob_detect_count = self.ob_detect_duration_max
 
-            self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
+            self.mean_view_of = 0.6 * (bbox[2] - bbox[0]) + 0.4* self.mean_view_prev_of
             self.e_view_of = self.target_view_of - self.mean_view_of
             if np.abs(self.e_view_of / self.target_view_of) > 0.1:
                 self.speed_of = self.speed_of + self.speed_gain_of * self.e_view_of + self.speed_dev_of * (
@@ -223,6 +224,7 @@ class ObjectFollower(ObjectDetector):
                 self.robot.left(self.search_speed_of)
                 self.mean_view_of = 0.0
                 self.mean_view_prev_of = 0.0
+                self.speed_of = 0.2
                 self.is_detected = False
             else:
                 self.ob_detect_count -= 1

@@ -48,6 +48,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
     # blocked = Float(default_value=0).tag(config=True)
     is_detected = Bool(default_value=False).tag(config=True)
 
+
     def __init__(self, init_sensor_fm=False):
 
         # causing the  re-instantiation error of camera and robot motor,
@@ -61,7 +62,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.closest_object = None
         self.is_detecting = True
         self.is_detected = False
-        self.is_loaded = False
+        self.fm_is_loaded = False
 
         self.robot = None
         self.capturer = None
@@ -88,6 +89,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.execution_time_fm = []
         # self.fps = []
 
+
     def execute_fm(self, change):
         if not self.enable_fm_exec:
             return
@@ -104,16 +106,21 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.speed_fm = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
             self.enable_rc_exec = True
         else:
-            self.enable_rc_exec =False
+            self.enable_rc_exec = False
 
     def start_fm(self):
         self.load_object_detector()  # load object detector function in object follower module
         self.load_road_cruiser()  # load_road_cruiser function in road_cruiser_trt module
         self.capturer.unobserve_all()
 
-        print("start running")
-        self.capturer.observe(self.execute_fm, names='value')
-        self.capturer.observe(self.execute_rc, names='value')
+        if self.rc_is_loaded:
+            print("start running!")
+            self.capturer.observe(self.execute_fm, names='value')
+            self.capturer.observe(self.execute_rc, names='value')
+        else:
+            print("The road cruiser model can not be loaded and check if the model is available? ")
+            self.stop_fm()
+
 
     def execute(self, change):
         # print("start execution !")
@@ -185,6 +192,8 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
     def stop_fm(self):
         from jetbot.utils import plot_exec_time
+        self.stop_rc()
+        self.enable_fm_exec = False
         print("start stopping!")
 
         self.capturer.unobserve_all()
@@ -194,9 +203,9 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         # self.road_cruiser.stop_cruising(change)
         # plot execution time of road cruiser model processing
-        cruiser_model_name = "road cruiser model"
-        cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
-        plot_exec_time(self.execution_time_rc[1:], cruiser_model_name, cruiser_model_str)
+        # cruiser_model_name = "road cruiser model"
+        # cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
+        # plot_exec_time(self.execution_time_rc[1:], cruiser_model_name, cruiser_model_str)
 
         # plot execution time of fleet controller model processing
         follower_model_name = "fleet controller model"
