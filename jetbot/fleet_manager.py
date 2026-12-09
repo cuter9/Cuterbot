@@ -118,8 +118,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.capturer.observe(self.execute_fm, names='value')
             self.capturer.observe(self.execute_rc, names='value')
         else:
-            print("The road cruiser model can not be loaded and check if the model is available? "
-                  "Start stopping !")
+            print("The road cruiser model can not be loaded and check if the model is available? ")
             self.stop_fm()
 
 
