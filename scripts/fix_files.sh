@@ -1,4 +1,7 @@
 #!/bin/bash
+# Before run this script; run the commands below
+# sudo chmod +x $HOME/Cuterbot/scripts/fix_files.sh
+# sudo $HOME/Cuterbot/scripts/fix_files.sh
 
 sudo apt install dos2unix -y
 sudo chmod -R 777 ~/Cuterbot
