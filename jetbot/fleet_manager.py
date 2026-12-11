@@ -67,6 +67,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         dlink((self, 'steering_bias_fm'), (self, 'steering_bias_of'))
         dlink((self, 'target_view_fm'), (self, 'target_view_of'))
 
+        dlink((self, 'of_display_image'), (self, 'fm_display_image'))
         dlink((self, 'mean_view_of'), (self, 'mean_view_fm'))
         dlink((self, 'e_view_of'), (self, 'e_view_fm'))
 
