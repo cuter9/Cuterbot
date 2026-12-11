@@ -7,7 +7,7 @@ from jetbot.object_follower import object_center_detection
 
 # from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
 import traitlets
-from traitlets import Float, Bool, Any, observe
+from traitlets import Float, Bool, Any, observe, dlink
 
 import cv2
 import numpy as np
@@ -58,13 +58,13 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.ob_detect_duration_max = 10
 
         self.speed_fm = self.speed_rc
-        traitlets.dlink((self, 'speed_fm'), (self, 'speed_of'))
-        traitlets.dlink((self, 'speed_gain_fm'), (self, 'speed_gain_of'))
-        traitlets.dlink((self, 'speed_dev_fm'), (self, 'speed_dev_of'))
-        traitlets.dlink((self, 'turn_gain_fm'), (self, 'turn_gain_of'))
-        traitlets.dlink((self, 'steering_bias_fm'), (self, 'steering_bias_of'))
-        traitlets.dlink((self, 'target_view_fm'), (self, 'target_view_of'))
-        traitlets.dlink((self, 'of_display_image'), (self, 'fm_display_image'))
+        dlink((self, 'speed_fm'), (self, 'speed_of'))
+        dlink((self, 'speed_gain_fm'), (self, 'speed_gain_of'))
+        dlink((self, 'speed_dev_fm'), (self, 'speed_dev_of'))
+        dlink((self, 'turn_gain_fm'), (self, 'turn_gain_of'))
+        dlink((self, 'steering_bias_fm'), (self, 'steering_bias_of'))
+        dlink((self, 'target_view_fm'), (self, 'target_view_of'))
+        dlink((self, 'of_display_image'), (self, 'fm_display_image'))
 
         self.enable_fm_exec = True
         self.execution_time_fm = []
