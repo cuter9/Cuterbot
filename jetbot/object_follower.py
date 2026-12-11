@@ -151,14 +151,15 @@ class ObjectFollower(ObjectDetector):
             self.label_text = " Not defined !"
         # print(int(self.label), "\n", self.matching_detections)
 
-        if len(self.matching_detections) > 0:
-            self.objects_is_detected = True
+        # if len(self.matching_detections) > 0:
+        #     self.objects_is_detected = True
         self.closest_object_detection()
 
 
     def closest_object_detection(self):
         """Finds the detection closest to the image center"""
-        if self.objects_is_detected:
+        if len(self.matching_detections) > 0:
+            self.objects_is_detected = True
             self.closest_object = None
             for det in self.matching_detections:
                 # if (norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)) or self.closest_object) is None:
