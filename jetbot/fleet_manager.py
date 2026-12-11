@@ -119,13 +119,13 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         # self.road_cruiser.stop_cruising(change)
         # plot execution time of road cruiser model processing
-        cruiser_model_name = "road cruiser model"
-        cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
-        plot_exec_time(self.execution_time_rc[1:], cruiser_model_name, cruiser_model_str)
+        # cruiser_model_name = "road cruiser model"
+        # cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
+        # plot_exec_time(self.execution_time_rc[1:], cruiser_model_name, cruiser_model_str)
 
         # plot execution time of fleet controller model processing
-        follower_model_name = "fleet controller model"
-        follower_model_str = self.follower_model.split("/")[-1].split(".")[0]
-        plot_exec_time(self.execution_time_fm[1:], follower_model_name, follower_model_str)
+        # follower_model_name = "fleet controller model"
+        # follower_model_str = self.follower_model.split("/")[-1].split(".")[0]
+        # plot_exec_time(self.execution_time_fm[1:], follower_model_name, follower_model_str)
         # plot_exec_time(self.execution_time[1:], self.fps[1:], model_name, self.follower_model.split(".")[0])
         # plt.show()
