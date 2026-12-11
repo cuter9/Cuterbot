@@ -95,7 +95,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.execution_time_fm = []
         # self.fps = []
 
-    #　@traitlets.observe('next_of_external_control')
+    @traitlets.observe('next_of_external_control')
     def execute_fm(self, change):
         if not self.enable_fm_exec:
             return
@@ -123,7 +123,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.enable_rc_exec = False
         # set of_external_control = True will bypass the default internal control of object follower
         self.of_external_control = True
-        self.next_of_external_control.observe(self.execute_fm, names='value')
+        # self.next_of_external_control.observe(self.execute_fm, names='value')
 
     def stop_fm(self):
         from jetbot.utils import plot_exec_time
