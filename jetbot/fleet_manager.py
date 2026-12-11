@@ -64,7 +64,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.is_loaded = False
 
         self.robot = None
-        self.capturer = None
+        # self.capturer = None
         self.fm_capturer = Camera()
         self.fm_cap_width = self.fm_capturer.width
         self.fm_cap_height = self.fm_capturer.height
@@ -97,16 +97,9 @@ class Fleeter(ObjectFollower, RoadCruiser):
     def execute_fm(self, change):
         if not self.enable_fm_exec:
             return
-        # do object following
-        start_time = time.time()
-        self.execute(change)
-        end_time = time.time()
-        # self.execution_time.append(end_time - start_time + self.capturer.cap_time)
-        self.execution_time_fm.append(end_time - start_time)
-        # self.fps.append(1/(end_time - start_time))
 
         # if closest object is not detected and followed, do road cruising
-        if not self.is_detected:
+        if not self.target_is_detected:
             self.speed_fm = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
             self.enable_rc_exec = True
         else:
@@ -123,70 +116,11 @@ class Fleeter(ObjectFollower, RoadCruiser):
         print("Start running RC and OF for FM")
         self.start_of()
         self.start_rc()
-
-    def execute(self, change):
-        # print("start execution !")
-        self.fm_cap_image = change['new']
-
-        # compute all detected objects
-        self.run_objects_detection()
-        self.closest_object_detection()
-        # print(self.detections)
-
-        # draw all detections on image
-        for det in self.detections:
-            bbox = det['bbox']
-            cv2.rectangle(self.fm_cap_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
-                          (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (255, 0, 0), 2)
-
-        # select detections that match selected class label
-        # get detection closest to center of field of view and draw it
-        if self.closest_object is not None:
-            self.is_detected = True
-            self.no_detect = self.detect_duration_max  # set max detection no to prevent temperary loss of object detection
-            bbox = self.closest_object['bbox']
-            cv2.rectangle(self.fm_cap_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
-                          (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (0, 255, 0), 5)
-
-            self.mean_view = 0.4 * (bbox[3] - bbox[1]) + 0.6 * self.mean_view_prev
-            self.e_view = self.target_view - self.mean_view
-
-            if np.abs(self.e_view / self.target_view) > 0.1:
-                self.speed_fm = self.speed_fm + self.speed_gain_fm * self.e_view + self.speed_dev_fm * (
-                        self.e_view - self.e_view_prev)
-
-            self.mean_view_prev = self.mean_view
-            self.e_view_prev = self.e_view
-
-        # otherwise go forward if no target detected for a duration
-        else:
-            # if object is not detected for a duration, turn to road cruising
-            if self.no_detect <= 0:
-                self.mean_view = 0.0
-                self.mean_view_prev = 0.0
-                self.is_detected = False
-            else:
-                # no observed target for a duration for the miss of object detection
-                self.no_detect -= 1
-
-            # clear the mark of closest target object
-            self.fm_display_image = bgr8_to_jpeg(self.fm_cap_image)
-            return
-
-        # otherwise steer towards target
-        # move robot forward and steer proportional target's x-distance from center
-        center = object_center_detection(self.closest_object)
-        print(f"center: {center}; target box (x_r, y_t, x_l, y_b):{self.closest_object['bbox']}")
-        self.robot.set_motors(
-            float(self.speed_fm + self.turn_gain_fm * center[0] + self.steering_bias_fm),
-            float(self.speed_fm - self.turn_gain_fm * center[0] + self.steering_bias_fm)
-        )
-
-        # update image widget
-        self.fm_display_image = bgr8_to_jpeg(self.fm_cap_image)
-
-        # print("ok!")
-        # return self.fm_display_image
+        # enable the object follower and disable the road cruise first
+        self.enable_rc_exec = False
+        # use bypass the default external control of object follower
+        self.of_external_control = True
+        self.next_of_external_control.observe(self.execute_fm, names='value')
 
     def stop_fm(self):
         from jetbot.utils import plot_exec_time

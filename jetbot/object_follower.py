@@ -78,7 +78,7 @@ class ObjectFollower(ObjectDetector):
     target_is_detected = traitlets.Bool(default_value=False).tag(config=True)
     objects_is_detected = traitlets.Bool(default_value=False).tag(config=True)
     next_of_control = traitlets.Bool(default_value=False).tag(config=True)
-
+    next_of_external_control = traitlets.Bool(default_value=False).tag(config=True)
 
     def __init__(self, init_sensor_of=False):
 
@@ -122,6 +122,8 @@ class ObjectFollower(ObjectDetector):
 
         self.execution_time_of = []
         self.enable_of_exec = True
+        self.of_external_control = False
+        self.next_of_external_control = False
 
     def load_object_detector(self):
 
@@ -220,8 +222,10 @@ class ObjectFollower(ObjectDetector):
             )
 
         else:
-            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
-
+            if not self.of_external_control:
+                self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
+            else:
+                self.next_of_external_control = not self.next_of_external_control
 
     def start_of(self):
         self.unobserve_all()
