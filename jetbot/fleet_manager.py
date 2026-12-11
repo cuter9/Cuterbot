@@ -55,13 +55,13 @@ class Fleeter(ObjectFollower, RoadCruiser):
         ObjectFollower.__init__(self, init_sensor_of=False)
         RoadCruiser.__init__(self, init_sensor_rc=False)
 
-        self.detections = None
-        self.matching_detections = None
-        self.object_center = None
-        self.closest_object = None
-        self.is_detecting = True
-        self.is_detected = False
-        self.is_loaded = False
+        # self.detections = None
+        # self.matching_detections = None
+        # self.object_center = None
+        # self.closest_object = None
+        # self.is_detecting = True
+        # self.is_detected = False
+        # self.is_loaded = False
 
         self.robot = None
         # self.capturer = None

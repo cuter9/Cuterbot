@@ -61,7 +61,7 @@ class RoadCruiser(HasTraits):
         self.execution_time_rc = []
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
-        self.is_loaded = True
+        self.rc_is_loaded = True
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
@@ -70,7 +70,7 @@ class RoadCruiser(HasTraits):
             pth_model_name=pth_model_name,
             pretrained=False)
         if self.cruiser_model_pth is None:
-            self.is_loaded = False
+            self.rc_is_loaded = False
             print(
                 f"{pth_model_name} is not available in the current torchvision version {torchvision.__version__}")
             return
@@ -159,7 +159,7 @@ class RoadCruiser(HasTraits):
         # self.execute({'new': self.camera.value})
         self.rc_capturer.unobserve_all()
         self.load_road_cruiser()
-        if self.is_loaded:
+        if self.rc_is_loaded:
             print("start running!")
             self.rc_capturer.observe(self.execute_rc, names='value')
         else:
