@@ -30,7 +30,7 @@ cd jupyter && ./build.sh && cd .. >> "$LOG_FILE"
 echo -e "\n\e[48;5;172m Building camera image! \e[0m"
 cd camera && ./build.sh &&  cd .. >> "$LOG_FILE"
 
-./disable_zqm.sh
+./disable_cv.sh
 docker image prune -f
 
 # shellcheck disable=SC2164
