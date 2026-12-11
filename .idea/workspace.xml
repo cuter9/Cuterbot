@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="8a0df04e-b6ea-4dfe-8bde-a2860c8cf8c1" name="Changes" comment="change pycharm env">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/display/enable.sh" beforeDir="false" afterPath="$PROJECT_DIR$/docker/display/enable.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -150,7 +149,10 @@
       <workItem from="1796815406488" duration="2299000" />
       <workItem from="1796906753048" duration="89000" />
       <workItem from="1796906879321" duration="15000" />
-      <workItem from="1796923881345" duration="1510000" />
+      <workItem from="1796923881345" duration="4551000" />
+      <workItem from="1796928776733" duration="1091000" />
+      <workItem from="1796931116493" duration="624000" />
+      <workItem from="1796960462821" duration="39000" />
     </task>
     <task id="LOCAL-00001" summary="change pycharm env">
       <option name="closed" value="true" />
@@ -264,7 +266,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796906887320</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="change pycharm env">
+      <option name="closed" value="true" />
+      <created>1796925483434</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1796925483434</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
