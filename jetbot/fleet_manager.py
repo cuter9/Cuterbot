@@ -6,12 +6,11 @@ from jetbot import ObjectFollower
 from jetbot.object_follower import object_center_detection
 
 # from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
+import traitlets
 from traitlets import Float, Bool, Any, observe
 
 import cv2
 import numpy as np
-# import traitlets
-
 import time
 
 '''
@@ -42,11 +41,6 @@ class Fleeter(ObjectFollower, RoadCruiser):
     turn_gain_fm = Float(default_value=0.3).tag(config=True)
     steering_bias_fm = Float(default_value=0.0).tag(config=True)
     target_view_fm = Float(default_value=0.6).tag(config=True)
-    # mean_view = Float(default_value=0).tag(config=True)
-    # e_view = Float(default_value=0).tag(config=True)
-
-    # blocked = Float(default_value=0).tag(config=True)
-    is_detected = Bool(default_value=False).tag(config=True)
 
     def __init__(self, init_sensor_fm=False):
 
@@ -55,32 +49,10 @@ class Fleeter(ObjectFollower, RoadCruiser):
         ObjectFollower.__init__(self, init_sensor_of=False)
         RoadCruiser.__init__(self, init_sensor_rc=False)
 
-        # self.detections = None
-        # self.matching_detections = None
-        # self.object_center = None
-        # self.closest_object = None
-        # self.is_detecting = True
-        # self.is_detected = False
-        # self.is_loaded = False
-
         self.robot = None
-        # self.capturer = None
-        # self.fm_capturer = Camera()
-        # self.fm_cap_width = self.fm_capturer.width
-        # self.fm_cap_height = self.fm_capturer.height
-        # self.fm_display_image = np.empty(shape=(self.fm_cap_height, self.fm_cap_width, 3), dtype=np.uint8).tobytes()
-        # self.fm_display_image = self.of_display_image
-        # self.fm_cap_image = np.empty((self.fm_cap_height, self.fm_cap_width, 3))
 
         if init_sensor_fm:
             self.robot = Robot.instance()
-            # self.capturer = Camera()
-            # self.img_width = self.capturer.width
-            # self.img_height = self.capturer.height
-            # self.width_display = self.capturer.width_display
-            # self.height_display = self.capturer.height_display
-            # self.fm_display_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
-            # self.current_image = np.empty((self.img_height, self.img_width, 3))
 
         # self.default_speed = self.speed_fm
         # self.ob_detect_duration_max = 10
@@ -138,8 +110,6 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.capturer.unobserve_all()
         time.sleep(1.0)
         self.robot.stop()
-        # self.capturer.stop()
-        # self.capturer.stop()
 
         # self.road_cruiser.stop_cruising(change)
         # plot execution time of road cruiser model processing
