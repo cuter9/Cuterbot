@@ -153,27 +153,27 @@ class ObjectFollower(ObjectDetector):
 
         if len(self.matching_detections) > 0:
             self.objects_is_detected = True
-
         self.closest_object_detection()
 
 
     def closest_object_detection(self):
         """Finds the detection closest to the image center"""
-        self.closest_object = None
-        # if len(self.matching_detections) != 0:
-        for det in self.matching_detections:
-            # if (norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)) or self.closest_object) is None:
-            #    self.closest_object = det
-            if self.closest_object is None:
-                 self.closest_object = det
-            elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
-                self.closest_object = det
+        if self.objects_is_detected:
+            self.closest_object = None
+            for det in self.matching_detections:
+                # if (norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)) or self.closest_object) is None:
+                #    self.closest_object = det
+                if self.closest_object is None:
+                     self.closest_object = det
+                elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
+                    self.closest_object = det
 
-        if self.closest_object is not None:
+            # if self.closest_object is not None:
             print(self.closest_object['bbox'])
             self.target_is_detected = True
             self.ob_detect_count = self.ob_detect_duration_max
             assert self.closest_object is not None, "The closest object is not found!"
+
         else:
             # to prevent the temporarily lost of the target detection for ob_detect_count times
             if self.ob_detect_count <= 0:
