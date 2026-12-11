@@ -152,7 +152,7 @@ class ObjectFollower(ObjectDetector):
             cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
                           (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (255, 0, 0), 2)
 
-        self.matching_detections = [d for d in self.detections if d['label'] == int(self.label)]
+        self.matching_detections = [d for d in self.detections[0] if d['label'] == int(self.label)]
         if int(self.label) >= 0:
             if self.type_follower_model == "SSD" or self.type_follower_model == "SSD_FPN":
                 self.label_text = get_cls_dict_ssd('coco')[int(self.label)]
