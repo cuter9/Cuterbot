@@ -63,7 +63,7 @@ class ObjectFollower(ObjectDetector):
     follower_model = traitlets.Unicode(default_value='').tag(config=True)
     type_follower_model = traitlets.Unicode(default_value='').tag(config=True)
     conf_th = traitlets.Float(default_value=0.5).tag(config=True)
-    cap_image = traitlets.Any()
+    of_display_image = traitlets.Any()
     label = traitlets.Integer(default_value=1).tag(config=True)
     label_text = traitlets.Unicode(default_value='').tag(config=True)
     speed_of = traitlets.Float(default_value=0).tag(config=True)
@@ -76,12 +76,17 @@ class ObjectFollower(ObjectDetector):
     e_view_of = traitlets.Float(default_value=0).tag(config=True)
     search_speed_of = traitlets.Float(default_value=0.2).tag(config=True)
     blocked = traitlets.Float(default_value=0).tag(config=True)
-    is_detecting = traitlets.Bool(default_value=True).tag(config=True)
+    is_blocked = traitlets.Bool(default_value=False).tag(config=True)
+    target_is_detected = traitlets.Bool(default_value=False).tag(config=True)
+    objects_is_detection = traitlets.Bool(default_value=False).tag(config=True)
+    next_target_detection = traitlets.Bool(default_value=False).tag(config=True)
+
 
     def __init__(self, init_sensor_of=False):
 
         super().__init__()
-        self.is_detected = False
+        self.target_is_detected = False
+        self.objects_is_detected = False
         self.detections = None
         self.matching_detections = None
         self.object_center = None
@@ -94,7 +99,7 @@ class ObjectFollower(ObjectDetector):
         self.of_capturer = Camera()
         self.of_cap_width = self.of_capturer.capture_width
         self.of_cap_height = self.of_capturer.capture_height
-        self.of_display_capturer = np.empty(shape=(self.of_cap_height, self.self.of_cap_width, 3),
+        self.of_display_image = np.empty(shape=(self.of_cap_height, self.self.of_cap_width, 3),
                                             dtype=np.uint8).tobytes()
         self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
@@ -106,7 +111,7 @@ class ObjectFollower(ObjectDetector):
             # self.of_cap_height = self.of_capturer.capture_height
             # self.width_display = self.of_capturer.width_display
             # self.height_display = self.of_capturer.height_display
-            # self.of_display_capturer = np.empty(shape=(self.of_cap_height, self.self.of_cap_width, 3),
+            # self.of_display_image = np.empty(shape=(self.of_cap_height, self.self.of_cap_width, 3),
             #                                    dtype=np.uint8).tobytes()
             # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
@@ -138,8 +143,17 @@ class ObjectFollower(ObjectDetector):
     def run_objects_detection(self):
         # self.image = self.of_capturer.value
         # print(self.image[1][1], np.shape(self.image))
-        self.detections = self.execute_od(self.of_cap_image)  # function in object detection for executing trt engine
-        self.matching_detections = [d for d in self.detections[0] if d['label'] == int(self.label)]
+        start_time = time.time()
+        self.detections = self.execute_od(self.of_cap_image)[0] # function in object detection for executing trt engine
+        end_time = time.time()
+        self.execution_time_of.append(end_time - start_time)
+
+        for det in self.detections:
+            bbox = det['bbox']
+            cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
+                          (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (255, 0, 0), 2)
+
+        self.matching_detections = [d for d in self.detections if d['label'] == int(self.label)]
         if int(self.label) >= 0:
             if self.type_follower_model == "SSD" or self.type_follower_model == "SSD_FPN":
                 self.label_text = get_cls_dict_ssd('coco')[int(self.label)]
@@ -147,23 +161,44 @@ class ObjectFollower(ObjectDetector):
                 self.label_text = get_cls_dict_yolo('coco')[int(self.label)]
         else:
             self.label_text = " Not defined !"
-
         # print(int(self.label), "\n", self.matching_detections)
+
+        if len(self.matching_detections) > 0:
+            self.objects_is_detection = True
+            self.closest_object_detection()
+
 
     def closest_object_detection(self):
         """Finds the detection closest to the image center"""
         self.closest_object = None
-        if len(self.matching_detections) != 0:
-            for det in self.matching_detections:
-                # if (norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)) or self.closest_object) is None:
-                #    self.closest_object = det
-                if self.closest_object is None:
-                     self.closest_object = det
-                elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
-                    self.closest_object = det
+        # if len(self.matching_detections) != 0:
+        for det in self.matching_detections:
+            # if (norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)) or self.closest_object) is None:
+            #    self.closest_object = det
+            if self.closest_object is None:
+                 self.closest_object = det
+            elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
+                self.closest_object = det
+
+        if self.closest_object is not None:
             print(self.closest_object['bbox'])
+            self.target_is_detected = True
+            # toggle the next_target_detection to fire the handler def _next_target_detection(self, change)
+            self.next_target_detection = not self.next_target_detection
+            assert self.closest_object is not None, "The closest object is not found!"
+        else:
+            if self.ob_detect_count <= 0:
+                # self.robot.forward(float(self.speed_gain_of))
+                self.robot.left(self.search_speed_of)
+                self.mean_view_of = 0.0
+                self.mean_view_prev_of = 0.0
+                self.target_is_detected = False
+            else:
+                self.ob_detect_count -= 1
+            # self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
 
     def start_of(self):
+        self.unobserve_all()
         self.of_capturer.unobserve_all()
         self.load_object_detector()
         self.enable_of_exec = True
@@ -171,69 +206,22 @@ class ObjectFollower(ObjectDetector):
         print("start running!")
         self.of_capturer.observe(self.execute_of, names='value')
 
-    def execute_of(self, change):
-        if not self.enable_of_exec:
-            return
 
-        start_time = time.time()
-        self.execute(change)
-        end_time = time.time()
-        self.execution_time_of.append(end_time - start_time)
+    @observe('next_target_detection')
+    def _next_target_detection(self, change):
+        bbox = self.closest_object['bbox']
+        cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
+                      (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
+        self.ob_detect_count = self.ob_detect_duration_max
 
-        if not self.is_detected:
-            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
+        self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
+        self.e_view_of = self.target_view_of - self.mean_view_of
+        if np.abs(self.e_view_of / self.target_view_of) > 0.1:
+            self.speed_of = self.speed_of + self.speed_gain_of * self.e_view_of + self.speed_dev_of * (
+                    self.e_view_of - self.e_view_prev_of)
+        self.mean_view_prev_of = self.mean_view_of
+        self.e_view_prev_of = self.e_view_of
 
-    def execute(self, change):
-        self.of_cap_image = change['new']
-
-        # print(image)
-        # ** execute collision model to determine if blocked
-        # turn left if blocked
-        if self.blocked > 0.5:
-            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)
-            self.of_display_capturer = bgr8_to_jpeg(self.of_cap_image)
-            return
-
-        # compute all detected objects
-        self.run_objects_detection()
-        self.closest_object_detection()
-        # print(self.detections)
-
-        # draw all detections on image
-        for det in self.detections[0]:
-            bbox = det['bbox']
-            cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
-                          (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (255, 0, 0), 2)
-
-        # select detections that match selected class label and
-        # get detection closest to center of field of view and draw it
-        if self.closest_object is not None:
-            self.is_detected = True
-            bbox = self.closest_object['bbox']
-            cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
-                           (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
-            self.ob_detect_count = self.ob_detect_duration_max
-
-            self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
-            self.e_view_of = self.target_view_of - self.mean_view_of
-            if np.abs(self.e_view_of / self.target_view_of) > 0.1:
-                self.speed_of = self.speed_of + self.speed_gain_of * self.e_view_of + self.speed_dev_of * (
-                        self.e_view_of - self.e_view_prev_of)
-            self.mean_view_prev_of = self.mean_view_of
-            self.e_view_prev_of = self.e_view_of
-
-        # otherwise go forward or turn arround if no target detected
-        else:
-            if self.ob_detect_count <= 0:
-                # self.robot.forward(float(self.speed_gain_of))
-                self.robot.left(self.search_speed_of)
-                self.mean_view_of = 0.0
-                self.mean_view_prev_of = 0.0
-                self.is_detected = False
-            else:
-                self.ob_detect_count -= 1
-            self.of_display_capturer = bgr8_to_jpeg(self.of_cap_image)
-            return
         # otherwise steer towards target
         # move robot forward and steer proportional target's x-distance from center
         center = object_center_detection(self.closest_object)
@@ -243,9 +231,37 @@ class ObjectFollower(ObjectDetector):
             max(min(float(self.speed_of - self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0)
         )
 
-        self.of_display_capturer = bgr8_to_jpeg(self.of_cap_image)
+
+    @observe('is_blocked')
+    def _is_blocked(self, change):
+        # ** execute collision model to determine if blocked
+        if self.blocked > 0.5:
+            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)
+            self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
+        return
+
+    def execute_of(self, change):
+        if not self.enable_of_exec:
+            return
+
+        self._execute_of(change)
+
+        if not self.target_is_detected:
+            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
+
+
+    def _execute_of(self, change):
+        self.of_cap_image = change['new']
+        # print(image)
+
+        # compute all detected objects
+        self.run_objects_detection()
+        # print(self.detections)
+
+        # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
+        self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
         # print("ok!")
-        # return self.of_display_capturer
+        # return self.of_display_image
 
     def stop_of(self):
         from jetbot.utils import plot_exec_time

@@ -28,7 +28,7 @@ class RoadCruiser(HasTraits):
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
     use_gpu = Unicode(default_value='gpu').tag(config=True)
-    cap_image = traitlets.Any()
+    rc_display_image = traitlets.Any()
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()
@@ -41,6 +41,7 @@ class RoadCruiser(HasTraits):
         self.rc_capturer = Camera()
         self.rc_display_image = np.empty(shape=(self.rc_capturer.capture_height, self.rc_capturer.capture_width, 3),
                                          dtype=np.uint8).tobytes()
+        self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
 
         if init_sensor_rc:
             # self.rc_capturer = Camera()
@@ -120,10 +121,10 @@ class RoadCruiser(HasTraits):
 
         start_time = time.time()
         # global angle, angle_last
-        image = change['new']
-        self.rc_display_image = bgr8_to_jpeg(image)
+        self.rc_cap_image = change['new']
+        self.rc_display_image = bgr8_to_jpeg(rc_cap_image)
 
-        xy = self.cruiser_model_pth(self.preprocess_rc(image)).detach().float().cpu().numpy().flatten()
+        xy = self.cruiser_model_pth(self.preprocess_rc(rc_cap_image)).detach().float().cpu().numpy().flatten()
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
         # y = (0.5 - xy[1]) / 2.0  # This is suitable for the image window without referring to the central line
         y = (1 - xy[1])     # range of y : 2(up) ~ 0(down). This is suitable for the y data around 0, i.e. the central line is at the middle of image
@@ -152,6 +153,7 @@ class RoadCruiser(HasTraits):
     # We accomplish that with the observe function.
     def start_rc(self):
         # self.execute({'new': self.camera.value})
+        self.rc_capturer.unobserve_all()
         self.load_road_cruiser()
         if self.is_loaded:
             print("start running!")

@@ -33,7 +33,7 @@ def norm(vec):
 class Fleeter(ObjectFollower, RoadCruiser):
     # model parameters
     # inheritance of the model parameters from ObjectFollower and RoadCruiser
-    cap_image = Any()
+    # cap_image = Any()
     conf_th = Float(default_value=0.5).tag(config=True)
 
     speed_fm = Float(default_value=0.10).tag(config=True)
@@ -65,15 +65,21 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         self.robot = None
         self.capturer = None
+        self.fm_capturer = Camera()
+        self.fm_cap_width = self.fm_capturer.width
+        self.fm_cap_height = self.fm_capturer.height
+        self.fm_display_image = np.empty(shape=(self.fm_cap_height, self.fm_cap_width, 3), dtype=np.uint8).tobytes()
+        self.fm_cap_image = np.empty((self.fm_cap_height, self.fm_cap_width, 3))
+
         if init_sensor_fm:
             self.robot = Robot.instance()
-            self.capturer = Camera()
-            self.img_width = self.capturer.width
-            self.img_height = self.capturer.height
-            self.width_display = self.capturer.width_display
-            self.height_display = self.capturer.height_display
-            self.cap_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
-            self.current_image = np.empty((self.img_height, self.img_width, 3))
+            # self.capturer = Camera()
+            # self.img_width = self.capturer.width
+            # self.img_height = self.capturer.height
+            # self.width_display = self.capturer.width_display
+            # self.height_display = self.capturer.height_display
+            # self.fm_display_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
+            # self.current_image = np.empty((self.img_height, self.img_width, 3))
 
         self.default_speed = self.speed_fm
         self.detect_duration_max = 10
@@ -107,17 +113,20 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.enable_rc_exec =False
 
     def start_fm(self):
-        self.load_object_detector()  # load object detector function in object follower module
-        self.load_road_cruiser()  # load_road_cruiser function in road_cruiser_trt module
-        self.capturer.unobserve_all()
+        # self.load_object_detector()  # load object detector function in object follower module
+        # self.load_road_cruiser()  # load_road_cruiser function in road_cruiser_trt module
+        # self.capturer.unobserve_all()
+        self.unobserve_all()
+        self.of_capturer.unobserve_all()
+        self.rc_capturer.unobserve_all()
 
-        print("start running")
-        self.capturer.observe(self.execute_fm, names='value')
-        self.capturer.observe(self.execute_rc, names='value')
+        print("Start running RC and OF for FM")
+        self.start_of()
+        self.start_rc()
 
     def execute(self, change):
         # print("start execution !")
-        self.current_image = change['new']
+        self.fm_cap_image = change['new']
 
         # compute all detected objects
         self.run_objects_detection()
@@ -125,9 +134,9 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # print(self.detections)
 
         # draw all detections on image
-        for det in self.detections[0]:
+        for det in self.detections:
             bbox = det['bbox']
-            cv2.rectangle(self.current_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
+            cv2.rectangle(self.fm_cap_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
                           (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (255, 0, 0), 2)
 
         # select detections that match selected class label
@@ -136,7 +145,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.is_detected = True
             self.no_detect = self.detect_duration_max  # set max detection no to prevent temperary loss of object detection
             bbox = self.closest_object['bbox']
-            cv2.rectangle(self.current_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
+            cv2.rectangle(self.fm_cap_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
                           (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (0, 255, 0), 5)
 
             self.mean_view = 0.4 * (bbox[3] - bbox[1]) + 0.6 * self.mean_view_prev
@@ -161,9 +170,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
                 self.no_detect -= 1
 
             # clear the mark of closest target object
-            self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
-                                                 (self.width_display, self.height_display),
-                                                 interpolation=cv2.INTER_LINEAR))
+            self.fm_display_image = bgr8_to_jpeg(self.fm_cap_image)
             return
 
         # otherwise steer towards target
@@ -176,21 +183,22 @@ class Fleeter(ObjectFollower, RoadCruiser):
         )
 
         # update image widget
-        self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
-                                                 (self.width_display, self.height_display),
-                                                 interpolation=cv2.INTER_LINEAR))
+        self.fm_display_image = bgr8_to_jpeg(self.fm_cap_image)
 
         # print("ok!")
-        # return self.cap_image
+        # return self.fm_display_image
 
     def stop_fm(self):
         from jetbot.utils import plot_exec_time
         print("start stopping!")
 
-        self.capturer.unobserve_all()
+        self.stop_rc()
+        self.stop_of()
+        # self.capturer.unobserve_all()
         time.sleep(1.0)
         self.robot.stop()
-        self.capturer.stop()
+        # self.capturer.stop()
+        # self.capturer.stop()
 
         # self.road_cruiser.stop_cruising(change)
         # plot execution time of road cruiser model processing
