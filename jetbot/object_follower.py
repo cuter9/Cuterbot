@@ -75,11 +75,9 @@ class ObjectFollower(ObjectDetector):
     mean_view_of = traitlets.Float(default_value=0).tag(config=True)
     e_view_of = traitlets.Float(default_value=0).tag(config=True)
     search_speed_of = traitlets.Float(default_value=0.2).tag(config=True)
-    blocked = traitlets.Float(default_value=0).tag(config=True)
-    is_blocked = traitlets.Bool(default_value=False).tag(config=True)
     target_is_detected = traitlets.Bool(default_value=False).tag(config=True)
-    objects_is_detection = traitlets.Bool(default_value=False).tag(config=True)
-    next_target_detection = traitlets.Bool(default_value=False).tag(config=True)
+    objects_is_detected = traitlets.Bool(default_value=False).tag(config=True)
+    next_of_control = traitlets.Bool(default_value=False).tag(config=True)
 
 
     def __init__(self, init_sensor_of=False):
@@ -99,7 +97,7 @@ class ObjectFollower(ObjectDetector):
         self.of_capturer = Camera()
         self.of_cap_width = self.of_capturer.capture_width
         self.of_cap_height = self.of_capturer.capture_height
-        self.of_display_image = np.empty(shape=(self.of_cap_height, self.self.of_cap_width, 3),
+        self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
                                             dtype=np.uint8).tobytes()
         self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
@@ -164,7 +162,7 @@ class ObjectFollower(ObjectDetector):
         # print(int(self.label), "\n", self.matching_detections)
 
         if len(self.matching_detections) > 0:
-            self.objects_is_detection = True
+            self.objects_is_detected = True
             self.closest_object_detection()
 
 
@@ -184,9 +182,9 @@ class ObjectFollower(ObjectDetector):
             print(self.closest_object['bbox'])
             self.target_is_detected = True
             # toggle the next_target_detection to fire the handler def _next_target_detection(self, change)
-            self.next_target_detection = not self.next_target_detection
             assert self.closest_object is not None, "The closest object is not found!"
         else:
+            # to prevent the temporarily lost of the target detection for ob_detect_count times
             if self.ob_detect_count <= 0:
                 # self.robot.forward(float(self.speed_gain_of))
                 self.robot.left(self.search_speed_of)
@@ -195,7 +193,37 @@ class ObjectFollower(ObjectDetector):
                 self.target_is_detected = False
             else:
                 self.ob_detect_count -= 1
-            # self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
+
+        self.next_of_control = not self.next_of_control
+
+    @observe('next_of_control')
+    def _next_of_control(self, change):
+        if not self.target_is_detected:
+            bbox = self.closest_object['bbox']
+            cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
+                          (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
+            self.ob_detect_count = self.ob_detect_duration_max
+
+            self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
+            self.e_view_of = self.target_view_of - self.mean_view_of
+            if np.abs(self.e_view_of / self.target_view_of) > 0.1:
+                self.speed_of = self.speed_of + self.speed_gain_of * self.e_view_of + self.speed_dev_of * (
+                        self.e_view_of - self.e_view_prev_of)
+            self.mean_view_prev_of = self.mean_view_of
+            self.e_view_prev_of = self.e_view_of
+
+            # otherwise steer towards target
+            # move robot forward and steer proportional target's x-distance from center
+            center = object_center_detection(self.closest_object)
+            print(f"center: {center}; target box (x_r, y_t, x_l, y_b):{self.closest_object['bbox']}")
+            self.robot.set_motors(
+                max(min(float(self.speed_of + self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0),
+                max(min(float(self.speed_of - self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0)
+            )
+
+        else:
+            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
+
 
     def start_of(self):
         self.unobserve_all()
@@ -207,50 +235,10 @@ class ObjectFollower(ObjectDetector):
         self.of_capturer.observe(self.execute_of, names='value')
 
 
-    @observe('next_target_detection')
-    def _next_target_detection(self, change):
-        bbox = self.closest_object['bbox']
-        cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
-                      (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
-        self.ob_detect_count = self.ob_detect_duration_max
-
-        self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
-        self.e_view_of = self.target_view_of - self.mean_view_of
-        if np.abs(self.e_view_of / self.target_view_of) > 0.1:
-            self.speed_of = self.speed_of + self.speed_gain_of * self.e_view_of + self.speed_dev_of * (
-                    self.e_view_of - self.e_view_prev_of)
-        self.mean_view_prev_of = self.mean_view_of
-        self.e_view_prev_of = self.e_view_of
-
-        # otherwise steer towards target
-        # move robot forward and steer proportional target's x-distance from center
-        center = object_center_detection(self.closest_object)
-        print(f"center: {center}; target box (x_r, y_t, x_l, y_b):{self.closest_object['bbox']}")
-        self.robot.set_motors(
-            max(min(float(self.speed_of + self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0),
-            max(min(float(self.speed_of - self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0)
-        )
-
-
-    @observe('is_blocked')
-    def _is_blocked(self, change):
-        # ** execute collision model to determine if blocked
-        if self.blocked > 0.5:
-            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)
-            self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
-        return
-
     def execute_of(self, change):
         if not self.enable_of_exec:
             return
 
-        self._execute_of(change)
-
-        if not self.target_is_detected:
-            self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
-
-
-    def _execute_of(self, change):
         self.of_cap_image = change['new']
         # print(image)
 
@@ -279,7 +267,13 @@ class ObjectFollower(ObjectDetector):
         # plt.show()
 
 
-class Avoider(object):
+class Avoider(HasTraits):
+
+    prob_blocked = traitlets.Float(default_value=0).tag(config=True)
+    is_blocked = traitlets.Bool(default_value=False).tag(config=True)
+    next_av_control = traitlets.Bool(default_value=False).tag(config=True)
+    search_speed_av = traitlets.Float(default_value=0.2).tag(config=True)
+    forward_speed_av = traitlets.Float(default_value=0.2).tag(config=True)
 
     def __init__(self, model_params='../collision_avoidance/best_model.pth'):
         self.model_params = model_params
@@ -289,12 +283,25 @@ class Avoider(object):
         # collision_model.load_state_dict(torch.load('../collision_avoidance/best_model.pth'))
         self.device = torch.device('cuda')
         self.collision_model = self.collision_model.to(self.device)
-        self.prob_blocked = 0
+        # self.prob_blocked = 0
+
+        self.av_capturer = Camera()
+        self.av_cap_width = self.av_capturer.capture_width
+        self.av_cap_height = self.av_capturer.capture_height
+        self.av_display_image = np.empty(shape=(self.av_cap_height, self.av_cap_width, 3),
+                                     dtype=np.uint8).tobytes()
+        self.av_cap_image = np.empty((self.av_cap_height, self.av_cap_width, 3))
 
     def detect(self, image):
         collision_output = self.collision_model(self.preprocess(image)).detach().cpu()
         self.prob_blocked = float(F.softmax(collision_output.flatten(), dim=0)[0])
         # blocked_widget.value = prob_blocked
+        if self.prob_blocked > 0.5:
+            self.is_blocked = True
+        else:
+           self.is_blocked = False
+
+        self.next_block_detection = not self.next_block_detection
 
     def preprocess(self, camera_value):
         # global device
@@ -310,3 +317,28 @@ class Avoider(object):
         x = x.to(self.device)
         x = x[None, ...]
         return x
+
+    @observe('next_av_control')
+    def _next_av_control(self, change):
+        # ** execute collision model to determine if blocked
+        if self.is_blocked:
+            self.robot.set_motors(self.search_speed_av, -self.search_speed_av)
+        else:
+            self.robot.forward(self.forward_speed_av)
+        return
+
+    def start_av(self):
+        self.unobserve_all()
+        self.av_capturer.unobserve_all()
+        self.enable_av_exec = True
+
+        print("start running Avoider!")
+        self.av_capturer.observe(self.execute_av, names='value')
+
+    def execute_av(self, change):
+        self.av_cap_image = change['new']
+        # print(image)
+        self.detect(self.av_cap_image)
+
+        self.av_display_image = bgr8_to_jpeg(self.av_cap_image)
+
