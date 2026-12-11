@@ -82,10 +82,9 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         # if closest object is not detected and followed, do road cruising
         if not self.target_is_detected:
-            # self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
             self.enable_rc_exec = True
-        else:
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
+        else:
             self.enable_rc_exec =False
 
         # self.fm_display_image = self.of_display_image
