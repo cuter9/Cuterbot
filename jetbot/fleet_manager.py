@@ -95,6 +95,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.execution_time_fm = []
         # self.fps = []
 
+    #　@traitlets.observe('next_of_external_control')
     def execute_fm(self, change):
         if not self.enable_fm_exec:
             return
