@@ -196,6 +196,7 @@ class ObjectFollower(ObjectDetector):
 
         # toggle the next_of_control to fire the observer next_of_control and its handler def _next_of_control(self, change)
         self.next_of_control = not self.next_of_control
+        print(f'next_of_control: {self.next_of_control}')
 
     @traitlets.observe('next_of_control')
     def _next_of_control(self, change):
