@@ -151,29 +151,9 @@ class ObjectFollower(ObjectDetector):
             self.label_text = " Not defined !"
         # print(int(self.label), "\n", self.matching_detections)
 
-        # if len(self.matching_detections) > 0:
-        #     self.objects_is_detected = True
-        self.closest_object_detection()
-
-
-    def closest_object_detection(self):
-        """Finds the detection closest to the image center"""
         if len(self.matching_detections) > 0:
-            self.objects_is_detected = True
-            self.closest_object = None
-            for det in self.matching_detections:
-                # if (norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)) or self.closest_object) is None:
-                #    self.closest_object = det
-                if self.closest_object is None:
-                     self.closest_object = det
-                elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
-                    self.closest_object = det
-
-            # if self.closest_object is not None:
-            print(self.closest_object['bbox'])
-            self.target_is_detected = True
-            self.ob_detect_count = self.ob_detect_duration_max
-            assert self.closest_object is not None, "The closest object is not found!"
+             self.objects_is_detected = True
+             self.closest_object_detection()
 
         else:
             # to prevent the temporarily lost of the target detection for ob_detect_count times
@@ -182,6 +162,7 @@ class ObjectFollower(ObjectDetector):
                 self.robot.left(self.search_speed_of)
                 self.mean_view_of = 0.0
                 self.mean_view_prev_of = 0.0
+                self.objects_is_detected = False
                 self.target_is_detected = False
             else:
                 self.ob_detect_count -= 1
@@ -190,10 +171,29 @@ class ObjectFollower(ObjectDetector):
         self.next_of_control = not self.next_of_control
         # print(f'next_of_control: {self.next_of_control}')
 
+
+    def closest_object_detection(self):
+        """Finds the detection closest to the image center"""
+        self.closest_object = None
+        for det in self.matching_detections:
+            # if (norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)) or self.closest_object) is None:
+            #    self.closest_object = det
+            if self.closest_object is None:
+                 self.closest_object = det
+            elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
+                self.closest_object = det
+
+            # if self.closest_object is not None:
+            print(self.closest_object['bbox'])
+            self.target_is_detected = True
+            self.ob_detect_count = self.ob_detect_duration_max
+            assert self.closest_object is not None, "The closest object is not found!"
+
+
     @traitlets.observe('next_of_control')
     def _next_of_control(self, change):
         # print(f"next_of_control_change:{change}")
-        if self.target_is_detected:
+        if self.objects_is_detected:
             bbox = self.closest_object['bbox']
             cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
                           (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
