@@ -140,8 +140,6 @@ class ObjectFollower(ObjectDetector):
         self.load_od_engine()
 
     def run_objects_detection(self):
-        # self.image = self.of_capturer.value
-        # print(self.image[1][1], np.shape(self.image))
         start_time = time.time()
         self.detections = self.execute_od(self.of_cap_image) # function in object detection for executing trt engine
         end_time = time.time()
@@ -196,11 +194,11 @@ class ObjectFollower(ObjectDetector):
 
         # toggle the next_of_control to fire the observer next_of_control and its handler def _next_of_control(self, change)
         self.next_of_control = not self.next_of_control
-        print(f'next_of_control: {self.next_of_control}')
+        # print(f'next_of_control: {self.next_of_control}')
 
     @traitlets.observe('next_of_control')
     def _next_of_control(self, change):
-        print(f"next_of_control_change:{change}")
+        # print(f"next_of_control_change:{change}")
         if self.target_is_detected:
             bbox = self.closest_object['bbox']
             cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
@@ -230,6 +228,7 @@ class ObjectFollower(ObjectDetector):
             else:
                 self.next_of_external_control = not self.next_of_external_control
 
+
     def start_of(self):
         # self.unobserve_all()
         self.of_capturer.unobserve_all()
@@ -241,7 +240,7 @@ class ObjectFollower(ObjectDetector):
 
 
     def execute_of(self, change):
-        print(f"enable_of_exec: {self.enable_of_exec}")
+        # print(f"enable_of_exec: {self.enable_of_exec}")
         if not self.enable_of_exec:
             return
 
