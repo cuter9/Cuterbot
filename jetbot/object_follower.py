@@ -143,11 +143,11 @@ class ObjectFollower(ObjectDetector):
         # self.image = self.of_capturer.value
         # print(self.image[1][1], np.shape(self.image))
         start_time = time.time()
-        self.detections = self.execute_od(self.of_cap_image)[0] # function in object detection for executing trt engine
+        self.detections = self.execute_od(self.of_cap_image) # function in object detection for executing trt engine
         end_time = time.time()
         self.execution_time_of.append(end_time - start_time)
 
-        for det in self.detections:
+        for det in self.detections[0]:
             bbox = det['bbox']
             cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
                           (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (255, 0, 0), 2)
@@ -199,7 +199,7 @@ class ObjectFollower(ObjectDetector):
 
     @traitlets.observe('next_of_control')
     def _next_of_control(self, change):
-        if not self.target_is_detected:
+        if self.target_is_detected:
             bbox = self.closest_object['bbox']
             cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
                           (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
@@ -229,7 +229,7 @@ class ObjectFollower(ObjectDetector):
                 self.next_of_external_control = not self.next_of_external_control
 
     def start_of(self):
-        self.unobserve_all()
+        # self.unobserve_all()
         self.of_capturer.unobserve_all()
         self.load_object_detector()
         self.enable_of_exec = True
@@ -239,6 +239,7 @@ class ObjectFollower(ObjectDetector):
 
 
     def execute_of(self, change):
+        print(f"enable_of_exec: {self.enable_of_exec}")
         if not self.enable_of_exec:
             return
 
