@@ -90,10 +90,8 @@ class ObjectFollower(ObjectDetector):
         self.object_center = None
         self.closest_object = None
         self.speed_of = self.speed_gain_of
-        # self.is_detecting = True
 
         self.robot = None
-        # self.capturer = None
         self.of_capturer = Camera()
         self.of_cap_width = self.of_capturer.capture_width
         self.of_cap_height = self.of_capturer.capture_height
@@ -291,6 +289,8 @@ class Avoider(HasTraits):
         self.av_display_image = np.empty(shape=(self.av_cap_height, self.av_cap_width, 3),
                                      dtype=np.uint8).tobytes()
         self.av_cap_image = np.empty((self.av_cap_height, self.av_cap_width, 3))
+
+        self.enable_av_exec = True
 
     def detect(self, image):
         collision_output = self.collision_model(self.preprocess(image)).detach().cpu()
