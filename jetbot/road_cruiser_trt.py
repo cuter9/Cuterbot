@@ -38,14 +38,17 @@ class RoadCruiserTRT(HasTraits):
         self.preprocess = None
 
         self.robot = None
-        self.capturer = None
+        # self.rc_capturer = None
+        self.rc_capturer = Camera()
+        self.rc_display_image = np.empty(shape=(self.rc_capturer.capture_height, self.rc_capturer.capture_width, 3),
+                                         dtype=np.uint8).tobytes()
 
         if init_sensor_rc:
-            self.capturer = Camera()
+            # self.rc_capturer = Camera()
             self.robot = Robot.instance()
-            self.width_display = self.capturer.width_display
-            self.height_display = self.capturer.height_display
-            self.cap_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
+            # self.width_display = self.rc_capturer.width_display
+            # self.height_display = self.rc_capturer.height_display
+            # self.cap_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -91,9 +94,7 @@ class RoadCruiserTRT(HasTraits):
 
         start_time = time.time()
         image = change['new']
-        self.cap_image = bgr8_to_jpeg(cv2.resize(image,
-                                                 (self.width_display, self.height_display),
-                                                 interpolation=cv2.INTER_LINEAR))
+        self.rc_display_image = bgr8_to_jpeg(image)
 
         xy = self.trt_model_rc(self.preprocess_rc(image)).detach().float().cpu().numpy().flatten()
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
@@ -124,18 +125,18 @@ class RoadCruiserTRT(HasTraits):
 
     # We accomplish that with the observe function.
     def start_rc(self):
-        # self.capturer.unobserve_all()
+        # self.rc_capturer.unobserve_all()
         self.load_road_cruiser()
         print("start running!")
-        self.capturer.observe(self.execute_rc, names='value')
+        self.rc_capturer.observe(self.execute_rc, names='value')
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
-        self.capturer.unobserve_all()
+        self.rc_capturer.unobserve_all()
         print("start stopping!")
         time.sleep(1.0)
         self.robot.stop()
-        self.capturer.stop()
+        self.rc_capturer.stop()
 
         # plot execution time of road cruiser model processing
         model_name = 'road cruiser model'

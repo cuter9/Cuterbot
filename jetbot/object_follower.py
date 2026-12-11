@@ -90,17 +90,25 @@ class ObjectFollower(ObjectDetector):
         # self.is_detecting = True
 
         self.robot = None
-        self.capturer = None
+        # self.capturer = None
+        self.of_capturer = Camera()
+        self.of_cap_width = self.of_capturer.capture_width
+        self.of_cap_height = self.of_capturer.capture_height
+        self.of_display_capturer = np.empty(shape=(self.of_cap_height, self.self.of_cap_width, 3),
+                                            dtype=np.uint8).tobytes()
+        self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
+
         if init_sensor_of:
             self.robot = Robot.instance()
             # Camera instance would be better to put after all models instantiation
-            self.capturer = Camera()
-            self.img_width = self.capturer.width
-            self.img_height = self.capturer.height
-            self.width_display = self.capturer.width_display
-            self.height_display = self.capturer.height_display
-            self.cap_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
-            self.current_image = np.empty((self.img_height, self.img_width, 3))
+            # self.of_capturer = Camera()
+            # self.of_cap_width = self.of_capturer.capture_width
+            # self.of_cap_height = self.of_capturer.capture_height
+            # self.width_display = self.of_capturer.width_display
+            # self.height_display = self.of_capturer.height_display
+            # self.of_display_capturer = np.empty(shape=(self.of_cap_height, self.self.of_cap_width, 3),
+            #                                    dtype=np.uint8).tobytes()
+            # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
         self.ob_detect_duration_max = 10
         self.ob_detect_count = 0
@@ -128,9 +136,9 @@ class ObjectFollower(ObjectDetector):
         self.load_od_engine()
 
     def run_objects_detection(self):
-        # self.image = self.capturer.value
+        # self.image = self.of_capturer.value
         # print(self.image[1][1], np.shape(self.image))
-        self.detections = self.execute_od(self.current_image)  # function in object detection for executing trt engine
+        self.detections = self.execute_od(self.of_cap_image)  # function in object detection for executing trt engine
         self.matching_detections = [d for d in self.detections[0] if d['label'] == int(self.label)]
         if int(self.label) >= 0:
             if self.type_follower_model == "SSD" or self.type_follower_model == "SSD_FPN":
@@ -156,12 +164,12 @@ class ObjectFollower(ObjectDetector):
             print(self.closest_object['bbox'])
 
     def start_of(self):
-        self.capturer.unobserve_all()
+        self.of_capturer.unobserve_all()
         self.load_object_detector()
         self.enable_of_exec = True
 
         print("start running!")
-        self.capturer.observe(self.execute_of, names='value')
+        self.of_capturer.observe(self.execute_of, names='value')
 
     def execute_of(self, change):
         if not self.enable_of_exec:
@@ -176,16 +184,14 @@ class ObjectFollower(ObjectDetector):
             self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
 
     def execute(self, change):
-        self.current_image = change['new']
+        self.of_cap_image = change['new']
 
         # print(image)
         # ** execute collision model to determine if blocked
         # turn left if blocked
         if self.blocked > 0.5:
             self.robot.set_motors(self.search_speed_of, -self.search_speed_of)
-            self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
-                                                     (self.width_display, self.height_display),
-                                                     interpolation=cv2.INTER_LINEAR))
+            self.of_display_capturer = bgr8_to_jpeg(self.of_cap_image)
             return
 
         # compute all detected objects
@@ -196,16 +202,16 @@ class ObjectFollower(ObjectDetector):
         # draw all detections on image
         for det in self.detections[0]:
             bbox = det['bbox']
-            cv2.rectangle(self.current_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
-                          (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (255, 0, 0), 2)
+            cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
+                          (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (255, 0, 0), 2)
 
         # select detections that match selected class label and
         # get detection closest to center of field of view and draw it
         if self.closest_object is not None:
             self.is_detected = True
             bbox = self.closest_object['bbox']
-            cv2.rectangle(self.current_image, (int(self.img_width * bbox[0]), int(self.img_height * bbox[1])),
-                           (int(self.img_width * bbox[2]), int(self.img_height * bbox[3])), (0, 255, 0), 5)
+            cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
+                           (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
             self.ob_detect_count = self.ob_detect_duration_max
 
             self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
@@ -226,9 +232,7 @@ class ObjectFollower(ObjectDetector):
                 self.is_detected = False
             else:
                 self.ob_detect_count -= 1
-            self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
-                                                         (self.width_display, self.height_display),
-                                                         interpolation=cv2.INTER_LINEAR))
+            self.of_display_capturer = bgr8_to_jpeg(self.of_cap_image)
             return
         # otherwise steer towards target
         # move robot forward and steer proportional target's x-distance from center
@@ -239,19 +243,17 @@ class ObjectFollower(ObjectDetector):
             max(min(float(self.speed_of - self.turn_gain_of * center[0] + self.steering_bias_of), 1.0), -1.0)
         )
 
-        self.cap_image = bgr8_to_jpeg(cv2.resize(self.current_image,
-                                                 (self.width_display, self.height_display),
-                                                 interpolation=cv2.INTER_LINEAR))
+        self.of_display_capturer = bgr8_to_jpeg(self.of_cap_image)
         # print("ok!")
-        # return self.cap_image
+        # return self.of_display_capturer
 
     def stop_of(self):
         from jetbot.utils import plot_exec_time
         print("stop running!")
-        self.capturer.unobserve_all()
+        self.of_capturer.unobserve_all()
         time.sleep(1.0)
         self.robot.stop()
-        self.capturer.stop()
+        self.of_capturer.stop()
 
         # plot execution time of object follower model processing
         model_name = "object follower model"
