@@ -199,6 +199,7 @@ class ObjectFollower(ObjectDetector):
 
     @traitlets.observe('next_of_control')
     def _next_of_control(self, change):
+        print(f"next_of_control:{change}")
         if self.target_is_detected:
             bbox = self.closest_object['bbox']
             cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
