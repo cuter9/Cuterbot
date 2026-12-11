@@ -180,6 +180,7 @@ class ObjectFollower(ObjectDetector):
         if self.closest_object is not None:
             print(self.closest_object['bbox'])
             self.target_is_detected = True
+            self.ob_detect_count = self.ob_detect_duration_max
             assert self.closest_object is not None, "The closest object is not found!"
         else:
             # to prevent the temporarily lost of the target detection for ob_detect_count times
@@ -203,7 +204,7 @@ class ObjectFollower(ObjectDetector):
             bbox = self.closest_object['bbox']
             cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
                           (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
-            self.ob_detect_count = self.ob_detect_duration_max
+            # self.ob_detect_count = self.ob_detect_duration_max
 
             self.mean_view_of = 0.6 * (bbox[2] - bbox[0]) + 0.4 * self.mean_view_prev_of
             self.e_view_of = self.target_view_of - self.mean_view_of
@@ -225,8 +226,6 @@ class ObjectFollower(ObjectDetector):
         else:
             if not self.of_external_control:
                 self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
-            else:
-                self.next_of_external_control = not self.next_of_external_control
 
 
     def start_of(self):
@@ -254,6 +253,8 @@ class ObjectFollower(ObjectDetector):
         # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
         self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
         # print("ok!")
+        if self.of_external_control:
+            self.next_of_external_control = not self.next_of_external_control
 
 
     def stop_of(self):

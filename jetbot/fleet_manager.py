@@ -69,7 +69,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.fm_cap_width = self.fm_capturer.width
         # self.fm_cap_height = self.fm_capturer.height
         # self.fm_display_image = np.empty(shape=(self.fm_cap_height, self.fm_cap_width, 3), dtype=np.uint8).tobytes()
-        self.fm_display_image = self.of_display_image
+        # self.fm_display_image = self.of_display_image
         # self.fm_cap_image = np.empty((self.fm_cap_height, self.fm_cap_width, 3))
 
         if init_sensor_fm:
@@ -82,7 +82,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
             # self.fm_display_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
             # self.current_image = np.empty((self.img_height, self.img_width, 3))
 
-        self.default_speed = self.speed_fm
+        # self.default_speed = self.speed_fm
         self.detect_duration_max = 10
         self.no_detect = 0
         self.target_view = 0.5
@@ -107,6 +107,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         else:
             self.enable_rc_exec =False
 
+        self.fm_display_image = self.of_display_image
 
     def start_fm(self):
         # self.load_object_detector()  # load object detector function in object follower module
