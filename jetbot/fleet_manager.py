@@ -59,8 +59,8 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.default_speed = self.speed_fm
         # self.ob_detect_duration_max = 10
 
-        self.speed_fm = self.speed_rc
-        dlink((self, 'speed_fm'), (self, 'speed_of'))
+        self.speed_of = self.speed_rc
+        dlink((self, 'speed_of'), (self, 'speed_fm'))
         dlink((self, 'speed_gain_fm'), (self, 'speed_gain_of'))
         dlink((self, 'speed_dev_fm'), (self, 'speed_dev_of'))
         dlink((self, 'turn_gain_fm'), (self, 'turn_gain_of'))
@@ -82,9 +82,10 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         # if closest object is not detected and followed, do road cruising
         if not self.target_is_detected:
-            self.speed_fm = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
+            # self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
             self.enable_rc_exec = True
         else:
+            self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
             self.enable_rc_exec =False
 
         # self.fm_display_image = self.of_display_image
