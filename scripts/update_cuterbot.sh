@@ -3,8 +3,8 @@
 # shellcheck disable=SC2164
 cd /home/cuterbot/Cuterbot
 
-sudo git pull origin v2.20
-sudo git reset --hard origin/v2.20
+sudo git pull origin v2.30
+sudo git reset --hard origin/v2.30
 # shellcheck disable=SC1065
 sleep 5
 # shellcheck disable=SC1072

@@ -5,8 +5,8 @@ DEFAULT_CAMERA = os.environ.get('JETBOT_DEFAULT_CAMERA', 'opencv_gst_camera')
 if DEFAULT_CAMERA == 'zmq_camera':
     from .zmq_camera import ZmqCamera
     Camera = ZmqCamera
-    print("ZQM camera service is used for image capture service subscription")
+    print("ZQM camera service is subscribed for image capture service.")
 else:
     from .opencv_gst_camera import OpenCvGstCamera
     Camera = OpenCvGstCamera
-    print("Opencv gst camera is used for image capture service")
+    print("Opencv gst camera is used for image capture service.")
