@@ -41,6 +41,8 @@ class Fleeter(ObjectFollower, RoadCruiser):
     turn_gain_fm = Float(default_value=0.3).tag(config=True)
     steering_bias_fm = Float(default_value=0.0).tag(config=True)
     target_view_fm = Float(default_value=0.6).tag(config=True)
+    mean_view_fm = traitlets.Float(default_value=0).tag(config=True)
+    e_view_fm = traitlets.Float(default_value=0).tag(config=True)
 
     def __init__(self, init_sensor_fm=False):
 
@@ -64,7 +66,9 @@ class Fleeter(ObjectFollower, RoadCruiser):
         dlink((self, 'turn_gain_fm'), (self, 'turn_gain_of'))
         dlink((self, 'steering_bias_fm'), (self, 'steering_bias_of'))
         dlink((self, 'target_view_fm'), (self, 'target_view_of'))
-        dlink((self, 'of_display_image'), (self, 'fm_display_image'))
+
+        dlink((self, 'mean_view_of'), (self, 'mean_view_fm'))
+        dlink((self, 'e_view_of'), (self, 'e_view_fm'))
 
         self.enable_fm_exec = True
         self.execution_time_fm = []
