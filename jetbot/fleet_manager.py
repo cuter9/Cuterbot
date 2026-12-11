@@ -33,7 +33,7 @@ def norm(vec):
 class Fleeter(ObjectFollower, RoadCruiser):
     # model parameters
     # inheritance of the model parameters from ObjectFollower and RoadCruiser
-    # cap_image = Any()
+    fm_display_image = Any()
     conf_th = Float(default_value=0.5).tag(config=True)
 
     speed_fm = Float(default_value=0.10).tag(config=True)
@@ -65,11 +65,12 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         self.robot = None
         # self.capturer = None
-        self.fm_capturer = Camera()
-        self.fm_cap_width = self.fm_capturer.width
-        self.fm_cap_height = self.fm_capturer.height
-        self.fm_display_image = np.empty(shape=(self.fm_cap_height, self.fm_cap_width, 3), dtype=np.uint8).tobytes()
-        self.fm_cap_image = np.empty((self.fm_cap_height, self.fm_cap_width, 3))
+        # self.fm_capturer = Camera()
+        # self.fm_cap_width = self.fm_capturer.width
+        # self.fm_cap_height = self.fm_capturer.height
+        # self.fm_display_image = np.empty(shape=(self.fm_cap_height, self.fm_cap_width, 3), dtype=np.uint8).tobytes()
+        self.fm_display_image = self.of_display_image
+        # self.fm_cap_image = np.empty((self.fm_cap_height, self.fm_cap_width, 3))
 
         if init_sensor_fm:
             self.robot = Robot.instance()
@@ -104,6 +105,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.enable_rc_exec = True
         else:
             self.enable_rc_exec =False
+
 
     def start_fm(self):
         # self.load_object_detector()  # load object detector function in object follower module
