@@ -46,11 +46,7 @@ class RoadCruiser(HasTraits):
         self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
 
         if init_sensor_rc:
-            # self.rc_capturer = Camera()
             self.robot = Robot.instance()
-            # self.width_display = self.rc_capturer.width_display
-            # self.height_display = self.rc_capturer.height_display
-            # self.rc_display_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
 
         self.angle = 0.0
         self.angle_last = 0.0
