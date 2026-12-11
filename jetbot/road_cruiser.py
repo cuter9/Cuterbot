@@ -39,7 +39,9 @@ class RoadCruiser(HasTraits):
         self.cruiser_model_preprocess_pth = None
 
         self.rc_capturer = Camera()
-        self.rc_display_image = np.empty(shape=(self.rc_capturer.capture_height, self.rc_capturer.capture_width, 3),
+        self.rc_cap_width = self.rc_capturer.capture_width
+        self.rc_cap_height = self.rc_capturer.capture_height
+        self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
                                          dtype=np.uint8).tobytes()
         self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
 
@@ -119,12 +121,14 @@ class RoadCruiser(HasTraits):
         if not self.enable_rc_exec:
             return
 
-        start_time = time.time()
         # global angle, angle_last
         self.rc_cap_image = change['new']
-        self.rc_display_image = bgr8_to_jpeg(rc_cap_image)
 
-        xy = self.cruiser_model_pth(self.preprocess_rc(rc_cap_image)).detach().float().cpu().numpy().flatten()
+        start_time = time.time()
+        xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        end_time = time.time()
+        self.execution_time_rc.append(end_time - start_time)
+
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
         # y = (0.5 - xy[1]) / 2.0  # This is suitable for the image window without referring to the central line
         y = (1 - xy[1])     # range of y : 2(up) ~ 0(down). This is suitable for the y data around 0, i.e. the central line is at the middle of image
@@ -146,9 +150,9 @@ class RoadCruiser(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        end_time = time.time()
-        self.execution_time_rc.append(end_time - start_time)
         # self.fps.append(1/(end_time - start_time))
+        self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
+
 
     # We accomplish that with the observe function.
     def start_rc(self):

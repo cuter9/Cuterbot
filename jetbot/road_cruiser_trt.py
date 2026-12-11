@@ -29,7 +29,7 @@ class RoadCruiserTRT(HasTraits):
     steering_rc = Float(default_value=0.0).tag(config=True)
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
-    cap_image = traitlets.Any()
+    rc_display_image = traitlets.Any()
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()
@@ -40,8 +40,11 @@ class RoadCruiserTRT(HasTraits):
         self.robot = None
         # self.rc_capturer = None
         self.rc_capturer = Camera()
-        self.rc_display_image = np.empty(shape=(self.rc_capturer.capture_height, self.rc_capturer.capture_width, 3),
+        self.rc_cap_width = self.rc_capturer.capture_width
+        self.rc_cap_height = self.rc_capturer.capture_height
+        self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
                                          dtype=np.uint8).tobytes()
+        self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
 
         if init_sensor_rc:
             # self.rc_capturer = Camera()
@@ -92,11 +95,14 @@ class RoadCruiserTRT(HasTraits):
         if not self.enable_rc_exec:
             return
 
-        start_time = time.time()
-        image = change['new']
-        self.rc_display_image = bgr8_to_jpeg(image)
+        self.rc_cap_image = change['new']
 
-        xy = self.trt_model_rc(self.preprocess_rc(image)).detach().float().cpu().numpy().flatten()
+        start_time = time.time()
+        xy = self.trt_model_rc(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        end_time = time.time()
+        # self.execution_time.append(end_time - start_time + self.camera.cap_time)
+        self.execution_time_rc.append(end_time - start_time)
+
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
         # y = (0.5 - xy[1]) / 2.0   # This is suitable for the image window without referring to central line
         y = (1 - xy[1])     # the range of y: 2(up) ~ 0(down) , This is suitable for the y data around 0, i.e. the central line is at the middle of image
@@ -117,10 +123,9 @@ class RoadCruiserTRT(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        end_time = time.time()
-        # self.execution_time.append(end_time - start_time + self.camera.cap_time)
-        self.execution_time_rc.append(end_time - start_time)
+
         # self.fps.append(1/(end_time - start_time))
+        self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
     # We accomplish that with the observe function.

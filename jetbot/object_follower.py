@@ -179,7 +179,6 @@ class ObjectFollower(ObjectDetector):
         if self.closest_object is not None:
             print(self.closest_object['bbox'])
             self.target_is_detected = True
-            # toggle the next_target_detection to fire the handler def _next_target_detection(self, change)
             assert self.closest_object is not None, "The closest object is not found!"
         else:
             # to prevent the temporarily lost of the target detection for ob_detect_count times
@@ -192,6 +191,7 @@ class ObjectFollower(ObjectDetector):
             else:
                 self.ob_detect_count -= 1
 
+        # toggle the next_of_control to fire the observer next_of_control and its handler def _next_of_control(self, change)
         self.next_of_control = not self.next_of_control
 
     @observe('next_of_control')
@@ -202,7 +202,7 @@ class ObjectFollower(ObjectDetector):
                           (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
             self.ob_detect_count = self.ob_detect_duration_max
 
-            self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
+            self.mean_view_of = 0.6 * (bbox[2] - bbox[0]) + 0.4 * self.mean_view_prev_of
             self.e_view_of = self.target_view_of - self.mean_view_of
             if np.abs(self.e_view_of / self.target_view_of) > 0.1:
                 self.speed_of = self.speed_of + self.speed_gain_of * self.e_view_of + self.speed_dev_of * (
@@ -247,7 +247,7 @@ class ObjectFollower(ObjectDetector):
         # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
         self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
         # print("ok!")
-        # return self.of_display_image
+
 
     def stop_of(self):
         from jetbot.utils import plot_exec_time
