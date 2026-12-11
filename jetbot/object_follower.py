@@ -184,7 +184,7 @@ class ObjectFollower(ObjectDetector):
                 self.closest_object = det
 
             # if self.closest_object is not None:
-            print(self.closest_object['bbox'])
+            # print(self.closest_object['bbox'])
             self.target_is_detected = True
             self.ob_detect_count = self.ob_detect_duration_max
             assert self.closest_object is not None, "The closest object is not found!"
