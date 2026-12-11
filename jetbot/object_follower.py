@@ -153,20 +153,9 @@ class ObjectFollower(ObjectDetector):
 
         if len(self.matching_detections) > 0:
             self.objects_is_detected = True
-            self.ob_detect_count = self.ob_detect_duration_max
-            self.closest_object_detection()
-        else:
-            # to prevent the temporarily lost of the target detection for ob_detect_count times
-            if self.ob_detect_count <= 0:
-                # self.robot.forward(float(self.speed_gain_of))
-                self.robot.left(self.search_speed_of)
-                self.mean_view_of = 0.0
-                self.mean_view_prev_of = 0.0
-                self.target_is_detected = False
-            else:
-                self.ob_detect_count -= 1
 
-        self.next_of_control = not self.next_of_control
+        self.closest_object_detection()
+
 
     def closest_object_detection(self):
         """Finds the detection closest to the image center"""
@@ -180,24 +169,24 @@ class ObjectFollower(ObjectDetector):
             elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
                 self.closest_object = det
 
-        # if self.closest_object is not None:
-        print(self.closest_object['bbox'])
-        self.target_is_detected = True
-
-        assert self.closest_object is not None, "The closest object is not found!"
-        # else:
+        if self.closest_object is not None:
+            print(self.closest_object['bbox'])
+            self.target_is_detected = True
+            self.ob_detect_count = self.ob_detect_duration_max
+            assert self.closest_object is not None, "The closest object is not found!"
+        else:
             # to prevent the temporarily lost of the target detection for ob_detect_count times
-        #    if self.ob_detect_count <= 0:
-        #        # self.robot.forward(float(self.speed_gain_of))
-        #        self.robot.left(self.search_speed_of)
-        #        self.mean_view_of = 0.0
-        #        self.mean_view_prev_of = 0.0
-        #        self.target_is_detected = False
-        #    else:
-        #        self.ob_detect_count -= 1
+            if self.ob_detect_count <= 0:
+                # self.robot.forward(float(self.speed_gain_of))
+                self.robot.left(self.search_speed_of)
+                self.mean_view_of = 0.0
+                self.mean_view_prev_of = 0.0
+                self.target_is_detected = False
+            else:
+                self.ob_detect_count -= 1
 
         # toggle the next_of_control to fire the observer next_of_control and its handler def _next_of_control(self, change)
-        # self.next_of_control = not self.next_of_control
+        self.next_of_control = not self.next_of_control
         # print(f'next_of_control: {self.next_of_control}')
 
     @traitlets.observe('next_of_control')
