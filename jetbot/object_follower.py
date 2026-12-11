@@ -301,7 +301,7 @@ class Avoider(HasTraits):
         else:
            self.is_blocked = False
 
-        self.next_block_detection = not self.next_block_detection
+        self.next_av_control = not self.next_av_control
 
     def preprocess(self, camera_value):
         # global device
