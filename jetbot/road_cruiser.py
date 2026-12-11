@@ -156,7 +156,7 @@ class RoadCruiser(HasTraits):
         self.rc_capturer.unobserve_all()
         self.load_road_cruiser()
         if self.rc_is_loaded:
-            print("start running!")
+            print("start running road cruiser!")
             self.rc_capturer.observe(self.execute_rc, names='value')
         else:
             print("The model can not be loaded, start stopping!")
@@ -164,7 +164,7 @@ class RoadCruiser(HasTraits):
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
-        print("start stopping!")
+        print("start stopping road cruiser!")
         # self.camera.unobserve(self.execute, names='value')
         self.rc_capturer.unobserve_all()
         time.sleep(1.0)

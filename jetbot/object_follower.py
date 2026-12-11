@@ -229,7 +229,7 @@ class ObjectFollower(ObjectDetector):
         self.load_object_detector()
         self.enable_of_exec = True
 
-        print("start running!")
+        print("start running object follower!")
         self.of_capturer.observe(self.execute_of, names='value')
 
 
@@ -254,7 +254,7 @@ class ObjectFollower(ObjectDetector):
 
     def stop_of(self):
         from jetbot.utils import plot_exec_time
-        print("stop running!")
+        print("stop running object follower!")
         self.of_capturer.unobserve_all()
         time.sleep(1.0)
         self.robot.stop()
