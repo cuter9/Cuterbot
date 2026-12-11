@@ -79,6 +79,7 @@ class ObjectFollower(ObjectDetector):
     objects_is_detected = traitlets.Bool(default_value=False).tag(config=True)
     next_of_control = traitlets.Bool(default_value=False).tag(config=True)
     next_of_external_control = traitlets.Bool(default_value=False).tag(config=True)
+    blocked_prob = traitlets.Float(default_value=0.0).tag(config=True)
 
     def __init__(self, init_sensor_of=False):
 
