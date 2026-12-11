@@ -269,7 +269,7 @@ class ObjectFollower(ObjectDetector):
         # plt.show()
 
 
-class Avoider(HasTraits):
+class Avoider(traitlets.HasTraits):
 
     prob_blocked = traitlets.Float(default_value=0).tag(config=True)
     is_blocked = traitlets.Bool(default_value=False).tag(config=True)
@@ -322,7 +322,7 @@ class Avoider(HasTraits):
         x = x[None, ...]
         return x
 
-    @observe('next_av_control')
+    @traitlets.observe('next_av_control')
     def _next_av_control(self, change):
         # ** execute collision model to determine if blocked
         if self.is_blocked:
