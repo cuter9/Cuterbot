@@ -90,7 +90,7 @@ class ObjectFollower(ObjectDetector):
         self.matching_detections = None
         self.object_center = None
         self.closest_object = None
-        self.speed_of = self.speed_gain_of
+        self.speed_of = 0.0
 
         self.robot = None
         self.of_capturer = Camera()
@@ -225,6 +225,8 @@ class ObjectFollower(ObjectDetector):
 
         else:
             if not self.of_external_control:
+                # reset speed_of to 0.0 for next start following control
+                self.speed_of = 0.0
                 self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
 
 

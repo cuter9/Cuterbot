@@ -41,9 +41,9 @@ class Fleeter(ObjectFollower, RoadCruiser):
     speed_dev_fm = Float(default_value=0.5).tag(config=True)
     turn_gain_fm = Float(default_value=0.3).tag(config=True)
     steering_bias_fm = Float(default_value=0.0).tag(config=True)
-    target_view = Float(default_value=0.6).tag(config=True)
-    mean_view = Float(default_value=0).tag(config=True)
-    e_view = Float(default_value=0).tag(config=True)
+    target_view_fm = Float(default_value=0.6).tag(config=True)
+    # mean_view = Float(default_value=0).tag(config=True)
+    # e_view = Float(default_value=0).tag(config=True)
 
     # blocked = Float(default_value=0).tag(config=True)
     is_detected = Bool(default_value=False).tag(config=True)
@@ -83,13 +83,16 @@ class Fleeter(ObjectFollower, RoadCruiser):
             # self.current_image = np.empty((self.img_height, self.img_width, 3))
 
         # self.default_speed = self.speed_fm
-        self.detect_duration_max = 10
-        self.no_detect = 0
-        self.target_view = 0.5
-        self.mean_view = 0
-        self.mean_view_prev = 0
-        self.e_view = 0
-        self.e_view_prev = 0
+        # self.ob_detect_duration_max = 10
+
+        self.speed_fm = self.speed_rc
+        traitlets.dlink((self, 'speed_fm'), (self, 'speed_of'))
+        traitlets.dlink((self, 'speed_gain_fm'), (self, 'speed_gain_of'))
+        traitlets.dlink((self, 'speed_dev_fm'), (self, 'speed_dev_of'))
+        traitlets.dlink((self, 'turn_gain_fm'), (self, 'turn_gain_of'))
+        traitlets.dlink((self, 'steering_bias_fm'), (self, 'steering_bias_of'))
+        traitlets.dlink((self, 'target_view_fm'), (self, 'target_view_of'))
+        traitlets.dlink((self, 'of_display_image'), (self, 'fm_display_image'))
 
         self.enable_fm_exec = True
         self.execution_time_fm = []
@@ -107,7 +110,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         else:
             self.enable_rc_exec =False
 
-        self.fm_display_image = self.of_display_image
+        # self.fm_display_image = self.of_display_image
 
     def start_fm(self):
         # self.load_object_detector()  # load object detector function in object follower module
