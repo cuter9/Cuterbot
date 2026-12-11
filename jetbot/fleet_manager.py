@@ -112,7 +112,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.load_object_detector()  # load object detector function in object follower module
         # self.load_road_cruiser()  # load_road_cruiser function in road_cruiser_trt module
         # self.capturer.unobserve_all()
-        self.unobserve_all()
+        # self.unobserve_all()
         self.of_capturer.unobserve_all()
         self.rc_capturer.unobserve_all()
 
@@ -121,7 +121,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.start_rc()
         # enable the object follower and disable the road cruise first
         self.enable_rc_exec = False
-        # use bypass the default external control of object follower
+        # set of_external_control = True will bypass the default internal control of object follower
         self.of_external_control = True
         self.next_of_external_control.observe(self.execute_fm, names='value')
 
