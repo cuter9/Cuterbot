@@ -30,6 +30,7 @@ cd jupyter && ./build.sh && cd .. >> "$LOG_FILE"
 echo -e "\n\e[48;5;172m Building camera image! \e[0m"
 cd camera && ./build.sh &&  cd .. >> "$LOG_FILE"
 
+echo -e "\n\e[48;5;172m Remove the existing images and container! \e[0m"
 ./disable.sh
 docker image prune -f
 
