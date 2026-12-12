@@ -47,3 +47,12 @@ class DisplayImage(threading.Thread, HasTraits):
     def __repr__(self):
         with self._lock:
             return repr(self._value)
+
+    def cv_rectangle(self, ):
+        with self._lock:
+            _tmp_value= self._value
+            cv2.rectangle(_tmp_value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+                          (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (255, 0, 0), 2)
+
+
+

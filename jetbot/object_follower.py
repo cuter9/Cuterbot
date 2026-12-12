@@ -102,6 +102,7 @@ class ObjectFollower(ObjectDetector):
         # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
         self.init_sensor_of = init_sensor_of
+
         if init_sensor_of:
             self.robot = Robot.instance()
             self.capturer = Camera()
@@ -150,8 +151,11 @@ class ObjectFollower(ObjectDetector):
 
         for det in self.detections[0]:
             bbox = det['bbox']
-            cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+
+            _tmp_cap = self.cap_image.value
+            cv2.rectangle(_tmp_cap, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (255, 0, 0), 2)
+            self.cap_image.value = _tmp_cap
 
         self.matching_detections = [d for d in self.detections[0] if d['label'] == int(self.label)]
         if int(self.label) >= 0:
@@ -207,10 +211,13 @@ class ObjectFollower(ObjectDetector):
         # print(f"next_of_control_change:{change}")
         if self.objects_is_detected:
             bbox = self.closest_object['bbox']
+
+            _tmp_cap = self.cap_image.value
             cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
-            # self.ob_detect_count = self.ob_detect_duration_max
+            self.cap_image.value = _tmp_cap
 
+            # self.ob_detect_count = self.ob_detect_duration_max
             self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
             self.e_view_of = self.target_view_of - self.mean_view_of
             if np.abs(self.e_view_of / self.target_view_of) > 0.1:
