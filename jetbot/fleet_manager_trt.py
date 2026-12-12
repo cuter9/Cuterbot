@@ -84,7 +84,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
 
         self.enable_of_exec = False
         self.start_of()
-        sleep(1.0)
+        time.sleep(2.0)
         self.enable_of_exec = True
 
         # set of_external_control = True will bypass the default internal control of object follower

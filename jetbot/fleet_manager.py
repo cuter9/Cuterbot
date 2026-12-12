@@ -84,7 +84,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         self.enable_of_exec = False
         self.start_of()
-        sleep(2.0)
+        time.sleep(2.0)
         self.enable_of_exec = True
 
     def stop_fm(self):
