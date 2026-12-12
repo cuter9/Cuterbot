@@ -94,15 +94,8 @@ class ObjectFollower(ObjectDetector):
         self.speed_of = 0.0
 
         self.robot = None
-        # self.of_capturer = Camera()
-        # self.of_cap_width = self.of_capturer.capture_width
-        # self.of_cap_height = self.of_capturer.capture_height
-        # self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
-        #                                    dtype=np.uint8).tobytes()
-        # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
         self.init_sensor_of = init_sensor_of
-
         if init_sensor_of:
             self.robot = Robot.instance()
             self.capturer = Camera()
@@ -232,6 +225,8 @@ class ObjectFollower(ObjectDetector):
                 # reset speed_of to 0.0 for next start following control
                 self.speed_of = 0.0
                 self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
+            else:
+                self.next_of_external_control = not self.next_of_external_control
 
 
     def start_of(self):
@@ -264,8 +259,8 @@ class ObjectFollower(ObjectDetector):
         # self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
 
         # print("ok!")
-        if self.of_external_control:
-            self.next_of_external_control = not self.next_of_external_control
+        # if self.of_external_control:
+        #    self.next_of_external_control = not self.next_of_external_control
 
 
     def stop_of(self):
