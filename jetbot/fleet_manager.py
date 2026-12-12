@@ -54,7 +54,6 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
             self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
-        # self.default_speed = self.speed_fm
         # self.ob_detect_duration_max = 10
 
         self.speed_of = self.speed_rc
