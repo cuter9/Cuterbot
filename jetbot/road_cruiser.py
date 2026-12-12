@@ -52,12 +52,12 @@ class RoadCruiser(HasTraits):
             self.rc_capturer = Camera()
             self.rc_cap_width = self.rc_capturer.capture_width
             self.rc_cap_height = self.rc_capturer.capture_height
-            # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
-            #                                  dtype=np.uint8).tobytes()
+            self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
+                                              dtype=np.uint8).tobytes()
             # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
             self.cap_image = CapImage(cap_image=np.empty((self.rc_cap_height, self.rc_cap_width, 3)))
-            self.display_image = DisplayImage(display_image =
-                                             np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3), dtype=np.uint8).tobytes())
+            # self.display_image = DisplayImage(display_image =
+            #                                 np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3), dtype=np.uint8).tobytes())
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -159,7 +159,7 @@ class RoadCruiser(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        self.display_image(value = bgr8_to_jpeg(self.cap_image.value))
+        self.rc_display_image = bgr8_to_jpeg(self.cap_image.value)
         #self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
