@@ -29,8 +29,8 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
     turn_gain_fm = Float(default_value=0.3).tag(config=True)
     steering_bias_fm = Float(default_value=0.0).tag(config=True)
     target_view_fm = Float(default_value=0.6).tag(config=True)
-    mean_view_fm = traitlets.Float(default_value=0).tag(config=True)
-    e_view_fm = traitlets.Float(default_value=0).tag(config=True)
+    mean_view_fm = Float(default_value=0).tag(config=True)
+    e_view_fm = Float(default_value=0).tag(config=True)
 
     def __init__(self, init_sensor_fm=False):
 
@@ -60,7 +60,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         self.enable_fm_exec = True
         self.execution_time_fm = []
 
-
+    @observe('next_of_external_control')
     def execute_fm(self, change):
         # do the object following
         if not self.enable_fm_exec:

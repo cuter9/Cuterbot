@@ -6,7 +6,6 @@ from jetbot import ObjectFollower
 from jetbot.object_follower import object_center_detection
 
 # from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
-import traitlets
 from traitlets import Float, Bool, Any, observe, dlink
 
 import cv2
@@ -30,8 +29,8 @@ class Fleeter(ObjectFollower, RoadCruiser):
     turn_gain_fm = Float(default_value=0.3).tag(config=True)
     steering_bias_fm = Float(default_value=0.0).tag(config=True)
     target_view_fm = Float(default_value=0.6).tag(config=True)
-    mean_view_fm = traitlets.Float(default_value=0).tag(config=True)
-    e_view_fm = traitlets.Float(default_value=0).tag(config=True)
+    mean_view_fm = Float(default_value=0).tag(config=True)
+    e_view_fm = Float(default_value=0).tag(config=True)
 
     def __init__(self, init_sensor_fm=False):
 
