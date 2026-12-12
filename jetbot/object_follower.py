@@ -213,7 +213,7 @@ class ObjectFollower(ObjectDetector):
             bbox = self.closest_object['bbox']
 
             _tmp_cap = self.cap_image.value
-            cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+            cv2.rectangle(_tmp_cap, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
             self.cap_image.value = _tmp_cap
 
