@@ -38,16 +38,21 @@ class RoadCruiserTRT(HasTraits):
         self.preprocess = None
 
         self.robot = None
-        self.rc_capturer = Camera()
-        self.rc_cap_width = self.rc_capturer.capture_width
-        self.rc_cap_height = self.rc_capturer.capture_height
-        self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
-                                         dtype=np.uint8).tobytes()
-        self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
+        # self.rc_capturer = Camera()
+        # self.rc_cap_width = self.rc_capturer.capture_width
+        # self.rc_cap_height = self.rc_capturer.capture_height
+        #self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
+        #                                 dtype=np.uint8).tobytes()
+        # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
 
         if init_sensor_rc:
             self.robot = Robot.instance()
-
+            self.rc_capturer = Camera()
+            self.rc_cap_width = self.rc_capturer.capture_width
+            self.rc_cap_height = self.rc_capturer.capture_height
+            self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
+                                              dtype=np.uint8).tobytes()
+            self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -125,18 +130,24 @@ class RoadCruiserTRT(HasTraits):
 
     # We accomplish that with the observe function.
     def start_rc(self):
-        # self.rc_capturer.unobserve_all()
         self.load_road_cruiser()
         print("start running road cruiser!")
-        self.rc_capturer.observe(self.execute_rc, names='value')
+
+        if init_sensor_rc:
+            self.rc_capturer.unobserve_all()
+            self.rc_capturer.observe(self.execute_rc, names='value')
+
+        # self.enable_rc_exec = True
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
-        self.rc_capturer.unobserve_all()
         print("start stopping road cruiser!")
-        time.sleep(1.0)
-        self.robot.stop()
-        self.rc_capturer.stop()
+
+        if init_sensor_rc:
+            self.rc_capturer.unobserve_all()
+            time.sleep(1.0)
+            self.robot.stop()
+            self.rc_capturer.stop()
 
         # plot execution time of road cruiser model processing
         model_name = 'road cruiser model'

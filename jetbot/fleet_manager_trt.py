@@ -76,20 +76,22 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
 
 
     def start_fm(self):
-        self.of_capturer.unobserve_all()
-        self.rc_capturer.unobserve_all()
-
+        # self.of_capturer.unobserve_all()
+        # self.rc_capturer.unobserve_all()
+        self.fm_capturer.unobserve_all()
         print("Start running RC and OF for FM")
-        self.start_rc()
-
+        self.enable_rc_exec = False
         self.enable_of_exec = False
-        self.start_of()
+
+        self.start_rc()
         time.sleep(2.0)
+        self.start_of()
         self.enable_of_exec = True
 
         # set of_external_control = True will bypass the default internal control of object follower
         self.of_external_control = True
-
+        self.fm_capturer.observe(self.execute_of, names='value')
+        self.fm_capturer.observe(self.execute_rc, names='value')
 
     def stop_fm(self):
         from jetbot.utils import plot_exec_time

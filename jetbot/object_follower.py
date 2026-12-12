@@ -93,15 +93,21 @@ class ObjectFollower(ObjectDetector):
         self.speed_of = 0.0
 
         self.robot = None
-        self.of_capturer = Camera()
-        self.of_cap_width = self.of_capturer.capture_width
-        self.of_cap_height = self.of_capturer.capture_height
-        self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
-                                            dtype=np.uint8).tobytes()
-        self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
+        # self.of_capturer = Camera()
+        # self.of_cap_width = self.of_capturer.capture_width
+        # self.of_cap_height = self.of_capturer.capture_height
+        # self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
+        #                                    dtype=np.uint8).tobytes()
+        # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
         if init_sensor_of:
             self.robot = Robot.instance()
+            self.of_capturer = Camera()
+            self.of_cap_width = self.of_capturer.capture_width
+            self.of_cap_height = self.of_capturer.capture_height
+            self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
+                                             dtype=np.uint8).tobytes()
+            self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
         self.ob_detect_duration_max = 10
         self.ob_detect_count = 0
@@ -225,12 +231,13 @@ class ObjectFollower(ObjectDetector):
 
     def start_of(self):
         # self.unobserve_all()
-        self.of_capturer.unobserve_all()
         self.load_object_detector()
-        self.enable_of_exec = True
-
+        # self.enable_of_exec = True
         print("start running object follower!")
-        self.of_capturer.observe(self.execute_of, names='value')
+
+        if init_sensor_of:
+            self.of_capturer.unobserve_all()
+            self.of_capturer.observe(self.execute_of, names='value')
 
 
     def execute_of(self, change):
@@ -255,10 +262,13 @@ class ObjectFollower(ObjectDetector):
     def stop_of(self):
         from jetbot.utils import plot_exec_time
         print("stop running object follower!")
-        self.of_capturer.unobserve_all()
-        time.sleep(1.0)
-        self.robot.stop()
-        self.of_capturer.stop()
+        self.enable_of_exec = False
+
+        if init_sensor_of:
+            self.of_capturer.unobserve_all()
+            time.sleep(1.0)
+            self.robot.stop()
+            self.of_capturer.stop()
 
         # plot execution time of object follower model processing
         model_name = "object follower model"

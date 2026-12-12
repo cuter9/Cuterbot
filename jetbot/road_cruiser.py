@@ -38,15 +38,21 @@ class RoadCruiser(HasTraits):
         self.preprocess = None
         self.cruiser_model_preprocess_pth = None
 
-        self.rc_capturer = Camera()
-        self.rc_cap_width = self.rc_capturer.capture_width
-        self.rc_cap_height = self.rc_capturer.capture_height
-        self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
-                                         dtype=np.uint8).tobytes()
-        self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
+        # self.rc_capturer = Camera()
+        # self.rc_cap_width = self.rc_capturer.capture_width
+        # self.rc_cap_height = self.rc_capturer.capture_height
+        # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
+        #                                 dtype=np.uint8).tobytes()
+        # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
 
         if init_sensor_rc:
             self.robot = Robot.instance()
+            self.rc_capturer = Camera()
+            self.rc_cap_width = self.rc_capturer.capture_width
+            self.rc_cap_height = self.rc_capturer.capture_height
+            self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
+                                             dtype=np.uint8).tobytes()
+            self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -152,11 +158,14 @@ class RoadCruiser(HasTraits):
     # We accomplish that with the observe function.
     def start_rc(self):
         # self.execute({'new': self.camera.value})
-        self.rc_capturer.unobserve_all()
+        # self.enable_rc_exec = True
         self.load_road_cruiser()
+
         if self.rc_is_loaded:
             print("start running road cruiser!")
-            self.rc_capturer.observe(self.execute_rc, names='value')
+            if init_sensor_rc:
+                self.rc_capturer.unobserve_all()
+                self.rc_capturer.observe(self.execute_rc, names='value')
         else:
             print("The model can not be loaded, start stopping!")
             self.stop_rc()
@@ -165,10 +174,11 @@ class RoadCruiser(HasTraits):
         from jetbot.utils import plot_exec_time
         print("start stopping road cruiser!")
 
-        self.rc_capturer.unobserve_all()
-        time.sleep(1.0)
-        self.robot.stop()
-        self.rc_capturer.stop()
+        if init_sensor_rc:
+            self.rc_capturer.unobserve_all()
+            time.sleep(1.0)
+            self.robot.stop()
+            self.rc_capturer.stop()
 
         # plot execution time of road cruiser model processing
         model_name = "road cruiser model"
