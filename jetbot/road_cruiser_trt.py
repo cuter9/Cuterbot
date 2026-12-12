@@ -132,13 +132,13 @@ class RoadCruiserTRT(HasTraits):
     def start_rc(self):
         # self.rc_capturer.unobserve_all()
         self.load_road_cruiser()
-        print("start running!")
+        print("start running road cruiser!")
         self.rc_capturer.observe(self.execute_rc, names='value')
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
         self.rc_capturer.unobserve_all()
-        print("start stopping!")
+        print("start stopping road cruiser!")
         time.sleep(1.0)
         self.robot.stop()
         self.rc_capturer.stop()

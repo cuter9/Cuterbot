@@ -13,17 +13,6 @@ import cv2
 import numpy as np
 import time
 
-'''
-def object_center_detection(det):
-    """Computes the center x, y coordinates of the object"""
-    # print(self.matching_detections)
-    bbox = det['bbox']
-    center_x = (bbox[0] + bbox[2]) / 2.0 - 0.5
-    center_y = (bbox[1] + bbox[3]) / 2.0 - 0.5
-    object_center = (center_x, center_y)
-    return object_center
-'''
-
 def norm(vec):
     """Computes the length of the 2D vector"""
     return np.sqrt(vec[0] ** 2 + vec[1] ** 2)
@@ -90,10 +79,6 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.fm_display_image = self.of_display_image
 
     def start_fm(self):
-        # self.load_object_detector()  # load object detector function in object follower module
-        # self.load_road_cruiser()  # load_road_cruiser function in road_cruiser_trt module
-        # self.capturer.unobserve_all()
-        # self.unobserve_all()
         self.of_capturer.unobserve_all()
         self.rc_capturer.unobserve_all()
 
