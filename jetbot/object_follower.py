@@ -225,7 +225,8 @@ class ObjectFollower(ObjectDetector):
                 # reset speed_of to 0.0 for next start following control
                 self.speed_of = 0.0
                 self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
-
+            else:
+                self.next_of_external_control = not self.next_of_external_control
 
     def start_of(self):
         # self.unobserve_all()
@@ -251,8 +252,8 @@ class ObjectFollower(ObjectDetector):
         # compute all detected objects
         self.run_objects_detection()
 
-        if self.of_external_control:
-            self.next_of_external_control = not self.next_of_external_control
+        # if self.of_external_control:
+        #    self.next_of_external_control = not self.next_of_external_control
 
         self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
         # print(self.detections)
