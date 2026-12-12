@@ -15,6 +15,8 @@ from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
 
+from utils import CapImage, DisplayImage
+
 class RoadCruiser(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
     type_cruiser_model = Unicode(default_value='').tag(config=True)
@@ -50,9 +52,12 @@ class RoadCruiser(HasTraits):
             self.rc_capturer = Camera()
             self.rc_cap_width = self.rc_capturer.capture_width
             self.rc_cap_height = self.rc_capturer.capture_height
-            self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
-                                             dtype=np.uint8).tobytes()
-            self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
+            # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
+            #                                  dtype=np.uint8).tobytes()
+            # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
+            self.cap_image = CapImage(cap_image=np.empty((self.rc_cap_height, self.rc_cap_width, 3)))
+            self.display_image = DisplayImage(display_imag =
+                                             np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3), dtype=np.uint8).tobytes())
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -124,10 +129,12 @@ class RoadCruiser(HasTraits):
             return
 
         # global angle, angle_last
-        self.rc_cap_image = change['new']
+        # self.rc_cap_image = change['new']
+        self.cap_image.value = change['new']
 
         start_time = time.time()
-        xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        # xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
         end_time = time.time()
         self.execution_time_rc.append(end_time - start_time)
 
@@ -152,7 +159,8 @@ class RoadCruiser(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
+        self.display_image(value = bgr8_to_jpeg(self.cap_image.value))
+        #self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
     # We accomplish that with the observe function.

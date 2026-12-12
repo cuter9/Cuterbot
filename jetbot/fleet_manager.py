@@ -6,7 +6,7 @@ from jetbot import ObjectFollower
 from jetbot.object_follower import object_center_detection
 
 # from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
-from traitlets import Float, Bool, Any, observe, dlink
+from traitlets import Float, Bool, Any, observe, dlink, lock
 
 import cv2
 import numpy as np
@@ -49,6 +49,16 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.fm_display_image = np.empty(shape=(self.fm_cap_height, self.fm_cap_width, 3),
                                              dtype=np.uint8).tobytes()
             self.fm_cap_image = np.empty((self.fm_cap_height, self.fm_cap_width, 3))
+
+            self.of_cap_width = self.fm_cap_width
+            self.of_cap_height = self.fm_cap_height
+            self.of_display_image = fm_display_image
+            self.of_cap_image = fm_cap_image
+
+            self.rc_cap_width = self.fm_cap_width
+            self.rc_cap_height = self.fm_cap_height
+            self.rc_display_image = fm_display_image
+            self.rc_cap_image = fm_cap_image
 
         # self.default_speed = self.speed_fm
         # self.ob_detect_duration_max = 10
