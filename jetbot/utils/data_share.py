@@ -2,7 +2,7 @@ import threading
 from traitlets import HasTraits, Any
 
 class CapImage(threading.Thread, HasTraits):
-    value = Any()
+    _value = Any()
     def __init__(self, cap_image=None):
         super().__init__(daemon=True)
         self._value = cap_image
