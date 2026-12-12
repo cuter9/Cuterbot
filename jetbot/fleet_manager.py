@@ -20,7 +20,7 @@ def norm(vec):
 class Fleeter(ObjectFollower, RoadCruiser):
     # model parameters
     # inheritance of the model parameters from ObjectFollower and RoadCruiser
-    fm_display_image = Any()
+    # fm_display_image = Any()
     conf_th = Float(default_value=0.5).tag(config=True)
 
     speed_fm = Float(default_value=0.10).tag(config=True)
@@ -43,22 +43,14 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         if init_sensor_fm:
             self.robot = Robot.instance()
-            self.fm_capturer = Camera()
-            self.fm_cap_width = self.fm_capturer.capture_width
-            self.fm_cap_height = self.fm_capturer.capture_height
-            self.fm_display_image = np.empty(shape=(self.fm_cap_height, self.fm_cap_width, 3),
-                                             dtype=np.uint8).tobytes()
-            self.fm_cap_image = np.empty((self.fm_cap_height, self.fm_cap_width, 3))
+            self.capturer = Camera()
+            self.cap_width = self.capturer.capture_width
+            self.cap_height = self.capturer.capture_height
 
-            self.of_cap_width = self.fm_cap_width
-            self.of_cap_height = self.fm_cap_height
-            self.of_display_image = fm_display_image
-            self.of_cap_image = fm_cap_image
-
-            self.rc_cap_width = self.fm_cap_width
-            self.rc_cap_height = self.fm_cap_height
-            self.rc_display_image = fm_display_image
-            self.rc_cap_image = fm_cap_image
+            self.cap_image = CapImage()
+            self.display_image = DisplayImage()
+            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         # self.default_speed = self.speed_fm
         # self.ob_detect_duration_max = 10
@@ -94,7 +86,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
     def start_fm(self):
         # self.of_capturer.unobserve_all()
         # self.rc_capturer.unobserve_all()
-        self.fm_capturer.unobserve_all()
+        self.capturer.unobserve_all()
 
         print("Start running RC and OF for FM")
         self.enable_rc_exec = False
@@ -105,8 +97,8 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.start_of()
         self.enable_of_exec = True
 
-        self.fm_capturer.observe(self.execute_of, names='value')
-        self.fm_capturer.observe(self.execute_rc, names='value')
+        self.capturer.observe(self.execute_of, names='value')
+        self.capturer.observe(self.execute_rc, names='value')
 
     def stop_fm(self):
         from jetbot.utils import plot_exec_time

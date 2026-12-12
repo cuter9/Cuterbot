@@ -15,7 +15,7 @@ from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 
 from jetbot.utils.model_selection import ClassifierPreprocessV1
-
+from jetbot.utils import CapImage, DisplayImage
 
 class RoadCruiserTRT(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
@@ -29,7 +29,7 @@ class RoadCruiserTRT(HasTraits):
     steering_rc = Float(default_value=0.0).tag(config=True)
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
-    rc_display_image = traitlets.Any()
+    # rc_display_image = traitlets.Any()
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()
@@ -47,12 +47,16 @@ class RoadCruiserTRT(HasTraits):
 
         if init_sensor_rc:
             self.robot = Robot.instance()
-            self.rc_capturer = Camera()
-            self.rc_cap_width = self.rc_capturer.capture_width
-            self.rc_cap_height = self.rc_capturer.capture_height
-            self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
-                                              dtype=np.uint8).tobytes()
-            self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
+            self.capturer = Camera()
+            self.cap_width = self.capturer.capture_width
+            self.cap_height = self.capturer.capture_height
+            # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
+            #                                  dtype=np.uint8).tobytes()
+            # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
+            self.cap_image = CapImage()
+            self.display_image = DisplayImage()
+            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -95,10 +99,12 @@ class RoadCruiserTRT(HasTraits):
         if not self.enable_rc_exec:
             return
 
-        self.rc_cap_image = change['new']
+        # self.rc_cap_image = change['new']
+        self.cap_image.value = change['new']
 
         start_time = time.time()
-        xy = self.trt_model_rc(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        # xy = self.trt_model_rc(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        xy = self.trt_model_rc(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
         end_time = time.time()
         # self.execution_time.append(end_time - start_time + self.camera.cap_time)
         self.execution_time_rc.append(end_time - start_time)
@@ -125,7 +131,8 @@ class RoadCruiserTRT(HasTraits):
 
 
         # self.fps.append(1/(end_time - start_time))
-        self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
+        self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
+        #self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
     # We accomplish that with the observe function.
@@ -134,8 +141,8 @@ class RoadCruiserTRT(HasTraits):
         print("start running road cruiser!")
 
         if init_sensor_rc:
-            self.rc_capturer.unobserve_all()
-            self.rc_capturer.observe(self.execute_rc, names='value')
+            self.capturer.unobserve_all()
+            self.capturer.observe(self.execute_rc, names='value')
 
         # self.enable_rc_exec = True
 
@@ -144,10 +151,10 @@ class RoadCruiserTRT(HasTraits):
         print("start stopping road cruiser!")
 
         if init_sensor_rc:
-            self.rc_capturer.unobserve_all()
+            self.capturer.unobserve_all()
             time.sleep(1.0)
             self.robot.stop()
-            self.rc_capturer.stop()
+            self.capturer.stop()
 
         # plot execution time of road cruiser model processing
         model_name = 'road cruiser model'

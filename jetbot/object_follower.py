@@ -37,6 +37,7 @@ from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
 import time
 from jetbot import ObjectDetector
 
+from jetbot.utils import CapImage, DisplayImage
 
 # model = ObjectDetector('ssd_mobilenet_v2_coco_onnx.engine')
 # model = ObjectDetector_YOLO('yolov4-288.engine')
@@ -102,12 +103,16 @@ class ObjectFollower(ObjectDetector):
 
         if init_sensor_of:
             self.robot = Robot.instance()
-            self.of_capturer = Camera()
-            self.of_cap_width = self.of_capturer.capture_width
-            self.of_cap_height = self.of_capturer.capture_height
-            self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
-                                             dtype=np.uint8).tobytes()
-            self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
+            self.capturer = Camera()
+            self.cap_width = self.capturer.capture_width
+            self.cap_height = self.capturer.capture_height
+            # self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
+            #                                 dtype=np.uint8).tobytes()
+            # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
+            self.cap_image = CapImage()
+            self.display_image = DisplayImage()
+            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.ob_detect_duration_max = 10
         self.ob_detect_count = 0
@@ -138,14 +143,14 @@ class ObjectFollower(ObjectDetector):
 
     def run_objects_detection(self):
         start_time = time.time()
-        self.detections = self.execute_od(self.of_cap_image) # function in object detection for executing trt engine
+        self.detections = self.execute_od(self.cap_image.value) # function in object detection for executing trt engine
         end_time = time.time()
         self.execution_time_of.append(end_time - start_time)
 
         for det in self.detections[0]:
             bbox = det['bbox']
-            cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
-                          (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (255, 0, 0), 2)
+            cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+                          (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (255, 0, 0), 2)
 
         self.matching_detections = [d for d in self.detections[0] if d['label'] == int(self.label)]
         if int(self.label) >= 0:
@@ -201,8 +206,8 @@ class ObjectFollower(ObjectDetector):
         # print(f"next_of_control_change:{change}")
         if self.objects_is_detected:
             bbox = self.closest_object['bbox']
-            cv2.rectangle(self.of_cap_image, (int(self.of_cap_width * bbox[0]), int(self.of_cap_height * bbox[1])),
-                          (int(self.of_cap_width * bbox[2]), int(self.of_cap_height * bbox[3])), (0, 255, 0), 5)
+            cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+                          (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
             # self.ob_detect_count = self.ob_detect_duration_max
 
             self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
@@ -236,8 +241,8 @@ class ObjectFollower(ObjectDetector):
         print("start running object follower!")
 
         if init_sensor_of:
-            self.of_capturer.unobserve_all()
-            self.of_capturer.observe(self.execute_of, names='value')
+            self.capturer.unobserve_all()
+            self.capturer.observe(self.execute_of, names='value')
 
 
     def execute_of(self, change):
@@ -245,15 +250,19 @@ class ObjectFollower(ObjectDetector):
         if not self.enable_of_exec:
             return
 
-        self.of_cap_image = change['new']
+        # self.of_cap_image = change['new']
+        self.cap_image.value = change['new']
+
         # print(image)
 
         # compute all detected objects
-        self.run_objects_detection()
+        # self.run_objects_detection()
+        self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
         # print(self.detections)
 
         # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
-        self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
+        # self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
+
         # print("ok!")
         if self.of_external_control:
             self.next_of_external_control = not self.next_of_external_control
@@ -265,10 +274,10 @@ class ObjectFollower(ObjectDetector):
         self.enable_of_exec = False
 
         if init_sensor_of:
-            self.of_capturer.unobserve_all()
+            self.capturer.unobserve_all()
             time.sleep(1.0)
             self.robot.stop()
-            self.of_capturer.stop()
+            self.capturer.stop()
 
         # plot execution time of object follower model processing
         model_name = "object follower model"

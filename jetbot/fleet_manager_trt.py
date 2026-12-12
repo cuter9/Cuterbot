@@ -20,7 +20,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
     cap_image = Any()
     # model parameters
     # inheritance of the model parameters from ObjectFollower and RoadCruiserTRT
-    fm_display_image = Any()
+    # fm_display_image = Any()
     conf_th = Float(default_value=0.5).tag(config=True)
 
     speed_fm = Float(default_value=0.10).tag(config=True)
@@ -44,6 +44,14 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
 
         if init_sensor_fm:
             self.robot = Robot.instance()
+            self.capturer = Camera()
+            self.cap_width = self.capturer.capture_width
+            self.cap_height = self.capturer.capture_height
+
+            self.cap_image = CapImage()
+            self.display_image = DisplayImage()
+            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.speed_of = self.speed_rc
         dlink((self, 'speed_of'), (self, 'speed_fm'))
@@ -53,7 +61,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         dlink((self, 'steering_bias_fm'), (self, 'steering_bias_of'))
         dlink((self, 'target_view_fm'), (self, 'target_view_of'))
 
-        dlink((self, 'of_display_image'), (self, 'fm_display_image'))
+        # dlink((self, 'of_display_image'), (self, 'fm_display_image'))
         dlink((self, 'mean_view_of'), (self, 'mean_view_fm'))
         dlink((self, 'e_view_of'), (self, 'e_view_fm'))
 
@@ -78,7 +86,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
     def start_fm(self):
         # self.of_capturer.unobserve_all()
         # self.rc_capturer.unobserve_all()
-        self.fm_capturer.unobserve_all()
+        self.capturer.unobserve_all()
         print("Start running RC and OF for FM")
         self.enable_rc_exec = False
         self.enable_of_exec = False
@@ -90,8 +98,8 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
 
         # set of_external_control = True will bypass the default internal control of object follower
         self.of_external_control = True
-        self.fm_capturer.observe(self.execute_of, names='value')
-        self.fm_capturer.observe(self.execute_rc, names='value')
+        self.capturer.observe(self.execute_of, names='value')
+        self.capturer.observe(self.execute_rc, names='value')
 
     def stop_fm(self):
         from jetbot.utils import plot_exec_time

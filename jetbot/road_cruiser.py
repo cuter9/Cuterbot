@@ -30,7 +30,7 @@ class RoadCruiser(HasTraits):
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
     use_gpu = Unicode(default_value='gpu').tag(config=True)
-    rc_display_image = traitlets.Any()
+    # rc_display_image = traitlets.Any()
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()
@@ -49,15 +49,16 @@ class RoadCruiser(HasTraits):
         self.init_sensor_rc = init_sensor_rc
         if init_sensor_rc:
             self.robot = Robot.instance()
-            self.rc_capturer = Camera()
-            self.rc_cap_width = self.rc_capturer.capture_width
-            self.rc_cap_height = self.rc_capturer.capture_height
-            self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
-                                              dtype=np.uint8).tobytes()
+            self.capturer = Camera()
+            self.cap_width = self.capturer.capture_width
+            self.cap_height = self.capturer.capture_height
+            # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
+            #                                  dtype=np.uint8).tobytes()
             # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
-            self.cap_image = CapImage(cap_image=np.empty((self.rc_cap_height, self.rc_cap_width, 3)))
-            self.display_image = DisplayImage(display_image =
-                                             np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3), dtype=np.uint8).tobytes())
+            self.cap_image = CapImage()
+            self.display_image = DisplayImage()
+            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -172,8 +173,8 @@ class RoadCruiser(HasTraits):
         if self.rc_is_loaded:
             print("start running road cruiser!")
             if self.init_sensor_rc:
-                self.rc_capturer.unobserve_all()
-                self.rc_capturer.observe(self.execute_rc, names='value')
+                self.capturer.unobserve_all()
+                self.capturer.observe(self.execute_rc, names='value')
         else:
             print("The model can not be loaded, start stopping!")
             self.stop_rc()
@@ -183,10 +184,10 @@ class RoadCruiser(HasTraits):
         print("start stopping road cruiser!")
 
         if self.init_sensor_rc:
-            self.rc_capturer.unobserve_all()
+            self.capturer.unobserve_all()
             time.sleep(1.0)
             self.robot.stop()
-            self.rc_capturer.stop()
+            self.capturer.stop()
 
         # plot execution time of road cruiser model processing
         model_name = "road cruiser model"
