@@ -249,7 +249,7 @@ class ObjectFollower(ObjectDetector):
         print("start running object follower!")
 
         if self.init_sensor_of:
-            self.capturer.unobserve_all()
+            # self.capturer.unobserve_all()
             self.capturer.observe(self.execute_of, names='value')
 
 
