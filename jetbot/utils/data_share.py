@@ -25,7 +25,8 @@ class CapImage(threading.Thread, HasTraits):
             return repr(self._value)
 
 
-class DisplayImage(threading.Thread):
+class DisplayImage(threading.Thread, HasTraits):
+    _value = Any()
     def __init__(self, display_image=None):
         super().__init__(daemon=True)
         self._value = display_image
