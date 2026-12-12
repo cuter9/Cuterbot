@@ -44,7 +44,7 @@ class RoadCruiserTRT(HasTraits):
         #self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
         #                                 dtype=np.uint8).tobytes()
         # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
-
+        self.init_sensor_rc = init_sensor_rc
         if init_sensor_rc:
             self.robot = Robot.instance()
             self.capturer = Camera()
@@ -140,7 +140,7 @@ class RoadCruiserTRT(HasTraits):
         self.load_road_cruiser()
         print("start running road cruiser!")
 
-        if init_sensor_rc:
+        if self.init_sensor_rc:
             self.capturer.unobserve_all()
             self.capturer.observe(self.execute_rc, names='value')
 
@@ -150,7 +150,7 @@ class RoadCruiserTRT(HasTraits):
         from jetbot.utils import plot_exec_time
         print("start stopping road cruiser!")
 
-        if init_sensor_rc:
+        if self.init_sensor_rc:
             self.capturer.unobserve_all()
             time.sleep(1.0)
             self.robot.stop()

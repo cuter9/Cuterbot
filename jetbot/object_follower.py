@@ -101,6 +101,7 @@ class ObjectFollower(ObjectDetector):
         #                                    dtype=np.uint8).tobytes()
         # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
 
+        self.init_sensor_of = init_sensor_of
         if init_sensor_of:
             self.robot = Robot.instance()
             self.capturer = Camera()
@@ -240,7 +241,7 @@ class ObjectFollower(ObjectDetector):
         # self.enable_of_exec = True
         print("start running object follower!")
 
-        if init_sensor_of:
+        if self.init_sensor_of:
             self.capturer.unobserve_all()
             self.capturer.observe(self.execute_of, names='value')
 
@@ -273,7 +274,7 @@ class ObjectFollower(ObjectDetector):
         print("stop running object follower!")
         self.enable_of_exec = False
 
-        if init_sensor_of:
+        if self.init_sensor_of:
             self.capturer.unobserve_all()
             time.sleep(1.0)
             self.robot.stop()

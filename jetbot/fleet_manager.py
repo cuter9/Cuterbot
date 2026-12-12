@@ -41,6 +41,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         self.robot = None
 
+        self.init_sensor_fm = init_sensor_fm
         if init_sensor_fm:
             self.robot = Robot.instance()
             self.capturer = Camera()
