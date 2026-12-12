@@ -8,7 +8,7 @@ from jetbot import RoadCruiserTRT
 import cv2
 import numpy as np
 
-from traitlets import Float, Bool, Any
+from traitlets import Float, Bool, Any, observe, dlink
 
 import time
 
@@ -85,7 +85,6 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         self.enable_rc_exec = False
         # set of_external_control = True will bypass the default internal control of object follower
         self.of_external_control = True
-        # self.next_of_external_control.observe(self.execute_fm, names='value')
 
 
     def stop_fm(self):
