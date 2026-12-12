@@ -103,7 +103,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         self.capturer.observe(self.execute_rc, names='value')
 
     def stop_fm(self):
-        from jetbot.utils import plot_exec_time
+        # from jetbot.utils import plot_exec_time
         print("start stopping fleet management!")
 
         self.capturer.unobserve_all()
