@@ -56,7 +56,7 @@ class RoadCruiser(HasTraits):
             #                                  dtype=np.uint8).tobytes()
             # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
             self.cap_image = CapImage(cap_image=np.empty((self.rc_cap_height, self.rc_cap_width, 3)))
-            self.display_image = DisplayImage(display_imag =
+            self.display_image = DisplayImage(display_image =
                                              np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3), dtype=np.uint8).tobytes())
 
         self.angle = 0.0
