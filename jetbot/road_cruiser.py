@@ -159,7 +159,7 @@ class RoadCruiser(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        self.rc_display_image = bgr8_to_jpeg(self.cap_image.value)
+        self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
         #self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
