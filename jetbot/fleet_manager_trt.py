@@ -80,10 +80,13 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         self.rc_capturer.unobserve_all()
 
         print("Start running RC and OF for FM")
-        self.start_of()
         self.start_rc()
-        # enable the object follower and disable the road cruise first
-        self.enable_rc_exec = False
+
+        self.enable_of_exec = False
+        self.start_of()
+        sleep(1.0)
+        self.enable_of_exec = True
+
         # set of_external_control = True will bypass the default internal control of object follower
         self.of_external_control = True
 

@@ -80,13 +80,12 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.rc_capturer.unobserve_all()
 
         print("Start running RC and OF for FM")
-        self.start_of()
         self.start_rc()
-        # enable the object follower and disable the road cruise first
-        self.enable_rc_exec = False
-        # set of_external_control = True will bypass the default internal control of object follower
-        self.of_external_control = True
-        # self.next_of_external_control.observe(self.execute_fm, names='value')
+
+        self.enable_of_exec = False
+        self.start_of()
+        sleep(2.0)
+        self.enable_of_exec = True
 
     def stop_fm(self):
         from jetbot.utils import plot_exec_time
