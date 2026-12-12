@@ -87,7 +87,6 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.of_capturer.unobserve_all()
         # self.rc_capturer.unobserve_all()
         self.capturer.unobserve_all()
-
         print("Start running RC and OF for FM")
         self.enable_rc_exec = False
         self.enable_of_exec = False
@@ -97,6 +96,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.start_of()
         self.enable_of_exec = True
 
+        self.of_external_control = True
         self.capturer.observe(self.execute_of, names='value')
         self.capturer.observe(self.execute_rc, names='value')
 
