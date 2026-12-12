@@ -60,6 +60,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         self.enable_fm_exec = True
         self.execution_time_fm = []
 
+
     @observe('next_of_external_control')
     def execute_fm(self, change):
         # do the object following
