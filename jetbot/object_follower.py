@@ -151,12 +151,8 @@ class ObjectFollower(ObjectDetector):
 
         for det in self.detections[0]:
             bbox = det['bbox']
-
-            # _tmp_cap = self.cap_image.value
             cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (255, 0, 0), 2)
-            # self.cap_image.value = _tmp_cap
-
         self.matching_detections = [d for d in self.detections[0] if d['label'] == int(self.label)]
         if int(self.label) >= 0:
             if self.type_follower_model == "SSD" or self.type_follower_model == "SSD_FPN":
@@ -211,12 +207,8 @@ class ObjectFollower(ObjectDetector):
         # print(f"next_of_control_change:{change}")
         if self.objects_is_detected:
             bbox = self.closest_object['bbox']
-
-            # _tmp_cap = self.cap_image.value
             cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
-            # self.cap_image.value = _tmp_cap
-
             # self.ob_detect_count = self.ob_detect_duration_max
             self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
             self.e_view_of = self.target_view_of - self.mean_view_of

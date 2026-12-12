@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 
 from traitlets import Float, Bool, Any, observe, dlink
-
+from jetbot.utils import CapImage, DisplayImage
 import time
 
 def norm(vec):
