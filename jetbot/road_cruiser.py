@@ -15,7 +15,7 @@ from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
 
-from utils import CapImage, DisplayImage
+from jetbot.utils import CapImage, DisplayImage
 
 class RoadCruiser(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
