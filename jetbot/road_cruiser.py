@@ -146,7 +146,6 @@ class RoadCruiser(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        # self.fps.append(1/(end_time - start_time))
         self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
@@ -165,7 +164,7 @@ class RoadCruiser(HasTraits):
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
         print("start stopping road cruiser!")
-        # self.camera.unobserve(self.execute, names='value')
+
         self.rc_capturer.unobserve_all()
         time.sleep(1.0)
         self.robot.stop()
@@ -175,4 +174,3 @@ class RoadCruiser(HasTraits):
         model_name = "road cruiser model"
         cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
         plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_str)
-        # plt.show()
