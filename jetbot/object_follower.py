@@ -152,10 +152,10 @@ class ObjectFollower(ObjectDetector):
         for det in self.detections[0]:
             bbox = det['bbox']
 
-            _tmp_cap = self.cap_image.value
-            cv2.rectangle(_tmp_cap, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+            # _tmp_cap = self.cap_image.value
+            cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (255, 0, 0), 2)
-            self.cap_image.value = _tmp_cap
+            # self.cap_image.value = _tmp_cap
 
         self.matching_detections = [d for d in self.detections[0] if d['label'] == int(self.label)]
         if int(self.label) >= 0:
@@ -212,10 +212,10 @@ class ObjectFollower(ObjectDetector):
         if self.objects_is_detected:
             bbox = self.closest_object['bbox']
 
-            _tmp_cap = self.cap_image.value
-            cv2.rectangle(_tmp_cap, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+            # _tmp_cap = self.cap_image.value
+            cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
-            self.cap_image.value = _tmp_cap
+            # self.cap_image.value = _tmp_cap
 
             # self.ob_detect_count = self.ob_detect_duration_max
             self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
@@ -249,7 +249,7 @@ class ObjectFollower(ObjectDetector):
         print("start running object follower!")
 
         if self.init_sensor_of:
-            # self.capturer.unobserve_all()
+            self.capturer.unobserve_all()
             self.capturer.observe(self.execute_of, names='value')
 
 
@@ -264,7 +264,7 @@ class ObjectFollower(ObjectDetector):
         # print(image)
 
         # compute all detected objects
-        # self.run_objects_detection()
+        self.run_objects_detection()
         self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
         # print(self.detections)
 
