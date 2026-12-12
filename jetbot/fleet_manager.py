@@ -102,9 +102,8 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.capturer.observe(self.execute_rc, names='value')
 
     def stop_fm(self):
-        from jetbot.utils import plot_exec_time
         print("start stopping fleet management!")
-
+        self.capturer.unobserve_all()
         self.stop_rc()
         self.stop_of()
         # self.capturer.unobserve_all()
