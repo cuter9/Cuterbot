@@ -55,8 +55,8 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
             self.of_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
 
             self.fm_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            self.is_display_of_image = True     # use object follower image for display
-            dlink((self, 'of_display_image'), (self, 'fm_display_image'))
+            # self.is_display_of_image = True     # use object follower image for display
+            # dlink((self, 'of_display_image'), (self, 'fm_display_image'))
 
         self.speed_of = self.speed_rc
         dlink((self, 'speed_of'), (self, 'speed_fm'))
@@ -81,22 +81,29 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         if not self.enable_fm_exec:
             return
 
+        self.of_cap_image = change['new']
+        self.rc_cap_image = change['new']
+
         # if closest object is not detected and followed, do road cruising
         if not self.target_is_detected:
-            # hand motor control to road cruiser
-            self.enable_rc_exec = True
+            # hand motor control over to road cruiser
+            # self.enable_rc_exec = True
+            self.rc_control()
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
         else:
-            self.enable_rc_exec =False
+            # self.enable_rc_exec =False
+            self.of_control()
+            self.mark_objects()
 
+        self.fm_display_image = bgr8_to_jpeg(self.of_cap_image)
 
     def start_fm(self):
         # self.of_capturer.unobserve_all()
         # self.rc_capturer.unobserve_all()
         self.capturer.unobserve_all()
         print("Start running RC and OF for FM")
-        # self.enable_rc_exec = False
-        # self.enable_of_exec = False
+        self.enable_rc_exec = False
+        self.enable_of_exec = False
 
         self.start_rc()
         time.sleep(2.0)
@@ -105,8 +112,10 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
 
         # set of_external_control = True will bypass the default internal control of object follower
         self.of_external_control = True
-        self.capturer.observe(self.execute_of, names='value')
-        self.capturer.observe(self.execute_rc, names='value')
+        # self.capturer.observe(self.execute_of, names='value')
+        # self.capturer.observe(self.execute_rc, names='value')
+        self.capturer.observe(self.execute_fm, names='value')
+
 
     def stop_fm(self):
         # from jetbot.utils import plot_exec_time
