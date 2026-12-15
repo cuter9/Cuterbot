@@ -82,6 +82,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
     def execute_fm(self, change):
         if not self.enable_fm_exec:
             return
+        print(f"objects_is_detected: {self.objects_is_detected}")
 
         # the motor control only activated if objects_is_detected is True
         # if closest object is not detected and followed, do road cruising
@@ -91,6 +92,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
         else:
             self.enable_rc_exec =False
+        print(f"enable_rc_exec: {self.enable_rc_exec}; enable_of_exec: {self.enable_of_exec}")
 
     def start_fm(self):
         # self.of_capturer.unobserve_all()
