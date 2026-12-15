@@ -29,7 +29,7 @@ class RoadCruiserTRT(HasTraits):
     steering_rc = Float(default_value=0.0).tag(config=True)
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
-    # rc_display_image = traitlets.Any()
+    rc_display_image = traitlets.Any()
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()

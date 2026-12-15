@@ -124,7 +124,7 @@ class ObjectFollower(ObjectDetector):
         self.execution_time_of = []
         self.enable_of_exec = True
         self.of_external_control = False
-        self.next_of_external_control = False
+        # self.next_of_external_control = False
 
     def load_object_detector(self):
 
@@ -196,7 +196,7 @@ class ObjectFollower(ObjectDetector):
 
     # @traitlets.observe('next_of_control')
     # def _next_of_control(self, change):
-    def of_control():
+    def of_control(self):
 
         # print(f"next_of_control_change:{change}")
         if self.objects_is_detected:
@@ -227,7 +227,7 @@ class ObjectFollower(ObjectDetector):
             # else:
                 # self.next_of_external_control = not self.next_of_external_control
 
-    def mark_objects():
+    def mark_objects(self):
 
         for det in self.detections[0]:
             bbox = det['bbox']
