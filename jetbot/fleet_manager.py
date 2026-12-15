@@ -57,12 +57,12 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.of_cap_image = np.empty((self.cap_height, self.cap_width, 3))
             # self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
             self.fm_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            self.is_display_of_image = True     # use of image for display
+            # self.is_display_of_image = True     # use of image for display
 
         # self.ob_detect_duration_max = 10
         self.of_external_control = True
         self.speed_of = self.speed_rc
-        dlink((self, 'of_display_image'), (self, 'fm_display_image'))
+        # dlink((self, 'of_display_image'), (self, 'fm_display_image'))
         dlink((self, 'speed_of'), (self, 'speed_fm'))
         dlink((self, 'speed_gain_fm'), (self, 'speed_gain_of'))
         dlink((self, 'speed_dev_fm'), (self, 'speed_dev_of'))
@@ -84,6 +84,8 @@ class Fleeter(ObjectFollower, RoadCruiser):
             return
 
         self.of_cap_image = change['new']
+        self.rc_cap_image = change['new']
+
         # print(f"objects_is_detected: {self.objects_is_detected}")
         self.run_objects_detection()
         # the motor control only activated if objects_is_detected is True
@@ -91,14 +93,13 @@ class Fleeter(ObjectFollower, RoadCruiser):
         if not self.objects_is_detected:
             # hand motor control over to road cruiser
             # self.enable_rc_exec = True
-            self.rc_cap_image = change['new']
             self.rc_control()
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
         else:
             # self.enable_rc_exec =False
             self.of_control()
 
-        # self.fm_display_image = bgr8_to_jpeg(self.of_cap_image)
+        self.fm_display_image = bgr8_to_jpeg(self.of_cap_image)
 
         # print(f"enable_rc_exec: {self.enable_rc_exec}; enable_of_exec: {self.enable_of_exec}")
 
@@ -113,7 +114,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.start_rc()
         time.sleep(2.0)
         self.start_of()
-        self.enable_of_exec = True
+        # self.enable_of_exec = True
 
         # self.capturer.observe(self.execute_of, names='value')
         # self.capturer.observe(self.execute_rc, names='value')
