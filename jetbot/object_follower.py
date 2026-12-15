@@ -78,8 +78,8 @@ class ObjectFollower(ObjectDetector):
     search_speed_of = traitlets.Float(default_value=0.2).tag(config=True)
     target_is_detected = traitlets.Bool(default_value=False).tag(config=True)
     objects_is_detected = traitlets.Bool(default_value=False).tag(config=True)
-    next_of_control = traitlets.Bool(default_value=False).tag(config=True)
-    next_of_external_control = traitlets.Bool(default_value=False).tag(config=True)
+    # next_of_control = traitlets.Bool(default_value=False).tag(config=True)
+    # next_of_external_control = traitlets.Bool(default_value=False).tag(config=True)
     blocked_prob = traitlets.Float(default_value=0.0).tag(config=True)
 
     def __init__(self, init_sensor_of=False):
@@ -104,9 +104,11 @@ class ObjectFollower(ObjectDetector):
             # self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
             #                                 dtype=np.uint8).tobytes()
             # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
-            self.cap_image = CapImage()
+            # self.cap_image = CapImage()
             self.display_image = DisplayImage()
-            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.of_cap_image = np.empty((self.cap_height, self.cap_width, 3))
+            # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            # self.of_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
             self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.ob_detect_duration_max = 10
@@ -138,14 +140,11 @@ class ObjectFollower(ObjectDetector):
 
     def run_objects_detection(self):
         start_time = time.time()
-        self.detections = self.execute_od(self.cap_image.value) # function in object detection for executing trt engine
+        # self.detections = self.execute_od(self.cap_image.value) # function in object detection for executing trt engine
+        self.detections = self.execute_od(self.of_cap_image) # function in object detection for executing trt engine
         end_time = time.time()
         self.execution_time_of.append(end_time - start_time)
 
-        for det in self.detections[0]:
-            bbox = det['bbox']
-            cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
-                          (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (255, 0, 0), 2)
         self.matching_detections = [d for d in self.detections[0] if d['label'] == int(self.label)]
         if int(self.label) >= 0:
             if self.type_follower_model == "SSD" or self.type_follower_model == "SSD_FPN":
@@ -173,9 +172,9 @@ class ObjectFollower(ObjectDetector):
                 self.ob_detect_count -= 1
 
         # toggle the next_of_control to fire the observer next_of_control and its handler def _next_of_control(self, change)
-        self.next_of_control = not self.next_of_control
+        # self.next_of_control = not self.next_of_control
         # print(f'next_of_control: {self.next_of_control}')
-
+        # self._next_of_control()
 
     def closest_object_detection(self):
         """Finds the detection closest to the image center"""
@@ -194,14 +193,13 @@ class ObjectFollower(ObjectDetector):
             self.ob_detect_count = self.ob_detect_duration_max
             assert self.closest_object is not None, "The closest object is not found!"
 
+    # @traitlets.observe('next_of_control')
+    # def _next_of_control(self, change):
+    def of_control():
 
-    @traitlets.observe('next_of_control')
-    def _next_of_control(self, change):
         # print(f"next_of_control_change:{change}")
         if self.objects_is_detected:
             bbox = self.closest_object['bbox']
-            cv2.rectangle(self.cap_image.value, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
-                          (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
             # self.ob_detect_count = self.ob_detect_duration_max
             self.mean_view_of = 0.4 * (bbox[2] - bbox[0]) + 0.6 * self.mean_view_prev_of
             self.e_view_of = self.target_view_of - self.mean_view_of
@@ -225,8 +223,19 @@ class ObjectFollower(ObjectDetector):
                 # reset speed_of to 0.0 for next start following control
                 self.speed_of = 0.0
                 self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
-            else:
-                self.next_of_external_control = not self.next_of_external_control
+            # else:
+                # self.next_of_external_control = not self.next_of_external_control
+
+    def mark_objects():
+
+        for det in self.detections[0]:
+            bbox = det['bbox']
+            cv2.rectangle(self.of_cap_image, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+                          (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (255, 0, 0), 2)
+        if self.objects_is_detected:
+            bbox = self.closest_object['bbox']
+            cv2.rectangle(self.of_cap_image, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
+                          (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
 
     def start_of(self):
         # self.unobserve_all()
@@ -244,25 +253,27 @@ class ObjectFollower(ObjectDetector):
         if not self.enable_of_exec:
             return
 
-        # self.of_cap_image = change['new']
-        self.cap_image.value = change['new']
+        self.of_cap_image = change['new']
+        # self.cap_image.value = change['new']
 
         # print(image)
 
         # compute all detected objects
         self.run_objects_detection()
+        self.of_control()
 
+        self.mark_objects()
         # if self.of_external_control:
         #    self.next_of_external_control = not self.next_of_external_control
 
-        self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
         # print(self.detections)
 
         # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
-        # self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
+        # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
+        self.display_image.value = bgr8_to_jpeg(self.of_cap_image)
+        # self.of_display_image = bgr8_to_jpeg(self.cap_image)
 
         # print("ok!")
-
 
 
     def stop_of(self):

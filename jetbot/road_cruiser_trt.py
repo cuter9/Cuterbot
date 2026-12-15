@@ -48,9 +48,10 @@ class RoadCruiserTRT(HasTraits):
             # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
             #                                  dtype=np.uint8).tobytes()
             # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
-            self.cap_image = CapImage()
+            # self.cap_image = CapImage()
             self.display_image = DisplayImage()
-            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
+            # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
             self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.angle = 0.0
@@ -94,8 +95,8 @@ class RoadCruiserTRT(HasTraits):
         if not self.enable_rc_exec:
             return
 
-        # self.rc_cap_image = change['new']
-        self.cap_image.value = change['new']
+        self.rc_cap_image = change['new']
+        # self.cap_image.value = change['new']
 
         start_time = time.time()
         # xy = self.trt_model_rc(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()

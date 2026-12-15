@@ -49,9 +49,11 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
 
-            self.cap_image = CapImage()
+            # self.cap_image = CapImage()
             self.display_image = DisplayImage()
-            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.rc_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.of_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+
             self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.speed_of = self.speed_rc
@@ -70,7 +72,8 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         self.execution_time_fm = []
 
 
-    @observe('next_of_external_control')
+    # @observe('next_of_external_control')
+    @observe('objects_is_detected')
     def execute_fm(self, change):
         # do the object following
         if not self.enable_fm_exec:
@@ -78,6 +81,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
 
         # if closest object is not detected and followed, do road cruising
         if not self.target_is_detected:
+            # hand motor control to road cruiser
             self.enable_rc_exec = True
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
         else:
@@ -89,13 +93,13 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         # self.rc_capturer.unobserve_all()
         self.capturer.unobserve_all()
         print("Start running RC and OF for FM")
-        self.enable_rc_exec = False
-        self.enable_of_exec = False
+        # self.enable_rc_exec = False
+        # self.enable_of_exec = False
 
         self.start_rc()
         time.sleep(2.0)
         self.start_of()
-        self.enable_of_exec = True
+        # self.enable_of_exec = True
 
         # set of_external_control = True will bypass the default internal control of object follower
         self.of_external_control = True

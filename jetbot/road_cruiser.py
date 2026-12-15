@@ -39,6 +39,7 @@ class RoadCruiser(HasTraits):
         self.cruiser_model_pth = None
         self.preprocess = None
         self.cruiser_model_preprocess_pth = None
+        # self.rc_cap_image = None
 
         self.init_sensor_rc = init_sensor_rc
         if init_sensor_rc:
@@ -49,9 +50,12 @@ class RoadCruiser(HasTraits):
             # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
             #                                  dtype=np.uint8).tobytes()
             # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
-            self.cap_image = CapImage()
+            # self.cap_image = CapImage()
             self.display_image = DisplayImage()
-            self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            # self.cap_image = np.empty((self.cap_height, self.cap_width, 3))
+            self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
+            # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            # self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
             self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.angle = 0.0
@@ -124,12 +128,12 @@ class RoadCruiser(HasTraits):
             return
 
         # global angle, angle_last
-        # self.rc_cap_image = change['new']
-        self.cap_image.value = change['new']
+        self.rc_cap_image = change['new']
+        # self.cap_image.value = change['new']
 
         start_time = time.time()
-        # xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
-        xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
+        xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
         end_time = time.time()
         self.execution_time_rc.append(end_time - start_time)
 
@@ -154,8 +158,9 @@ class RoadCruiser(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
-        #self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
+        # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
+        self.display_image.value = bgr8_to_jpeg(self.rc_cap_image)
+        # self.rc_display_image = bgr8_to_jpeg(self.cap_image)
 
 
     # We accomplish that with the observe function.
