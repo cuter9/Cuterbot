@@ -78,20 +78,23 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.fps = []
 
     # @observe('next_of_external_control')
-    @observe('objects_is_detected')
+    # @observe('objects_is_detected')
     def execute_fm(self, change):
         if not self.enable_fm_exec:
             return
-        print(f"objects_is_detected: {self.objects_is_detected}")
-
+        # print(f"objects_is_detected: {self.objects_is_detected}")
+        self.run_objects_detection()
         # the motor control only activated if objects_is_detected is True
         # if closest object is not detected and followed, do road cruising
         if not self.objects_is_detected:
             # hand motor control over to road cruiser
-            self.enable_rc_exec = True
+            # self.enable_rc_exec = True
+            self.rc_control()
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
         else:
-            self.enable_rc_exec =False
+            # self.enable_rc_exec =False
+            self.of_control()
+
         print(f"enable_rc_exec: {self.enable_rc_exec}; enable_of_exec: {self.enable_of_exec}")
 
     def start_fm(self):
@@ -99,17 +102,17 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # self.rc_capturer.unobserve_all()
         self.capturer.unobserve_all()
         print("Start running RC and OF for FM")
-        # self.enable_rc_exec = False
-        # self.enable_of_exec = False
+        self.enable_rc_exec = False
+        self.enable_of_exec = False
 
         self.start_rc()
         time.sleep(2.0)
         self.start_of()
-        # self.enable_of_exec = True
+        self.enable_of_exec = True
 
-        self.capturer.observe(self.execute_of, names='value')
-        self.capturer.observe(self.execute_rc, names='value')
-        # self.capturer.observe(self.execute_fm, names='value')
+        # self.capturer.observe(self.execute_of, names='value')
+        # self.capturer.observe(self.execute_rc, names='value')
+        self.capturer.observe(self.execute_fm, names='value')
 
     def stop_fm(self):
         # from jetbot.utils import plot_exec_time
