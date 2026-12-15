@@ -94,13 +94,8 @@ class RoadCruiserTRT(HasTraits):
         image = self.preprocess(image, is_training=False).to(self.device).half()
         return image[None, ...]
 
-    def execute_rc(self, change):
-        if not self.enable_rc_exec:
-            return
 
-        self.rc_cap_image = change['new']
-        # self.cap_image.value = change['new']
-
+    def rc_control(self):
         start_time = time.time()
         xy = self.trt_model_rc(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
         # xy = self.trt_model_rc(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
@@ -128,6 +123,15 @@ class RoadCruiserTRT(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
+
+    def execute_rc(self, change):
+        if not self.enable_rc_exec:
+            return
+
+        self.rc_cap_image = change['new']
+        # self.cap_image.value = change['new']
+
+        self.rc_control()
 
         # self.fps.append(1/(end_time - start_time))
         if self.is_display_rc_image:

@@ -121,14 +121,8 @@ class RoadCruiser(HasTraits):
 
         return image[None, ...]
 
-    def execute_rc(self, change):
-        if not self.enable_rc_exec:
-            return
 
-        # global angle, angle_last
-        self.rc_cap_image = change['new']
-        # self.cap_image.value = change['new']
-
+    def rc_control(self):
         start_time = time.time()
         xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
         # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
@@ -155,6 +149,17 @@ class RoadCruiser(HasTraits):
         # the speed limit is set by alpha value of Motor Class in robot.py to 0.8
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
+
+
+    def execute_rc(self, change):
+        if not self.enable_rc_exec:
+            return
+
+        # global angle, angle_last
+        self.rc_cap_image = change['new']
+        # self.cap_image.value = change['new']
+
+        self.rc_control()
 
         if self.is_display_rc_image:
             # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
