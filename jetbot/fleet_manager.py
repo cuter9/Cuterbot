@@ -86,7 +86,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # the motor control only activated if objects_is_detected is True
         # if closest object is not detected and followed, do road cruising
         if not self.objects_is_detected:
-            # hand motor control to road cruiser
+            # hand motor control over to road cruiser
             self.enable_rc_exec = True
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
         else:
