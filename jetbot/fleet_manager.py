@@ -98,6 +98,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         else:
             # self.enable_rc_exec =False
             self.of_control()
+            self.mark_objects()
 
         self.fm_display_image = bgr8_to_jpeg(self.of_cap_image)
 
