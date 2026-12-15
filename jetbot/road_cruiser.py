@@ -30,7 +30,7 @@ class RoadCruiser(HasTraits):
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
     use_gpu = Unicode(default_value='gpu').tag(config=True)
-    # rc_display_image = traitlets.Any()
+    rc_display_image = traitlets.Any()
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()
@@ -39,24 +39,22 @@ class RoadCruiser(HasTraits):
         self.cruiser_model_pth = None
         self.preprocess = None
         self.cruiser_model_preprocess_pth = None
-        # self.rc_cap_image = None
 
+        self.is_display_rc_image = False
         self.init_sensor_rc = init_sensor_rc
         if init_sensor_rc:
             self.robot = Robot.instance()
             self.capturer = Camera()
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
-            # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
-            #                                  dtype=np.uint8).tobytes()
-            # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
             # self.cap_image = CapImage()
-            self.display_image = DisplayImage()
+            # self.display_image = DisplayImage()
             # self.cap_image = np.empty((self.cap_height, self.cap_width, 3))
             self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
             # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
             # self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            self.is_display_rc_image = True
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -158,9 +156,10 @@ class RoadCruiser(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
-        self.display_image.value = bgr8_to_jpeg(self.rc_cap_image)
-        # self.rc_display_image = bgr8_to_jpeg(self.cap_image)
+        if self.is_display_rc_image:
+            # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
+            # self.display_image.value = bgr8_to_jpeg(self.rc_cap_image)
+            self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
     # We accomplish that with the observe function.

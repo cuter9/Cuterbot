@@ -95,21 +95,22 @@ class ObjectFollower(ObjectDetector):
 
         self.robot = None
 
+        self.is_display_of_image = False
         self.init_sensor_of = init_sensor_of
         if init_sensor_of:
             self.robot = Robot.instance()
             self.capturer = Camera()
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
-            # self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3),
-            #                                 dtype=np.uint8).tobytes()
+            # self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3), dtype=np.uint8).tobytes()
             # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
             # self.cap_image = CapImage()
-            self.display_image = DisplayImage()
+            # self.display_image = DisplayImage()
             self.of_cap_image = np.empty((self.cap_height, self.cap_width, 3))
             # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
-            # self.of_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            self.of_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            # self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            self.is_display_of_image = True
 
         self.ob_detect_duration_max = 10
         self.ob_detect_count = 0
@@ -262,16 +263,17 @@ class ObjectFollower(ObjectDetector):
         self.run_objects_detection()
         self.of_control()
 
-        self.mark_objects()
         # if self.of_external_control:
         #    self.next_of_external_control = not self.next_of_external_control
 
         # print(self.detections)
 
-        # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
-        # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
-        self.display_image.value = bgr8_to_jpeg(self.of_cap_image)
-        # self.of_display_image = bgr8_to_jpeg(self.cap_image)
+        if is_display_of_image:
+            self.mark_objects()
+            # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
+            # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
+            # self.display_image.value = bgr8_to_jpeg(self.of_cap_image)
+            self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
 
         # print("ok!")
 

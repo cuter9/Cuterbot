@@ -42,6 +42,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         self.robot = None
 
+        # self.is_display_fm_image = False
         self.init_sensor_fm = init_sensor_fm
         if init_sensor_fm:
             self.robot = Robot.instance()
@@ -55,7 +56,8 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
             self.of_cap_image = np.empty((self.cap_height, self.cap_width, 3))
             # self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            self.display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            self.fm_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            self.is_display_of_image = True     # use of image for display
 
         # self.ob_detect_duration_max = 10
 
