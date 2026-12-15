@@ -37,7 +37,7 @@ from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
 import time
 from jetbot import ObjectDetector
 
-from jetbot.utils import CapImage, DisplayImage
+# from jetbot.utils import CapImage, DisplayImage
 
 # model = ObjectDetector('ssd_mobilenet_v2_coco_onnx.engine')
 # model = ObjectDetector_YOLO('yolov4-288.engine')
@@ -78,8 +78,6 @@ class ObjectFollower(ObjectDetector):
     search_speed_of = traitlets.Float(default_value=0.2).tag(config=True)
     target_is_detected = traitlets.Bool(default_value=False).tag(config=True)
     objects_is_detected = traitlets.Bool(default_value=False).tag(config=True)
-    # next_of_control = traitlets.Bool(default_value=False).tag(config=True)
-    # next_of_external_control = traitlets.Bool(default_value=False).tag(config=True)
     blocked_prob = traitlets.Float(default_value=0.0).tag(config=True)
 
     def __init__(self, init_sensor_of=False):
@@ -95,22 +93,14 @@ class ObjectFollower(ObjectDetector):
 
         self.robot = None
 
-        self.is_display_of_image = False
         self.init_sensor_of = init_sensor_of
         if init_sensor_of:
             self.robot = Robot.instance()
             self.capturer = Camera()
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
-            # self.of_display_image = np.empty(shape=(self.of_cap_height, self.of_cap_width, 3), dtype=np.uint8).tobytes()
-            # self.of_cap_image = np.empty((self.of_cap_height, self.of_cap_width, 3))
-            # self.cap_image = CapImage()
-            # self.display_image = DisplayImage()
             self.of_cap_image = np.empty((self.cap_height, self.cap_width, 3))
-            # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
             self.of_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            # self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            self.is_display_of_image = True
 
         self.ob_detect_duration_max = 10
         self.ob_detect_count = 0
@@ -122,9 +112,7 @@ class ObjectFollower(ObjectDetector):
         self.e_view_prev_of = 0
 
         self.execution_time_of = []
-        self.enable_of_exec = True
         self.of_external_control = False
-        # self.next_of_external_control = False
 
     def load_object_detector(self):
 
@@ -224,8 +212,7 @@ class ObjectFollower(ObjectDetector):
                 # reset speed_of to 0.0 for next start following control
                 self.speed_of = 0.0
                 self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
-            # else:
-                # self.next_of_external_control = not self.next_of_external_control
+
 
     def mark_objects(self):
 
@@ -241,7 +228,6 @@ class ObjectFollower(ObjectDetector):
     def start_of(self):
         # self.unobserve_all()
         self.load_object_detector()
-        # self.enable_of_exec = True
         print("start running object follower!")
 
         if self.init_sensor_of:
@@ -250,30 +236,17 @@ class ObjectFollower(ObjectDetector):
 
 
     def execute_of(self, change):
-        # print(f"enable_of_exec: {self.enable_of_exec}")
-        if not self.enable_of_exec:
-            return
-
         self.of_cap_image = change['new']
-        # self.cap_image.value = change['new']
-
         # print(image)
 
         # compute all detected objects
         self.run_objects_detection()
         self.of_control()
-
-        # if self.of_external_control:
-        #    self.next_of_external_control = not self.next_of_external_control
-
         # print(self.detections)
 
-        if self.is_display_of_image:
-            self.mark_objects()
-            # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
-            # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
-            # self.display_image.value = bgr8_to_jpeg(self.of_cap_image)
-            self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
+        self.mark_objects()
+        # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
+        self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
 
         # print("ok!")
 
@@ -281,7 +254,6 @@ class ObjectFollower(ObjectDetector):
     def stop_of(self):
         from jetbot.utils import plot_exec_time
         print("stop running object follower!")
-        self.enable_of_exec = False
 
         if self.init_sensor_of:
             self.capturer.unobserve_all()

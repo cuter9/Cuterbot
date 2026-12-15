@@ -15,7 +15,7 @@ from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
 
-from jetbot.utils import CapImage, DisplayImage
+# from jetbot.utils import CapImage, DisplayImage
 
 class RoadCruiser(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
@@ -47,14 +47,8 @@ class RoadCruiser(HasTraits):
             self.capturer = Camera()
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
-            # self.cap_image = CapImage()
-            # self.display_image = DisplayImage()
-            # self.cap_image = np.empty((self.cap_height, self.cap_width, 3))
             self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
-            # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
-            # self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
             self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            self.is_display_rc_image = True
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -152,25 +146,16 @@ class RoadCruiser(HasTraits):
 
 
     def execute_rc(self, change):
-        if not self.enable_rc_exec:
-            return
-
         # global angle, angle_last
         self.rc_cap_image = change['new']
-        # self.cap_image.value = change['new']
 
         self.rc_control()
-
-        if self.is_display_rc_image:
-            # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
-            # self.display_image.value = bgr8_to_jpeg(self.rc_cap_image)
-            self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
+        self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
     # We accomplish that with the observe function.
     def start_rc(self):
         # self.execute({'new': self.camera.value})
-        # self.enable_rc_exec = True
         self.load_road_cruiser()
 
         if self.rc_is_loaded:

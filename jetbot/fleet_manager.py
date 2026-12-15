@@ -50,19 +50,14 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
 
-            # self.cap_image = CapImage()
-            # self.display_image = DisplayImage()
-            # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
             self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
             self.of_cap_image = np.empty((self.cap_height, self.cap_width, 3))
-            # self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+
             self.fm_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            # self.is_display_of_image = True     # use of image for display
 
         # self.ob_detect_duration_max = 10
         self.of_external_control = True
         self.speed_of = self.speed_rc
-        # dlink((self, 'of_display_image'), (self, 'fm_display_image'))
         dlink((self, 'speed_of'), (self, 'speed_fm'))
         dlink((self, 'speed_gain_fm'), (self, 'speed_gain_of'))
         dlink((self, 'speed_dev_fm'), (self, 'speed_dev_of'))
@@ -73,16 +68,11 @@ class Fleeter(ObjectFollower, RoadCruiser):
         dlink((self, 'mean_view_of'), (self, 'mean_view_fm'))
         dlink((self, 'e_view_of'), (self, 'e_view_fm'))
 
-        self.enable_fm_exec = True
         self.execution_time_fm = []
         # self.fps = []
 
-    # @observe('next_of_external_control')
-    # @observe('objects_is_detected')
-    def execute_fm(self, change):
-        if not self.enable_fm_exec:
-            return
 
+    def execute_fm(self, change):
         self.of_cap_image = change['new']
         self.rc_cap_image = change['new']
 
@@ -92,11 +82,9 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # if closest object is not detected and followed, do road cruising
         if not self.objects_is_detected:
             # hand motor control over to road cruiser
-            # self.enable_rc_exec = True
             self.rc_control()
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
         else:
-            # self.enable_rc_exec =False
             self.of_control()
 
         self.mark_objects()
@@ -105,20 +93,13 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # print(f"enable_rc_exec: {self.enable_rc_exec}; enable_of_exec: {self.enable_of_exec}")
 
     def start_fm(self):
-        # self.of_capturer.unobserve_all()
-        # self.rc_capturer.unobserve_all()
         self.capturer.unobserve_all()
         print("Start running RC and OF for FM")
-        self.enable_rc_exec = False
-        self.enable_of_exec = False
 
         self.start_rc()
         time.sleep(2.0)
         self.start_of()
-        # self.enable_of_exec = True
 
-        # self.capturer.observe(self.execute_of, names='value')
-        # self.capturer.observe(self.execute_rc, names='value')
         self.capturer.observe(self.execute_fm, names='value')
 
     def stop_fm(self):

@@ -15,7 +15,7 @@ from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 
 from jetbot.utils.model_selection import ClassifierPreprocessV1
-from jetbot.utils import CapImage, DisplayImage
+# from jetbot.utils import CapImage, DisplayImage
 
 class RoadCruiserTRT(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
@@ -125,19 +125,13 @@ class RoadCruiserTRT(HasTraits):
 
 
     def execute_rc(self, change):
-        if not self.enable_rc_exec:
-            return
-
         self.rc_cap_image = change['new']
         # self.cap_image.value = change['new']
 
         self.rc_control()
 
         # self.fps.append(1/(end_time - start_time))
-        if self.is_display_rc_image:
-            # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
-            # self.display_image.value = bgr8_to_jpeg(self.rc_cap_image)
-            self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
+        self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
     # We accomplish that with the observe function.
@@ -149,7 +143,6 @@ class RoadCruiserTRT(HasTraits):
             self.capturer.unobserve_all()
             self.capturer.observe(self.execute_rc, names='value')
 
-        # self.enable_rc_exec = True
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
