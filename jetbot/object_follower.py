@@ -64,7 +64,7 @@ class ObjectFollower(ObjectDetector):
     follower_model = traitlets.Unicode(default_value='').tag(config=True)
     type_follower_model = traitlets.Unicode(default_value='').tag(config=True)
     conf_th = traitlets.Float(default_value=0.5).tag(config=True)
-    of_display_image = traitlets.Any()
+    of_display_image = traitlets.Bytes(default_value=b"").tag(config=True)
     label = traitlets.Integer(default_value=1).tag(config=True)
     label_text = traitlets.Unicode(default_value='').tag(config=True)
     speed_of = traitlets.Float(default_value=0).tag(config=True)

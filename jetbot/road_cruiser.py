@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import torchvision
 
-from traitlets import HasTraits, Float, Unicode
+from traitlets import HasTraits, Float, Unicode, Bytes
 import traitlets
 
 from jetbot import Camera, bgr8_to_jpeg
