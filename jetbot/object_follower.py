@@ -268,7 +268,7 @@ class ObjectFollower(ObjectDetector):
 
         # print(self.detections)
 
-        if is_display_of_image:
+        if self.is_display_of_image:
             self.mark_objects()
             # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
             # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
