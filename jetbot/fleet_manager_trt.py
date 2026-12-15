@@ -50,7 +50,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
             self.cap_height = self.capturer.capture_height
 
             # self.cap_image = CapImage()
-            self.display_image = DisplayImage()
+            # self.display_image = DisplayImage()
             self.rc_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
             self.of_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
 
@@ -84,6 +84,8 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         self.of_cap_image = change['new']
         self.rc_cap_image = change['new']
 
+        self.run_objects_detection()
+        # the motor control only activated if objects_is_detected is True
         # if closest object is not detected and followed, do road cruising
         if not self.target_is_detected:
             # hand motor control over to road cruiser
