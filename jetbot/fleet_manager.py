@@ -73,8 +73,12 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
 
     def execute_fm(self, change):
-        self.of_cap_image = change['new']
+        # self.of_cap_image = change['new']
+        self.rc_cap_image = change['new']
+        self.rc_control()
+        self.fm_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
+        """
         # print(f"objects_is_detected: {self.objects_is_detected}")
         self.run_objects_detection()
         # the motor control only activated if objects_is_detected is True
@@ -89,7 +93,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         self.mark_objects()
         self.fm_display_image = bgr8_to_jpeg(self.of_cap_image)
-
+        """
         # print(f"enable_rc_exec: {self.enable_rc_exec}; enable_of_exec: {self.enable_of_exec}")
 
     def start_fm(self):
