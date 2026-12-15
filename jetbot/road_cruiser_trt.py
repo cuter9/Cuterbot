@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 import traitlets
-from traitlets import HasTraits, Unicode, Float
+from traitlets import HasTraits, Unicode, Float, Bytes
 from torch2trt import TRTModule
 
 from jetbot import Camera, bgr8_to_jpeg
@@ -29,7 +29,7 @@ class RoadCruiserTRT(HasTraits):
     steering_rc = Float(default_value=0.0).tag(config=True)
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
-    rc_display_image = traitlets.Any()
+    rc_display_image = Bytes(default_value=b"").tag(config=True)
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()

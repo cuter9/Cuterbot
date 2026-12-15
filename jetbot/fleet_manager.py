@@ -6,7 +6,7 @@ from jetbot import ObjectFollower
 from jetbot.object_follower import object_center_detection
 
 # from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
-from traitlets import Float, Bool, Any, observe, dlink
+from traitlets import Float, Bool, Any, observe, dlink, Bytes
 # from jetbot.utils import CapImage, DisplayImage
 
 import cv2
