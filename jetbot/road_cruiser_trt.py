@@ -39,6 +39,7 @@ class RoadCruiserTRT(HasTraits):
 
         self.robot = None
 
+        self.is_display_rc_image = False
         self.init_sensor_rc = init_sensor_rc
         if init_sensor_rc:
             self.robot = Robot.instance()
@@ -49,10 +50,12 @@ class RoadCruiserTRT(HasTraits):
             #                                  dtype=np.uint8).tobytes()
             # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
             # self.cap_image = CapImage()
-            self.display_image = DisplayImage()
+            # self.display_image = DisplayImage()
             self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
             # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
-            self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            # self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
+            self.is_display_rc_image = True
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -127,8 +130,10 @@ class RoadCruiserTRT(HasTraits):
 
 
         # self.fps.append(1/(end_time - start_time))
-        self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
-        #self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
+        if self.is_display_rc_image:
+            # self.display_image.value = bgr8_to_jpeg(self.cap_image.value)
+            # self.display_image.value = bgr8_to_jpeg(self.rc_cap_image)
+            self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
 
 
     # We accomplish that with the observe function.
