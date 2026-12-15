@@ -284,9 +284,9 @@ class ObjectFollower(ObjectDetector):
         self.enable_of_exec = False
 
         if self.init_sensor_of:
+            self.robot.stop()
             self.capturer.unobserve_all()
             time.sleep(1.0)
-            self.robot.stop()
             self.capturer.stop()
 
         # plot execution time of object follower model processing

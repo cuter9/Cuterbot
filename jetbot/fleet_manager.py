@@ -60,7 +60,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.is_display_of_image = True     # use of image for display
 
         # self.ob_detect_duration_max = 10
-
+        self.of_external_control = True
         self.speed_of = self.speed_rc
         dlink((self, 'of_display_image'), (self, 'fm_display_image'))
         dlink((self, 'speed_of'), (self, 'speed_fm'))
@@ -105,7 +105,6 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.start_of()
         # self.enable_of_exec = True
 
-        self.of_external_control = True
         self.capturer.observe(self.execute_of, names='value')
         self.capturer.observe(self.execute_rc, names='value')
         # self.capturer.observe(self.execute_fm, names='value')
@@ -113,10 +112,11 @@ class Fleeter(ObjectFollower, RoadCruiser):
     def stop_fm(self):
         # from jetbot.utils import plot_exec_time
         print("start stopping fleet management!")
+        self.robot.stop()
         self.capturer.unobserve_all()
         self.stop_rc()
         self.stop_of()
         # self.capturer.unobserve_all()
         time.sleep(1.0)
-        self.robot.stop()
+
 
