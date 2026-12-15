@@ -102,8 +102,8 @@ class RoadCruiserTRT(HasTraits):
         # self.cap_image.value = change['new']
 
         start_time = time.time()
-        # xy = self.trt_model_rc(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
-        xy = self.trt_model_rc(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
+        xy = self.trt_model_rc(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        # xy = self.trt_model_rc(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
         end_time = time.time()
         # self.execution_time.append(end_time - start_time + self.camera.cap_time)
         self.execution_time_rc.append(end_time - start_time)
