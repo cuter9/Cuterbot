@@ -74,7 +74,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
     def execute_fm(self, change):
         self.of_cap_image = change['new']
-        self.rc_cap_image = change['new']
+        self.rc_cap_image = self.of_cap_image.copy()
 
         # print(f"objects_is_detected: {self.objects_is_detected}")
         self.run_objects_detection()
