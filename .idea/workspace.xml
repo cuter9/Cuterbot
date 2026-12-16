@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3c440e1a-b60e-4d15-b770-434a8344a9fe" name="Changes" comment="">
+    <list default="true" id="3c440e1a-b60e-4d15-b770-434a8344a9fe" name="Changes" comment="revise code">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/fleet_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/fleet_manager.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/fleet_manager_trt.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/fleet_manager_trt.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/jetbot/object_follower.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/object_follower.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/road_cruiser.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/road_cruiser.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/road_cruiser_trt.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/road_cruiser_trt.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +16,65 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.7631296044802796" />
+      <entry key="MS500" value="0.9473700705992677" />
+      <entry key="S2" value="0.9865745659392595" />
+      <entry key="S5" value="0.9946080410682931" />
+      <entry key="S10" value="0.9973003765507628" />
+      <entry key="S30" value="0.9990993145261537" />
+      <entry key="S60" value="0.9995495558130941" />
+      <entry key="M2" value="0.9997747525383376" />
+      <entry key="M5" value="0.9999098949262333" />
+      <entry key="M10" value="0.9999549464482054" />
+      <entry key="M15" value="0.9999699640732632" />
+      <entry key="M30" value="0.9999849819238603" />
+      <entry key="H1" value="0.9999924909337371" />
+      <entry key="H2" value="0.9999962454598202" />
+      <entry key="H4" value="0.999998122728148" />
+      <entry key="D1" value="0.9999996871211133" />
+      <entry key="W1" value="0.9999999553030102" />
+    </decayedShown>
+  </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;git-widget-placeholder&quot;: &quot;v2.30&quot;,
@@ -27,6 +82,19 @@
   }
 }</component>
   <component name="TaskManager">
+    <task id="LOCAL-00001" summary="revise code">
+      <option name="closed" value="true" />
+      <created>1797384100977</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797384100977</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="revise code" />
+    <option name="LAST_COMMIT_MESSAGE" value="revise code" />
   </component>
 </project>

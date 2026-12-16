@@ -151,8 +151,6 @@ class ObjectFollower(ObjectDetector):
         else:
             # to prevent the temporarily lost of the target detection for ob_detect_count times
             if self.ob_detect_count <= 0:
-                # self.robot.forward(float(self.speed_gain_of))
-                self.robot.left(self.search_speed_of)
                 self.mean_view_of = 0.0
                 self.mean_view_prev_of = 0.0
                 self.objects_is_detected = False
@@ -182,8 +180,7 @@ class ObjectFollower(ObjectDetector):
             self.ob_detect_count = self.ob_detect_duration_max
             assert self.closest_object is not None, "The closest object is not found!"
 
-    # @traitlets.observe('next_of_control')
-    # def _next_of_control(self, change):
+
     def of_control(self):
 
         # print(f"next_of_control_change:{change}")
