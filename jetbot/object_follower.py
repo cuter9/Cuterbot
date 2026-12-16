@@ -234,7 +234,7 @@ class ObjectFollower(ObjectDetector):
         # compute all detected objects
         self.run_objects_detection()
         # self.of_control()
-        self.of_control(self.no_target_control_default())
+        self.of_control(self.no_target_control_default)
         # print(self.detections)
 
         self.mark_objects()
