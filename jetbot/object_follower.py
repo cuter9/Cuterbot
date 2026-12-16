@@ -176,7 +176,7 @@ class ObjectFollower(ObjectDetector):
             self.ob_detect_count = self.ob_detect_duration_max
             assert self.closest_object is not None, "The closest object is not found!"
 
-    def of_control(self, no_target_control=self.no_target_control_default):
+    def of_control(self, no_target_control):
         if self.objects_is_detected:
             bbox = self.closest_object['bbox']
             # self.ob_detect_count = self.ob_detect_duration_max
@@ -234,7 +234,7 @@ class ObjectFollower(ObjectDetector):
         # compute all detected objects
         self.run_objects_detection()
         # self.of_control()
-        self.of_control()
+        self.of_control(self.no_target_control_default())
         # print(self.detections)
 
         self.mark_objects()
