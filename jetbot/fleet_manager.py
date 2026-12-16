@@ -74,14 +74,12 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
     def execute_fm(self, change):
         self.of_cap_image = change['new']
-        self.rc_cap_image = change['new']
-
-        # print(f"objects_is_detected: {self.objects_is_detected}")
+        self.rc_cap_image = self.of_cap_image.copy()
         self.run_objects_detection()
+        # print(f"objects_is_detected: {self.objects_is_detected}")
         # the motor control only activated if objects_is_detected is True
         # if closest object is not detected and followed, do road cruising
-        if not self.objects_is_detected:
-            self.rc_cap_image = self.of_cap_image.copy()
+        if not self.target_is_detected:
             # hand motor control over to road cruiser
             self.rc_control()
             self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
@@ -98,7 +96,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         print("Start running RC and OF for FM")
 
         self.start_rc()
-        time.sleep(2.0)
+        # time.sleep(2.0)
         self.start_of()
 
         self.capturer.observe(self.execute_fm, names='value')
