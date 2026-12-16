@@ -39,23 +39,15 @@ class RoadCruiserTRT(HasTraits):
 
         self.robot = None
 
-        self.is_display_rc_image = False
         self.init_sensor_rc = init_sensor_rc
         if init_sensor_rc:
             self.robot = Robot.instance()
             self.capturer = Camera()
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
-            # self.rc_display_image = np.empty(shape=(self.rc_cap_height, self.rc_cap_width, 3),
-            #                                  dtype=np.uint8).tobytes()
-            # self.rc_cap_image = np.empty((self.rc_cap_height, self.rc_cap_width, 3))
-            # self.cap_image = CapImage()
-            # self.display_image = DisplayImage()
+
             self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
-            # self.cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
-            # self.display_image.value = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
             self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
-            self.is_display_rc_image = True
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -66,7 +58,6 @@ class RoadCruiserTRT(HasTraits):
 
         self.device = torch.device('cuda')
         self.execution_time_rc = []
-        self.enable_rc_exec = True
 
     # ---- Creating the Pre-Processing Function
     # 1. Convert from HWC layout to CHW layout
@@ -126,7 +117,6 @@ class RoadCruiserTRT(HasTraits):
 
     def execute_rc(self, change):
         self.rc_cap_image = change['new']
-        # self.cap_image.value = change['new']
 
         self.rc_control()
 

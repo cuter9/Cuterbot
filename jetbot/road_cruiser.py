@@ -40,13 +40,13 @@ class RoadCruiser(HasTraits):
         self.preprocess = None
         self.cruiser_model_preprocess_pth = None
 
-        self.is_display_rc_image = False
         self.init_sensor_rc = init_sensor_rc
         if init_sensor_rc:
             self.robot = Robot.instance()
             self.capturer = Camera()
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
+
             self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
             self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
@@ -106,7 +106,6 @@ class RoadCruiser(HasTraits):
     def preprocess_rc(self, image):
         # tv = int(torchvision.__version__.split(".")[1])  # torchvision version
         image = PIL.Image.fromarray(image)
-
         # "v1" for torchvision transform v1
         if self.use_gpu == 'gpu':
             image = self.preprocess(image, is_training=False).to(self.device).half()

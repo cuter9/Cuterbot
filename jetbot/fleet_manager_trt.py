@@ -70,7 +70,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
     def execute_fm(self, change):
         # do the object following
         self.of_cap_image = change['new']
-        self.rc_cap_image = self.of_cap_image.copy
+        self.rc_cap_image = self.of_cap_image.copy()
         self.run_objects_detection()
         # print(f"objects_is_detected: {self.objects_is_detected}")
         # the motor control only activated if objects_is_detected is True
