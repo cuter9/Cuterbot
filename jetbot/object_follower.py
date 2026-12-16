@@ -37,13 +37,7 @@ from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
 import time
 from jetbot import ObjectDetector
 
-# from jetbot.utils import CapImage, DisplayImage
 
-# model = ObjectDetector('ssd_mobilenet_v2_coco_onnx.engine')
-# model = ObjectDetector_YOLO('yolov4-288.engine')
-
-
-# class ObjectFollower(traitlets.HasTraits):
 def norm(vec):
     """Computes the length of the 2D vector"""
     return np.sqrt(vec[0] ** 2 + vec[1] ** 2)
@@ -110,18 +104,13 @@ class ObjectFollower(ObjectDetector):
         self.mean_view_prev_of = 0
         self.e_view_of = 0
         self.e_view_prev_of = 0
-
         self.execution_time_of = []
-        self.of_external_control = False
+
 
     def load_object_detector(self):
 
-        # self.object_detector = None
         self.engine_path = self.follower_model  # set the engine_path in object detection module
         self.type_model_od = self.type_follower_model  # set the type_model in object detection module
-
-        # avoider_model='../collision_avoidance/best_model.pth'
-        # self.obstacle_detector = Avoider(model_params=self.avoider_model)
 
         # load object detection engine function in object detection module
         print('path of object detector model: %s' % self.follower_model)
@@ -129,7 +118,6 @@ class ObjectFollower(ObjectDetector):
 
     def run_objects_detection(self):
         start_time = time.time()
-        # self.detections = self.execute_od(self.cap_image.value) # function in object detection for executing trt engine
         self.detections = self.execute_od(self.of_cap_image) # function in object detection for executing trt engine
         end_time = time.time()
         self.execution_time_of.append(end_time - start_time)
@@ -170,7 +158,6 @@ class ObjectFollower(ObjectDetector):
             elif norm(object_center_detection(det)) < norm(object_center_detection(self.closest_object)):
                 self.closest_object = det
 
-            # if self.closest_object is not None:
             # print(self.closest_object['bbox'])
             self.target_is_detected = True
             self.ob_detect_count = self.ob_detect_duration_max
@@ -207,7 +194,6 @@ class ObjectFollower(ObjectDetector):
 
 
     def mark_objects(self):
-
         for det in self.detections[0]:
             bbox = det['bbox']
             cv2.rectangle(self.of_cap_image, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
@@ -218,7 +204,6 @@ class ObjectFollower(ObjectDetector):
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
 
     def start_of(self):
-        # self.unobserve_all()
         self.load_object_detector()
         print("start running object follower!")
 
@@ -233,7 +218,6 @@ class ObjectFollower(ObjectDetector):
 
         # compute all detected objects
         self.run_objects_detection()
-        # self.of_control()
         self.of_control(self.no_target_control_default)
         # print(self.detections)
 
@@ -248,7 +232,6 @@ class ObjectFollower(ObjectDetector):
         self.capturer.unobserve_all()
         time.sleep(1.0)
 
-        # if self.init_sensor_of:
         self.robot.stop()
         self.capturer.stop()
 
@@ -273,7 +256,6 @@ class Avoider(traitlets.HasTraits):
         self.collision_model.load_state_dict(torch.load(self.model_params))
         self.device = torch.device('cuda')
         self.collision_model = self.collision_model.to(self.device)
-        # self.prob_blocked = 0
 
         self.av_capturer = Camera()
         self.av_cap_width = self.av_capturer.capture_width
@@ -287,7 +269,7 @@ class Avoider(traitlets.HasTraits):
     def detect(self, image):
         collision_output = self.collision_model(self.preprocess(image)).detach().cpu()
         self.prob_blocked = float(F.softmax(collision_output.flatten(), dim=0)[0])
-        # blocked_widget.value = prob_blocked
+
         if self.prob_blocked > 0.5:
             self.is_blocked = True
         else:

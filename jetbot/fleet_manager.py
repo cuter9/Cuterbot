@@ -7,7 +7,6 @@ from jetbot.object_follower import object_center_detection
 
 # from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
 from traitlets import Float, Bool, Any, observe, dlink, Bytes
-# from jetbot.utils import CapImage, DisplayImage
 
 import cv2
 import numpy as np
@@ -56,7 +55,6 @@ class Fleeter(ObjectFollower, RoadCruiser):
             self.fm_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         # self.ob_detect_duration_max = 10
-        self.of_external_control = True
         self.speed_of = self.speed_rc
         dlink((self, 'speed_of'), (self, 'speed_fm'))
         dlink((self, 'speed_gain_fm'), (self, 'speed_gain_of'))
@@ -69,7 +67,6 @@ class Fleeter(ObjectFollower, RoadCruiser):
         dlink((self, 'e_view_of'), (self, 'e_view_fm'))
 
         self.execution_time_fm = []
-        # self.fps = []
 
     def no_target_control_fm(self):
         self.rc_control()
@@ -82,30 +79,10 @@ class Fleeter(ObjectFollower, RoadCruiser):
         # print(f"objects_is_detected: {self.objects_is_detected}")
         # the motor control only activated if objects_is_detected is True
         # if closest object is not detected and followed, do road cruising
+        # no_target_control_fm is used to replace the default no target control func in object follower  model
         self.of_control(self.no_target_control_fm)
         self.mark_objects()
         self.fm_display_image = bgr8_to_jpeg(self.of_cap_image)
-
-        # print(f"enable_rc_exec: {self.enable_rc_exec}; enable_of_exec: {self.enable_of_exec}")
-
-    def execute_fm_1(self, change):
-        self.of_cap_image = change['new']
-        self.rc_cap_image = self.of_cap_image.copy()
-        self.run_objects_detection()
-        # print(f"objects_is_detected: {self.objects_is_detected}")
-        # the motor control only activated if objects_is_detected is True
-        # if closest object is not detected and followed, do road cruising
-        if not self.target_is_detected:
-            # hand motor control over to road cruiser
-            self.rc_control()
-            self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
-        else:
-            self.of_control()
-
-        self.mark_objects()
-        self.fm_display_image = bgr8_to_jpeg(self.of_cap_image)
-
-        # print(f"enable_rc_exec: {self.enable_rc_exec}; enable_of_exec: {self.enable_of_exec}")
 
 
     def start_fm(self):
@@ -127,7 +104,5 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.stop_of()
         self.capturer.stop()
 
-        # self.capturer.unobserve_all()
-        # time.sleep(1.0)
 
 

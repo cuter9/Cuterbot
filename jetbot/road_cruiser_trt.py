@@ -15,7 +15,7 @@ from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 
 from jetbot.utils.model_selection import ClassifierPreprocessV1
-# from jetbot.utils import CapImage, DisplayImage
+
 
 class RoadCruiserTRT(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
@@ -141,7 +141,6 @@ class RoadCruiserTRT(HasTraits):
         self.capturer.unobserve_all()
         time.sleep(1.0)
 
-        # if self.init_sensor_rc:
         self.robot.stop()
         self.capturer.stop()
 
@@ -149,4 +148,3 @@ class RoadCruiserTRT(HasTraits):
         model_name = 'road cruiser model'
         cruiser_model_name = self.cruiser_model.split("/")[-1].split('.')[0]
         plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_name)
-        # plt.show()

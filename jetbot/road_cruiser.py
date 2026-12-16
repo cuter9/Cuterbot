@@ -15,7 +15,6 @@ from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
 
-# from jetbot.utils import CapImage, DisplayImage
 
 class RoadCruiser(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
@@ -154,7 +153,6 @@ class RoadCruiser(HasTraits):
 
     # We accomplish that with the observe function.
     def start_rc(self):
-        # self.execute({'new': self.camera.value})
         self.load_road_cruiser()
 
         if self.rc_is_loaded:
@@ -172,7 +170,6 @@ class RoadCruiser(HasTraits):
         self.capturer.unobserve_all()
         time.sleep(1.0)
 
-        # if self.init_sensor_rc:
         self.robot.stop()
         self.capturer.stop()
 
