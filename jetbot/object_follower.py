@@ -267,7 +267,7 @@ class Avoider(traitlets.HasTraits):
     forward_speed_av = traitlets.Float(default_value=0.2).tag(config=True)
 
     def __init__(self, model_params=None):
-        self.model_params = '../collision_avoidance/best_model.pth'
+        self.model_params = '../model_repo/collision_avoidance/best_model.pth'
         self.collision_model = torchvision.models.alexnet(pretrained=False)
         self.collision_model.classifier[6] = torch.nn.Linear(self.collision_model.classifier[6].in_features, 2)
         self.collision_model.load_state_dict(torch.load(self.model_params))
