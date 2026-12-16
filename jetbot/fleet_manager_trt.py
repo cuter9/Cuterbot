@@ -105,9 +105,10 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         # from jetbot.utils import plot_exec_time
         print("start stopping fleet management!")
         self.capturer.unobserve_all()
-        time.sleep(1.0)
 
         self.robot.stop()
+        time.sleep(1.0)
         self.stop_rc()
         self.stop_of()
-        # self.capturer.unobserve_all()
+        self.capturer.stop()
+
