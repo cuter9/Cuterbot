@@ -176,10 +176,7 @@ class ObjectFollower(ObjectDetector):
             self.ob_detect_count = self.ob_detect_duration_max
             assert self.closest_object is not None, "The closest object is not found!"
 
-
-    def of_control(self):
-
-        # print(f"next_of_control_change:{change}")
+    def of_control(self, no_target_control=self.no_target_control_default):
         if self.objects_is_detected:
             bbox = self.closest_object['bbox']
             # self.ob_detect_count = self.ob_detect_duration_max
@@ -201,10 +198,12 @@ class ObjectFollower(ObjectDetector):
             )
 
         else:
-            if not self.of_external_control:
-                # reset speed_of to 0.0 for next start following control
-                self.speed_of = 0.0
-                self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
+            no_target_control()
+
+
+    def no_target_control_default(self):
+        self.speed_of = 0.0
+        self.robot.set_motors(self.search_speed_of, -self.search_speed_of)  # turn around to find an object
 
 
     def mark_objects(self):
@@ -234,6 +233,7 @@ class ObjectFollower(ObjectDetector):
 
         # compute all detected objects
         self.run_objects_detection()
+        # self.of_control()
         self.of_control()
         # print(self.detections)
 

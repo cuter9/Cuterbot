@@ -66,8 +66,24 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
 
         self.execution_time_fm = []
 
+    def no_target_control_fm(self):
+        self.rc_control()
+        self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
 
     def execute_fm(self, change):
+        self.of_cap_image = change['new']
+        self.rc_cap_image = self.of_cap_image.copy()
+        self.run_objects_detection()
+        # print(f"objects_is_detected: {self.objects_is_detected}")
+        # the motor control only activated if objects_is_detected is True
+        # if closest object is not detected and followed, do road cruising
+        self.of_control(self.no_target_control_fm)
+        self.mark_objects()
+        self.fm_display_image = bgr8_to_jpeg(self.of_cap_image)
+
+        # print(f"enable_rc_exec: {self.enable_rc_exec}; enable_of_exec: {self.enable_of_exec}")
+
+    def execute_fm_1(self, change):
         # do the object following
         self.of_cap_image = change['new']
         self.rc_cap_image = self.of_cap_image.copy()
