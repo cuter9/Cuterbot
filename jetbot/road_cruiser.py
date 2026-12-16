@@ -173,9 +173,9 @@ class RoadCruiser(HasTraits):
         self.capturer.unobserve_all()
         time.sleep(1.0)
 
-        if self.init_sensor_rc:
-            self.robot.stop()
-            self.capturer.stop()
+        # if self.init_sensor_rc:
+        self.robot.stop()
+        self.capturer.stop()
 
         # plot execution time of road cruiser model processing
         model_name = "road cruiser model"

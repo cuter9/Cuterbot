@@ -17,7 +17,6 @@ def norm(vec):
     return np.sqrt(vec[0] ** 2 + vec[1] ** 2)
 
 class FleeterTRT(ObjectFollower, RoadCruiserTRT):
-    cap_image = Any()
     # model parameters
     # inheritance of the model parameters from ObjectFollower and RoadCruiserTRT
     fm_display_image = Any()
@@ -49,8 +48,6 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
 
-            # self.cap_image = CapImage()
-            # self.display_image = DisplayImage()
             self.rc_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
             self.of_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
 
@@ -94,15 +91,12 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
         print("Start running RC and OF for FM")
 
         self.start_rc()
-        # time.sleep(2.0)
         self.start_of()
 
-        # set of_external_control = True will bypass the default internal control of object follower
         self.capturer.observe(self.execute_fm, names='value')
 
 
     def stop_fm(self):
-        # from jetbot.utils import plot_exec_time
         print("start stopping fleet management!")
         self.capturer.unobserve_all()
 

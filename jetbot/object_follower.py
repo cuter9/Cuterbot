@@ -248,9 +248,9 @@ class ObjectFollower(ObjectDetector):
         self.capturer.unobserve_all()
         time.sleep(1.0)
 
-        if self.init_sensor_of:
-            self.robot.stop()
-            self.capturer.stop()
+        # if self.init_sensor_of:
+        self.robot.stop()
+        self.capturer.stop()
 
         # plot execution time of object follower model processing
         model_name = "object follower model"
@@ -271,7 +271,6 @@ class Avoider(traitlets.HasTraits):
         self.collision_model = torchvision.models.alexnet(pretrained=False)
         self.collision_model.classifier[6] = torch.nn.Linear(self.collision_model.classifier[6].in_features, 2)
         self.collision_model.load_state_dict(torch.load(self.model_params))
-        # collision_model.load_state_dict(torch.load('../collision_avoidance/best_model.pth'))
         self.device = torch.device('cuda')
         self.collision_model = self.collision_model.to(self.device)
         # self.prob_blocked = 0
