@@ -158,10 +158,6 @@ class ObjectFollower(ObjectDetector):
             else:
                 self.ob_detect_count -= 1
 
-        # toggle the next_of_control to fire the observer next_of_control and its handler def _next_of_control(self, change)
-        # self.next_of_control = not self.next_of_control
-        # print(f'next_of_control: {self.next_of_control}')
-        # self._next_of_control()
 
     def closest_object_detection(self):
         """Finds the detection closest to the image center"""
