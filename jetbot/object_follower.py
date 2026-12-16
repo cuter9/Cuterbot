@@ -255,8 +255,9 @@ class ObjectFollower(ObjectDetector):
         from jetbot.utils import plot_exec_time
         print("stop running object follower!")
         self.capturer.unobserve_all()
+        time.sleep(1.0)
+
         if self.init_sensor_of:
-            time.sleep(1.0)
             self.robot.stop()
             self.capturer.stop()
 
