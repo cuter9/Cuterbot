@@ -48,12 +48,11 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
             self.cap_width = self.capturer.capture_width
             self.cap_height = self.capturer.capture_height
 
-            self.rc_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
-            self.of_cap_image.value = np.empty((self.cap_height, self.cap_width, 3))
+            self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
+            self.of_cap_image = np.empty((self.cap_height, self.cap_width, 3))
 
             self.fm_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
-        self.of_external_control = True
         self.speed_of = self.speed_rc
         dlink((self, 'speed_of'), (self, 'speed_fm'))
         dlink((self, 'speed_gain_fm'), (self, 'speed_gain_of'))
