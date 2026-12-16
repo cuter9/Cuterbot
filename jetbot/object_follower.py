@@ -241,8 +241,6 @@ class ObjectFollower(ObjectDetector):
         # the objects and target boxes will be added to self.of_cap_image after run_objects_detection
         self.of_display_image = bgr8_to_jpeg(self.of_cap_image)
 
-        # print("ok!")
-
 
     def stop_of(self):
         from jetbot.utils import plot_exec_time
@@ -258,8 +256,6 @@ class ObjectFollower(ObjectDetector):
         model_name = "object follower model"
         model_name_str = self.follower_model.split('/')[-1].split('.')[0]
         plot_exec_time(self.execution_time_of[1:], model_name, model_name_str)
-        # plot_exec_time(self.execution_time[1:], self.fps[1:], model_name, self.follower_model.split('.')[0])
-        # plt.show()
 
 
 class Avoider(traitlets.HasTraits):
@@ -270,8 +266,8 @@ class Avoider(traitlets.HasTraits):
     search_speed_av = traitlets.Float(default_value=0.2).tag(config=True)
     forward_speed_av = traitlets.Float(default_value=0.2).tag(config=True)
 
-    def __init__(self, model_params='../collision_avoidance/best_model.pth'):
-        self.model_params = model_params
+    def __init__(self, model_params=Nono):
+        self.model_params = '../collision_avoidance/best_model.pth'
         self.collision_model = torchvision.models.alexnet(pretrained=False)
         self.collision_model.classifier[6] = torch.nn.Linear(self.collision_model.classifier[6].in_features, 2)
         self.collision_model.load_state_dict(torch.load(self.model_params))
