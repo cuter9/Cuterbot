@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3c440e1a-b60e-4d15-b770-434a8344a9fe" name="Changes" comment="revise code">
-      <change beforePath="$PROJECT_DIR$/docker/check_docker_logs.sh" beforeDir="false" afterPath="$PROJECT_DIR$/docker/check_docker_logs.sh" afterDir="false" />
-    </list>
+    <list default="true" id="3c440e1a-b60e-4d15-b770-434a8344a9fe" name="Changes" comment="revise code" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -264,7 +262,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797516093387</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="revise code">
+      <option name="closed" value="true" />
+      <created>1797516519036</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1797516519036</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
