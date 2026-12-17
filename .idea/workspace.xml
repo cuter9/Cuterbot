@@ -4,34 +4,8 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/Cuterbot.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Cuterbot.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/deployment.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/deployment.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_11__11_41__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_11__11_41__Changes_1.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_11_上午_11_41_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_11_上午_11_41_[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16__08_54__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16__08_54__Changes_1.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16__08_59__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16__08_59__Changes_1.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16_上午_08_54_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16_上午_08_54_[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16_上午_08_59_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16_上午_08_59_[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9__04_21__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9__05_06__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9__08_08__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_04_21_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_04_21_[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_05_06_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_05_06_[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_08_08_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_08_08_[Changes]1/shelved.patch" beforeDir="false" />
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="revise train_model_PC.ipynb and split_files.py">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/utils/split_files.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/utils/split_files.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -54,6 +28,65 @@
     "accountId": "006750e8-ddcc-44ef-b973-2778e1ab1f21"
   }
 }]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.5094185187755194E-9" />
+      <entry key="MS500" value="0.019896313575315704" />
+      <entry key="S2" value="0.5519995556629627" />
+      <entry key="S5" value="1.435402723157817" />
+      <entry key="S10" value="2.5786018112475877" />
+      <entry key="S30" value="4.743066406703472" />
+      <entry key="S60" value="5.720966273800671" />
+      <entry key="M2" value="6.317058745788631" />
+      <entry key="M5" value="6.715554373868931" />
+      <entry key="M10" value="6.855823378866142" />
+      <entry key="M15" value="6.903442281916338" />
+      <entry key="M30" value="6.951499689086509" />
+      <entry key="H1" value="6.975694204818866" />
+      <entry key="H2" value="6.987833157727121" />
+      <entry key="H4" value="6.9939130883392515" />
+      <entry key="D1" value="6.998985029558179" />
+      <entry key="W1" value="6.999854992336179" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0001804641639738" />
+      <entry key="S2" value="1.1159038183044327" />
+      <entry key="S5" value="1.422317518760065" />
+      <entry key="S10" value="1.6498596146554" />
+      <entry key="S30" value="1.866176738145431" />
+      <entry key="S60" value="1.9306861652272644" />
+      <entry key="M2" value="1.964720770600107" />
+      <entry key="M5" value="1.9857360770321377" />
+      <entry key="M10" value="1.9928424230622592" />
+      <entry key="M15" value="1.9952225715343617" />
+      <entry key="M30" value="1.997608425953972" />
+      <entry key="H1" value="1.998803497167472" />
+      <entry key="H2" value="1.9994015695242189" />
+      <entry key="H4" value="1.999700739983831" />
+      <entry key="D1" value="1.9999501171102954" />
+      <entry key="W1" value="1.9999928737205497" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="7.309067389703962E-5" />
+      <entry key="MS500" value="0.1685330140767295" />
+      <entry key="S2" value="1.1924581603174123" />
+      <entry key="S5" value="2.4730981185865235" />
+      <entry key="S10" value="3.9474725210178523" />
+      <entry key="S30" value="6.483457937287773" />
+      <entry key="S60" value="7.583604131691967" />
+      <entry key="M2" value="8.246361692833263" />
+      <entry key="M5" value="8.686774462479004" />
+      <entry key="M10" value="8.841348423147238" />
+      <entry key="M15" value="8.893773310809745" />
+      <entry key="M30" value="8.946655675116872" />
+      <entry key="H1" value="8.973269810444732" />
+      <entry key="H2" value="8.986620363030669" />
+      <entry key="H4" value="8.993306541530831" />
+      <entry key="D1" value="8.998883917658047" />
+      <entry key="W1" value="8.999840547270384" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 5
 }]]></component>
@@ -92,11 +125,24 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1797518602522</updated>
-      <workItem from="1797518603730" duration="505000" />
+      <workItem from="1797518603730" duration="1567000" />
     </task>
+    <task id="LOCAL-00001" summary="revise train_model_PC.ipynb and split_files.py">
+      <option name="closed" value="true" />
+      <created>1797519206204</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797519206204</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="revise train_model_PC.ipynb and split_files.py" />
+    <option name="LAST_COMMIT_MESSAGE" value="revise train_model_PC.ipynb and split_files.py" />
   </component>
 </project>
