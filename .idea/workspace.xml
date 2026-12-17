@@ -4,277 +4,99 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3c440e1a-b60e-4d15-b770-434a8344a9fe" name="Changes" comment="revise code" />
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/Cuterbot.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Cuterbot.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/deployment.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/deployment.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_11__11_41__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_11__11_41__Changes_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_11_上午_11_41_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_11_上午_11_41_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16__08_54__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16__08_54__Changes_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16__08_59__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16__08_59__Changes_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16_上午_08_54_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16_上午_08_54_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16_上午_08_59_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_16_上午_08_59_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9__04_21__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9__05_06__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9__08_08__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_04_21_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_04_21_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_05_06_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_05_06_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_08_08_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2026_12_9_下午_08_08_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/utils/split_files.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/utils/split_files.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="v2.30.1" />
-      </map>
-    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="NextEditCompletionFeaturesState">
-    <decayedCancelled>
-      <entry key="MS100" value="1.0423938852356338" />
-      <entry key="MS500" value="1.5363716785526478" />
-      <entry key="S2" value="2.1187140882426068" />
-      <entry key="S5" value="2.5265427157690583" />
-      <entry key="S10" value="2.735568670690183" />
-      <entry key="S30" value="2.9050519127108805" />
-      <entry key="S60" value="3.0114585559947784" />
-      <entry key="M2" value="3.917516542458221" />
-      <entry key="M5" value="8.321428946636972" />
-      <entry key="M10" value="13.06319032325669" />
-      <entry key="M15" value="16.1966032464717" />
-      <entry key="M30" value="23.55466072773939" />
-      <entry key="H1" value="39.40693648101122" />
-      <entry key="H2" value="66.56726238304735" />
-      <entry key="H4" value="96.37437872428664" />
-      <entry key="D1" value="147.4990702270325" />
-      <entry key="W1" value="162.2451184379352" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="2.3064342987518865E-255" />
-      <entry key="S30" value="1.3212358907746376E-85" />
-      <entry key="S60" value="3.6348808656889064E-43" />
-      <entry key="M2" value="6.028999924516229E-22" />
-      <entry key="M5" value="3.260863336487124E-9" />
-      <entry key="M10" value="6.0065302433636845E-5" />
-      <entry key="M15" value="0.0016914576310290519" />
-      <entry key="M30" value="0.052980342888761925" />
-      <entry key="H1" value="0.3165642742276208" />
-      <entry key="H2" value="0.7898836493252815" />
-      <entry key="H4" value="1.2545573482765837" />
-      <entry key="D1" value="1.8499545658682774" />
-      <entry key="W1" value="1.977829376457348" />
-    </decayedSelected>
-    <decayedShown>
-      <entry key="MS100" value="0.9396942016287768" />
-      <entry key="MS500" value="1.355272838575886" />
-      <entry key="S2" value="1.986434799041111" />
-      <entry key="S5" value="2.4404704408412647" />
-      <entry key="S10" value="2.683384330983217" />
-      <entry key="S30" value="2.885111678426174" />
-      <entry key="S60" value="3.000937516518921" />
-      <entry key="M2" value="3.910786423387332" />
-      <entry key="M5" value="8.316261774120834" />
-      <entry key="M10" value="13.059543533887108" />
-      <entry key="M15" value="16.195438150199987" />
-      <entry key="M30" value="23.60544552880171" />
-      <entry key="H1" value="39.72049426758019" />
-      <entry key="H2" value="67.353641973285" />
-      <entry key="H4" value="97.62605789153247" />
-      <entry key="D1" value="149.34823913130498" />
-      <entry key="W1" value="164.22282362963335" />
-    </decayedShown>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "cuter9"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/cuter9/Cuterbot.git",
+    "accountId": "006750e8-ddcc-44ef-b973-2778e1ab1f21"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectId" id="3NbbEZz5SzqhYNie69xf7Ijhrrv" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "v2.30",
-    "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)"
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-PY-263.8311.194" />
+        <option value="bundled-python-sdk-bd0420dd69d0-f23a76ab2c22-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.194" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
-    <task id="LOCAL-00001" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797384100977</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1797384100977</updated>
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="" />
+      <created>1797518602522</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797518602522</updated>
+      <workItem from="1797518603730" duration="505000" />
     </task>
-    <task id="LOCAL-00002" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797384678735</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1797384678735</updated>
-    </task>
-    <task id="LOCAL-00003" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797384706520</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1797384706520</updated>
-    </task>
-    <task id="LOCAL-00004" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797385095832</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1797385095832</updated>
-    </task>
-    <task id="LOCAL-00005" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797386396525</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1797386396525</updated>
-    </task>
-    <task id="LOCAL-00006" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797386692009</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1797386692009</updated>
-    </task>
-    <task id="LOCAL-00007" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797387263800</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1797387263800</updated>
-    </task>
-    <task id="LOCAL-00008" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797387865685</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1797387865685</updated>
-    </task>
-    <task id="LOCAL-00009" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797387972381</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1797387972381</updated>
-    </task>
-    <task id="LOCAL-00010" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797389193597</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1797389193597</updated>
-    </task>
-    <task id="LOCAL-00011" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797390025073</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1797390025073</updated>
-    </task>
-    <task id="LOCAL-00012" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797391636151</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1797391636151</updated>
-    </task>
-    <task id="LOCAL-00013" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797391840946</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1797391840946</updated>
-    </task>
-    <task id="LOCAL-00014" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797391901014</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1797391901015</updated>
-    </task>
-    <task id="LOCAL-00015" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797394432878</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1797394432878</updated>
-    </task>
-    <task id="LOCAL-00016" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797430500699</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1797430500699</updated>
-    </task>
-    <task id="LOCAL-00017" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797431006376</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1797431006376</updated>
-    </task>
-    <task id="LOCAL-00018" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797431410942</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1797431410942</updated>
-    </task>
-    <task id="LOCAL-00019" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797436167102</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1797436167102</updated>
-    </task>
-    <task id="LOCAL-00020" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797480074772</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1797480074772</updated>
-    </task>
-    <task id="LOCAL-00021" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797515809574</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1797515809574</updated>
-    </task>
-    <task id="LOCAL-00022" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797516093387</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1797516093387</updated>
-    </task>
-    <task id="LOCAL-00023" summary="revise code">
-      <option name="closed" value="true" />
-      <created>1797516519036</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1797516519036</updated>
-    </task>
-    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="revise code" />
-    <option name="LAST_COMMIT_MESSAGE" value="revise code" />
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>
