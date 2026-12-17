@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3c440e1a-b60e-4d15-b770-434a8344a9fe" name="Changes" comment="revise code">
-      <change beforePath="$PROJECT_DIR$/scripts/update_cuterbot.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/update_cuterbot.sh" afterDir="false" />
-    </list>
+    <list default="true" id="3c440e1a-b60e-4d15-b770-434a8344a9fe" name="Changes" comment="revise code" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -15,241 +13,78 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="v2.30" />
+        <entry key="$PROJECT_DIR$" value="v2.30.1" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000101512054" />
-      <entry key="MS500" value="1.0569200657248714" />
-      <entry key="S2" value="2.1084725950517536" />
-      <entry key="S5" value="3.0137202144801" />
-      <entry key="S10" value="3.45772120379383" />
-      <entry key="S30" value="3.8070633858998835" />
-      <entry key="S60" value="3.90192354313696" />
-      <entry key="M2" value="3.9505587326700233" />
-      <entry key="M5" value="4.022393726613187" />
-      <entry key="M10" value="4.813880381313419" />
-      <entry key="M15" value="6.252974890994768" />
-      <entry key="M30" value="11.836907011963993" />
-      <entry key="H1" value="27.208257054957798" />
-      <entry key="H2" value="53.83992052685504" />
-      <entry key="H4" value="82.5300287449786" />
-      <entry key="D1" value="131.31532422023363" />
-      <entry key="W1" value="145.37368538714847" />
+      <entry key="MS100" value="1.0423938852356338" />
+      <entry key="MS500" value="1.5363716785526478" />
+      <entry key="S2" value="2.1187140882426068" />
+      <entry key="S5" value="2.5265427157690583" />
+      <entry key="S10" value="2.735568670690183" />
+      <entry key="S30" value="2.9050519127108805" />
+      <entry key="S60" value="3.0114585559947784" />
+      <entry key="M2" value="3.917516542458221" />
+      <entry key="M5" value="8.321428946636972" />
+      <entry key="M10" value="13.06319032325669" />
+      <entry key="M15" value="16.1966032464717" />
+      <entry key="M30" value="23.55466072773939" />
+      <entry key="H1" value="39.40693648101122" />
+      <entry key="H2" value="66.56726238304735" />
+      <entry key="H4" value="96.37437872428664" />
+      <entry key="D1" value="147.4990702270325" />
+      <entry key="W1" value="162.2451184379352" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="1.5284253686945188E-233" />
-      <entry key="S30" value="2.481693133987139E-78" />
-      <entry key="S60" value="1.5753390536605346E-39" />
-      <entry key="M2" value="3.969055827205987E-20" />
-      <entry key="M5" value="1.7406416434826005E-8" />
-      <entry key="M10" value="1.3877526136814428E-4" />
-      <entry key="M15" value="0.0029561063040344096" />
-      <entry key="M30" value="0.07003969184904169" />
-      <entry key="H1" value="0.3639792552879362" />
-      <entry key="H2" value="0.8469748009411743" />
-      <entry key="H4" value="1.2991048414926145" />
-      <entry key="D1" value="1.8607442097369393" />
-      <entry key="W1" value="1.9794731948124515" />
+      <entry key="S10" value="2.3064342987518865E-255" />
+      <entry key="S30" value="1.3212358907746376E-85" />
+      <entry key="S60" value="3.6348808656889064E-43" />
+      <entry key="M2" value="6.028999924516229E-22" />
+      <entry key="M5" value="3.260863336487124E-9" />
+      <entry key="M10" value="6.0065302433636845E-5" />
+      <entry key="M15" value="0.0016914576310290519" />
+      <entry key="M30" value="0.052980342888761925" />
+      <entry key="H1" value="0.3165642742276208" />
+      <entry key="H2" value="0.7898836493252815" />
+      <entry key="H4" value="1.2545573482765837" />
+      <entry key="D1" value="1.8499545658682774" />
+      <entry key="W1" value="1.977829376457348" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9395227581247813" />
-      <entry key="MS500" value="1.043197592746872" />
-      <entry key="S2" value="2.099128629622655" />
-      <entry key="S5" value="3.0079821389152737" />
-      <entry key="S10" value="3.45436430620929" />
-      <entry key="S30" value="3.805816788907694" />
-      <entry key="S60" value="3.9012829378216707" />
-      <entry key="M2" value="3.9502339952693815" />
-      <entry key="M5" value="4.022261831774516" />
-      <entry key="M10" value="4.813942052545375" />
-      <entry key="M15" value="6.255828530480051" />
-      <entry key="M30" value="11.906170536000296" />
-      <entry key="H1" value="27.569773169034423" />
-      <entry key="H2" value="54.68361856626556" />
-      <entry key="H4" value="83.82638955110174" />
-      <entry key="D1" value="133.17531704101089" />
-      <entry key="W1" value="147.3530398317006" />
+      <entry key="MS100" value="0.9396942016287768" />
+      <entry key="MS500" value="1.355272838575886" />
+      <entry key="S2" value="1.986434799041111" />
+      <entry key="S5" value="2.4404704408412647" />
+      <entry key="S10" value="2.683384330983217" />
+      <entry key="S30" value="2.885111678426174" />
+      <entry key="S60" value="3.000937516518921" />
+      <entry key="M2" value="3.910786423387332" />
+      <entry key="M5" value="8.316261774120834" />
+      <entry key="M10" value="13.059543533887108" />
+      <entry key="M15" value="16.195438150199987" />
+      <entry key="M30" value="23.60544552880171" />
+      <entry key="H1" value="39.72049426758019" />
+      <entry key="H2" value="67.353641973285" />
+      <entry key="H4" value="97.62605789153247" />
+      <entry key="D1" value="149.34823913130498" />
+      <entry key="W1" value="164.22282362963335" />
     </decayedShown>
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;git-widget-placeholder&quot;: &quot;v2.30.1&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "git-widget-placeholder": "v2.30",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)"
   }
-}</component>
-  <component name="RunManager">
-    <configuration default="true" type="DjangoTestsConfigurationType">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <module name="" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <option name="TARGET" value="" />
-      <option name="SETTINGS_FILE" value="" />
-      <option name="CUSTOM_SETTINGS" value="false" />
-      <option name="USE_OPTIONS" value="false" />
-      <option name="OPTIONS" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <module name="" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <option name="SCRIPT_NAME" value="" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="Python.Celery" factoryName="Python.Celery.App">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <module name="" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="Python.Celery" factoryName="Python.Celery.Task">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <module name="" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="Python.DjangoTask">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <module name="" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="Python.FlaskServer">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <module name="" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <option name="launchJavascriptDebuger" value="false" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="Tox" factoryName="Tox">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="docs" factoryName="Docutils task">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <module name="" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <option name="docutils_input_file" value="" />
-      <option name="docutils_output_file" value="" />
-      <option name="docutils_params" value="" />
-      <option name="docutils_task" value="" />
-      <option name="docutils_open_in_browser" value="false" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="docs" factoryName="Sphinx task">
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <module name="" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <option name="docutils_input_file" value="" />
-      <option name="docutils_output_file" value="" />
-      <option name="docutils_params" value="" />
-      <option name="docutils_task" value="" />
-      <option name="docutils_open_in_browser" value="false" />
-      <method v="2" />
-    </configuration>
-  </component>
+}]]></component>
   <component name="TaskManager">
     <task id="LOCAL-00001" summary="revise code">
       <option name="closed" value="true" />
@@ -411,7 +246,31 @@
       <option name="project" value="LOCAL" />
       <updated>1797480074772</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="revise code">
+      <option name="closed" value="true" />
+      <created>1797515809574</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1797515809574</updated>
+    </task>
+    <task id="LOCAL-00022" summary="revise code">
+      <option name="closed" value="true" />
+      <created>1797516093387</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1797516093387</updated>
+    </task>
+    <task id="LOCAL-00023" summary="revise code">
+      <option name="closed" value="true" />
+      <created>1797516519036</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1797516519036</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
