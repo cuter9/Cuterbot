@@ -31,6 +31,7 @@ class RoadCruiser(HasTraits):
     use_gpu = Unicode(default_value='gpu').tag(config=True)
     rc_display_image = Bytes(default_value=b"").tag(config=True)
 
+
     def __init__(self, init_sensor_rc=False):
         super().__init__()
 
@@ -59,6 +60,7 @@ class RoadCruiser(HasTraits):
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
         self.rc_is_loaded = True
+
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
@@ -93,6 +95,7 @@ class RoadCruiser(HasTraits):
             self.cruiser_model_pth.to(self.device)
             self.cruiser_model_pth.eval()
 
+
     def select_gpu(self, change):
         self.use_gpu = change['new']
 
@@ -101,6 +104,7 @@ class RoadCruiser(HasTraits):
     # 2. Normalize using same parameters as we did during training (our camera provides values in [0, 255] range and training loaded images in [0, 1] range so we need to scale by 255.0
     # 3. Transfer the data from CPU memory to GPU memory
     # 4. Add a batch dimension
+
 
     def preprocess_rc(self, image):
         # tv = int(torchvision.__version__.split(".")[1])  # torchvision version
@@ -163,6 +167,7 @@ class RoadCruiser(HasTraits):
         else:
             print("The model can not be loaded, start stopping!")
             self.stop_rc()
+
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time

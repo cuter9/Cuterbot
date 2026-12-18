@@ -300,8 +300,7 @@ class Avoider(traitlets.HasTraits):
         return x
 
 
-    @traitlets.observe('next_av_control')
-    def _next_av_control(self, change):
+    def no_object_control_av(self, change):
         # ** execute collision model to determine if blocked
         if self.is_blocked:
             self.robot.set_motors(self.search_speed_av, -self.search_speed_av)
