@@ -8,12 +8,13 @@ import cv2
 import numpy as np
 import torchvision
 
-from traitlets import HasTraits, Float, Unicode
+from traitlets import HasTraits, Float, Unicode, Bytes
 import traitlets
 
 from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
+
 
 class RoadCruiser(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
@@ -28,7 +29,7 @@ class RoadCruiser(HasTraits):
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
     use_gpu = Unicode(default_value='gpu').tag(config=True)
-    cap_image = traitlets.Any()
+    rc_display_image = Bytes(default_value=b"").tag(config=True)
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()
@@ -38,12 +39,15 @@ class RoadCruiser(HasTraits):
         self.preprocess = None
         self.cruiser_model_preprocess_pth = None
 
+        self.init_sensor_rc = init_sensor_rc
         if init_sensor_rc:
-            self.capturer = Camera()
             self.robot = Robot.instance()
-            self.width_display = self.capturer.width_display
-            self.height_display = self.capturer.height_display
-            self.cap_image = np.empty(shape=(self.height_display, self.width_display, 3), dtype=np.uint8).tobytes()
+            self.capturer = Camera()
+            self.cap_width = self.capturer.capture_width
+            self.cap_height = self.capturer.capture_height
+
+            self.rc_cap_image = np.empty((self.cap_height, self.cap_width, 3))
+            self.rc_display_image = np.empty(shape=(self.cap_height, self.cap_width, 3), dtype=np.uint8).tobytes()
 
         self.angle = 0.0
         self.angle_last = 0.0
@@ -65,8 +69,7 @@ class RoadCruiser(HasTraits):
         if self.cruiser_model_pth is None:
             self.rc_is_loaded = False
             print(
-                f"{pth_model_name} is not available in the current torchvision version {torchvision.__version__}; "
-                f" or check if the model is in the models repository file folder.")
+                f"{pth_model_name} is not available in the current torchvision version {torchvision.__version__}")
             return
 
         print('path of cruiser model: %s' % self.cruiser_model)
@@ -102,7 +105,6 @@ class RoadCruiser(HasTraits):
     def preprocess_rc(self, image):
         # tv = int(torchvision.__version__.split(".")[1])  # torchvision version
         image = PIL.Image.fromarray(image)
-
         # "v1" for torchvision transform v1
         if self.use_gpu == 'gpu':
             image = self.preprocess(image, is_training=False).to(self.device).half()
@@ -111,18 +113,14 @@ class RoadCruiser(HasTraits):
 
         return image[None, ...]
 
-    def execute_rc(self, change):
-        if not self.enable_rc_exec:
-            return
 
+    def rc_control(self):
         start_time = time.time()
-        # global angle, angle_last
-        image = change['new']
-        self.cap_image = bgr8_to_jpeg(cv2.resize(image,
-                                                 (self.width_display, self.height_display),
-                                                 interpolation=cv2.INTER_LINEAR))
+        xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
+        # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
+        end_time = time.time()
+        self.execution_time_rc.append(end_time - start_time)
 
-        xy = self.cruiser_model_pth(self.preprocess_rc(image)).detach().float().cpu().numpy().flatten()
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
         # y = (0.5 - xy[1]) / 2.0  # This is suitable for the image window without referring to the central line
         y = (1 - xy[1])     # range of y : 2(up) ~ 0(down). This is suitable for the y data around 0, i.e. the central line is at the middle of image
@@ -144,29 +142,34 @@ class RoadCruiser(HasTraits):
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
 
-        end_time = time.time()
-        self.execution_time_rc.append(end_time - start_time)
-        # self.fps.append(1/(end_time - start_time))
+
+    def execute_rc(self, change):
+        # global angle, angle_last
+        self.rc_cap_image = change['new']
+
+        self.rc_control()
+        self.rc_display_image = bgr8_to_jpeg(self.rc_cap_image)
+
 
     # We accomplish that with the observe function.
     def start_rc(self):
-        # self.execute({'new': self.camera.value})
         self.load_road_cruiser()
+
         if self.rc_is_loaded:
-            print("start running!")
-            self.enable_rc_exec = True
-            self.capturer.observe(self.execute_rc, names='value')
+            print("start running road cruiser!")
+            if self.init_sensor_rc:
+                self.capturer.unobserve_all()
+                self.capturer.observe(self.execute_rc, names='value')
         else:
             print("The model can not be loaded, start stopping!")
             self.stop_rc()
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
-        self.enable_rc_exec = False
-        print("start stopping!")
-        # self.camera.unobserve(self.execute, names='value')
+        print("start stopping road cruiser!")
         self.capturer.unobserve_all()
         time.sleep(1.0)
+
         self.robot.stop()
         self.capturer.stop()
 
@@ -174,4 +177,3 @@ class RoadCruiser(HasTraits):
         model_name = "road cruiser model"
         cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
         plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_str)
-        # plt.show()
