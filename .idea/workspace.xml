@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb" />
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb">
+      <change beforePath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -16,7 +18,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="v2.30.1" />
+        <entry key="$PROJECT_DIR$" value="5a45b0c82e1f4fce567046c7c8336e747eb49999" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -256,7 +258,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797557653672</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb">
+      <option name="closed" value="true" />
+      <created>1797557741115</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1797557741115</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -266,6 +276,7 @@
     <MESSAGE value="revise train_model_PC.ipynb and split_files.py" />
     <MESSAGE value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;.idea/Cuterbot.iml&#10;#&#9;.idea/deployment.xml&#10;#&#9;.idea/misc.xml&#10;#&#9;docker/build.sh&#10;#&#9;docker/build_cv.sh&#10;#&#9;jetbot/fleet_manager.py&#10;#&#9;jetbot/fleet_manager_trt.py&#10;#&#9;jetbot/object_follower.py&#10;#&#9;jetbot/road_cruiser.py&#10;#&#9;jetbot/utils/split_files.py&#10;#&#9;notebooks/object_following/live_demo.ipynb&#10;#&#9;notebooks/road_following/train_model_PC.ipynb&#10;#&#9;scripts/update_cuterbot.sh" />
     <MESSAGE value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
-    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
+    <MESSAGE value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb" />
   </component>
 </project>
