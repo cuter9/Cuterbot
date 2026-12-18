@@ -293,7 +293,6 @@ def load_model(pth_model_name="resnet18", pretrained=True):
     preprocess = None
     model_type = None
     model = None
-    weights_cls = None
 
     tv = int(torchvision.__version__.split(".")[1])  # torchvision version
     # ----- modify the last layer for classification, and the model used in notebook should be modified too.
