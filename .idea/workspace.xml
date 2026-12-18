@@ -274,7 +274,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797626108096</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb">
+      <option name="closed" value="true" />
+      <created>1797626215558</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1797626215558</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
