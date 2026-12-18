@@ -17,6 +17,3 @@ sudo chmod +x  "$HOME"/Cuterbot/scripts/fix_files.sh
 sudo "/home/cuterbot/Cuterbot/scripts/fix_files.sh"
 # shellcheck disable=SC2164
 cd "$HOME"
-
-# sudo git pull origin master
-# sudo git reset --hard master
