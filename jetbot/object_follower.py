@@ -74,6 +74,7 @@ class ObjectFollower(ObjectDetector):
     objects_is_detected = traitlets.Bool(default_value=False).tag(config=True)
     blocked_prob = traitlets.Float(default_value=0.0).tag(config=True)
 
+
     def __init__(self, init_sensor_of=False):
 
         super().__init__()
@@ -115,6 +116,7 @@ class ObjectFollower(ObjectDetector):
         # load object detection engine function in object detection module
         print('path of object detector model: %s' % self.follower_model)
         self.load_od_engine()
+
 
     def run_objects_detection(self):
         start_time = time.time()
@@ -163,6 +165,7 @@ class ObjectFollower(ObjectDetector):
             self.ob_detect_count = self.ob_detect_duration_max
             assert self.closest_object is not None, "The closest object is not found!"
 
+
     def of_control(self, no_target_control):
         if self.objects_is_detected:
             bbox = self.closest_object['bbox']
@@ -202,6 +205,7 @@ class ObjectFollower(ObjectDetector):
             bbox = self.closest_object['bbox']
             cv2.rectangle(self.of_cap_image, (int(self.cap_width * bbox[0]), int(self.cap_height * bbox[1])),
                           (int(self.cap_width * bbox[2]), int(self.cap_height * bbox[3])), (0, 255, 0), 5)
+
 
     def start_of(self):
         self.load_object_detector()
@@ -249,6 +253,7 @@ class Avoider(traitlets.HasTraits):
     search_speed_av = traitlets.Float(default_value=0.2).tag(config=True)
     forward_speed_av = traitlets.Float(default_value=0.2).tag(config=True)
 
+
     def __init__(self, model_params=None):
         self.model_params = '../model_repo/collision_avoidance/best_model.pth'
         self.collision_model = torchvision.models.alexnet(pretrained=False)
@@ -266,6 +271,7 @@ class Avoider(traitlets.HasTraits):
 
         self.enable_av_exec = True
 
+
     def detect(self, image):
         collision_output = self.collision_model(self.preprocess(image)).detach().cpu()
         self.prob_blocked = float(F.softmax(collision_output.flatten(), dim=0)[0])
@@ -276,6 +282,7 @@ class Avoider(traitlets.HasTraits):
            self.is_blocked = False
 
         self.next_av_control = not self.next_av_control
+
 
     def preprocess(self, camera_value):
         # global device
@@ -292,6 +299,7 @@ class Avoider(traitlets.HasTraits):
         x = x[None, ...]
         return x
 
+
     @traitlets.observe('next_av_control')
     def _next_av_control(self, change):
         # ** execute collision model to determine if blocked
@@ -301,6 +309,7 @@ class Avoider(traitlets.HasTraits):
             self.robot.forward(self.forward_speed_av)
         return
 
+
     def start_av(self):
         self.unobserve_all()
         self.av_capturer.unobserve_all()
@@ -308,6 +317,7 @@ class Avoider(traitlets.HasTraits):
 
         print("start running Avoider!")
         self.av_capturer.observe(self.execute_av, names='value')
+
 
     def execute_av(self, change):
         self.av_cap_image = change['new']

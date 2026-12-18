@@ -31,6 +31,7 @@ class RoadCruiserTRT(HasTraits):
     y_slider = Float(default_value=0).tag(config=True)
     rc_display_image = Bytes(default_value=b"").tag(config=True)
 
+
     def __init__(self, init_sensor_rc=False):
         super().__init__()
 
@@ -58,6 +59,7 @@ class RoadCruiserTRT(HasTraits):
 
         self.device = torch.device('cuda')
         self.execution_time_rc = []
+
 
     # ---- Creating the Pre-Processing Function
     # 1. Convert from HWC layout to CHW layout

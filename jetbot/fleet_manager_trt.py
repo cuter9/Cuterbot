@@ -11,6 +11,7 @@ import numpy as np
 from traitlets import Float, Bool, Any, observe, dlink
 import time
 
+
 def norm(vec):
     """Computes the length of the 2D vector"""
     return np.sqrt(vec[0] ** 2 + vec[1] ** 2)
@@ -65,9 +66,12 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
 
         self.execution_time_fm = []
 
+
+    # the control function when no object is detected
     def no_target_control_fm(self):
         self.rc_control()
         self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
+
 
     def execute_fm(self, change):
         self.of_cap_image = change['new']

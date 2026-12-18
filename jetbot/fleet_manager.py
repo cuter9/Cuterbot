@@ -12,6 +12,7 @@ import cv2
 import numpy as np
 import time
 
+
 def norm(vec):
     """Computes the length of the 2D vector"""
     return np.sqrt(vec[0] ** 2 + vec[1] ** 2)
@@ -68,9 +69,12 @@ class Fleeter(ObjectFollower, RoadCruiser):
 
         self.execution_time_fm = []
 
+
+    # the control function when no object is detected
     def no_target_control_fm(self):
         self.rc_control()
         self.speed_of = self.speed_rc  # set fleet mge speed to road cruising speed (self.speed)
+
 
     def execute_fm(self, change):
         self.of_cap_image = change['new']
@@ -93,6 +97,7 @@ class Fleeter(ObjectFollower, RoadCruiser):
         self.start_of()
 
         self.capturer.observe(self.execute_fm, names='value')
+
 
     def stop_fm(self):
         print("start stopping fleet management!")
