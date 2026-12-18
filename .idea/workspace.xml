@@ -4,21 +4,22 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8a0df04e-b6ea-4dfe-8bde-a2860c8cf8c1" name="Changes" comment="change pycharm env">
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="revise train_model_PC.ipynb and split_files.py">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/fix_files.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/fix_files.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/fleet_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/fleet_manager.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/fleet_manager_trt.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/fleet_manager_trt.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/object_follower.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/object_follower.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/road_cruiser_trt.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/road_cruiser_trt.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="Git.Merge.Settings">
+    <option name="BRANCH" value="v2.30" />
+  </component>
   <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="v2.20.1" />
-      </map>
-    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -27,13 +28,6 @@
     &quot;assignee&quot;: &quot;cuter9&quot;
   }
 }</component>
-  <component name="GithubProjectSettings">
-    <option name="branchProtectionPatterns">
-      <list>
-        <option value="master" />
-      </list>
-    </option>
-  </component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/cuter9/Cuterbot.git&quot;,
@@ -43,91 +37,86 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0006744640438057" />
-      <entry key="S2" value="1.2997568978062999" />
-      <entry key="S5" value="2.2990435548301846" />
-      <entry key="S10" value="3.5782294676184567" />
-      <entry key="S30" value="6.978194993369759" />
-      <entry key="S60" value="9.493581432959715" />
-      <entry key="M2" value="11.849423110684432" />
-      <entry key="M5" value="16.68872207488595" />
-      <entry key="M10" value="25.275430478067456" />
-      <entry key="M15" value="32.51222995686814" />
-      <entry key="M30" value="45.62640712254564" />
-      <entry key="H1" value="56.138896649317054" />
-      <entry key="H2" value="62.91141735909526" />
-      <entry key="H4" value="66.7738819982005" />
-      <entry key="D1" value="70.26875376930214" />
-      <entry key="W1" value="70.89485500343972" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000466852642451" />
+      <entry key="S5" value="1.0377218437761255" />
+      <entry key="S10" value="1.4539723409519145" />
+      <entry key="S30" value="3.9203921747745727" />
+      <entry key="S60" value="6.050425924732586" />
+      <entry key="M2" value="8.77802062890016" />
+      <entry key="M5" value="13.009110112568926" />
+      <entry key="M10" value="15.520267956242925" />
+      <entry key="M15" value="16.554786328684692" />
+      <entry key="M30" value="17.709542812163573" />
+      <entry key="H1" value="18.33676635791355" />
+      <entry key="H2" value="18.663744493866396" />
+      <entry key="H4" value="18.830694932214435" />
+      <entry key="D1" value="18.97161745308824" />
+      <entry key="W1" value="18.995941288785147" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.4732841911895105E-211" />
-      <entry key="S10" value="4.973212433819327E-106" />
-      <entry key="S30" value="7.922805667823836E-36" />
-      <entry key="S60" value="2.814747887080443E-18" />
-      <entry key="M2" value="1.6777210397084628E-9" />
-      <entry key="M5" value="3.089497871603812E-4" />
-      <entry key="M10" value="0.017576967518897584" />
-      <entry key="M15" value="0.06760248079492617" />
-      <entry key="M30" value="0.26000477071570477" />
-      <entry key="H1" value="0.5099066294094489" />
-      <entry key="H2" value="0.7140774673727264" />
-      <entry key="H4" value="0.8450310452123788" />
-      <entry key="D1" value="0.9723264742413371" />
-      <entry key="W1" value="0.9959989325326665" />
+      <entry key="MS500" value="1.1671240311061005E-185" />
+      <entry key="S2" value="6.522084550155968E-47" />
+      <entry key="S5" value="4.5677299891360125E-19" />
+      <entry key="S10" value="9.349726869919078E-10" />
+      <entry key="S30" value="0.0015443180554684194" />
+      <entry key="S60" value="0.05553971837641054" />
+      <entry key="M2" value="0.3332321005943424" />
+      <entry key="M5" value="0.9765622314256946" />
+      <entry key="M10" value="1.3975332797749427" />
+      <entry key="M15" value="1.5748921386935382" />
+      <entry key="M30" value="1.7747618890165102" />
+      <entry key="H1" value="1.884017650161653" />
+      <entry key="H2" value="1.9411426951077233" />
+      <entry key="H4" value="1.9703515684436628" />
+      <entry key="D1" value="1.9950277903386322" />
+      <entry key="W1" value="1.9992889262685882" />
     </decayedSelected>
     <decayedShown>
       <entry key="MS100" value="0.9138314502294005" />
-      <entry key="MS500" value="0.9828072790868808" />
-      <entry key="S2" value="1.2944944284760669" />
-      <entry key="S5" value="2.295650225152367" />
-      <entry key="S10" value="3.5702582024568197" />
-      <entry key="S30" value="6.943783905827063" />
-      <entry key="S60" value="9.450924760051407" />
-      <entry key="M2" value="11.812724080810117" />
-      <entry key="M5" value="16.667290284607923" />
-      <entry key="M10" value="25.279368457145363" />
-      <entry key="M15" value="32.56917971714754" />
-      <entry key="M30" value="45.87933706376231" />
-      <entry key="H1" value="56.64439788698394" />
-      <entry key="H2" value="63.62297494955328" />
-      <entry key="H4" value="67.61755638892132" />
-      <entry key="D1" value="71.24083891841087" />
-      <entry key="W1" value="71.89081906267825" />
+      <entry key="MS500" value="0.9821395952633915" />
+      <entry key="S2" value="0.9955512100164475" />
+      <entry key="S5" value="1.0358665797601716" />
+      <entry key="S10" value="1.4526851195173136" />
+      <entry key="S30" value="3.920543497743063" />
+      <entry key="S60" value="6.102957883335332" />
+      <entry key="M2" value="9.10446707136938" />
+      <entry key="M5" value="13.978075675637918" />
+      <entry key="M10" value="16.91239914632361" />
+      <entry key="M15" value="18.12562576460973" />
+      <entry key="M30" value="19.482023783695045" />
+      <entry key="H1" value="20.219573915394925" />
+      <entry key="H2" value="20.60426393078802" />
+      <entry key="H4" value="20.80073021459271" />
+      <entry key="D1" value="20.966591873280954" />
+      <entry key="W1" value="20.99522257456819" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 0
+  &quot;associatedIndex&quot;: 5
 }</component>
-  <component name="ProjectId" id="3NE2QAlZP9hjrkv9AG7YVSiySL4" />
+  <component name="ProjectId" id="3NbbEZz5SzqhYNie69xf7Ijhrrv" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.mappings&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.symlinks&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "v2.30",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.jupyter.py.connections.configurable.JupyterServersConfigurable"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -136,120 +125,113 @@
       </set>
     </attachedChunks>
   </component>
-  <component name="SshConsoleOptionsProvider">
-    <option name="myEncoding" value="UTF-8" />
-    <option name="myConnectionType" value="NONE" />
-    <option name="myConnectionId" value="" />
-  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="8a0df04e-b6ea-4dfe-8bde-a2860c8cf8c1" name="Changes" comment="" />
-      <created>1796797887426</created>
+      <changelist id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="" />
+      <created>1797518602522</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1796797887426</updated>
-      <workItem from="1796797888428" duration="2306000" />
-      <workItem from="1796800220558" duration="40000" />
-      <workItem from="1796800266527" duration="3012000" />
-      <workItem from="1796811889005" duration="232000" />
-      <workItem from="1796815406488" duration="2299000" />
-      <workItem from="1796906563556" duration="141000" />
+      <updated>1797518602522</updated>
+      <workItem from="1797518603730" duration="6838000" />
+      <workItem from="1797525847713" duration="584000" />
+      <workItem from="1797526452776" duration="5535000" />
+      <workItem from="1797553680191" duration="571000" />
     </task>
-    <task id="LOCAL-00001" summary="change pycharm env">
+    <task id="LOCAL-00001" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796800606110</created>
+      <created>1797519206204</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1796800606110</updated>
+      <updated>1797519206204</updated>
     </task>
-    <task id="LOCAL-00002" summary="change pycharm env">
+    <task id="LOCAL-00002" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796800932372</created>
+      <created>1797520191103</created>
       <option name="number" value="00002" />
       <option name="presentableId" value="LOCAL-00002" />
       <option name="project" value="LOCAL" />
-      <updated>1796800932372</updated>
+      <updated>1797520191103</updated>
     </task>
-    <task id="LOCAL-00003" summary="change pycharm env">
+    <task id="LOCAL-00003" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796803013707</created>
+      <created>1797523345948</created>
       <option name="number" value="00003" />
       <option name="presentableId" value="LOCAL-00003" />
       <option name="project" value="LOCAL" />
-      <updated>1796803013707</updated>
+      <updated>1797523345948</updated>
     </task>
-    <task id="LOCAL-00004" summary="change pycharm env">
+    <task id="LOCAL-00004" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796803284709</created>
+      <created>1797526525905</created>
       <option name="number" value="00004" />
       <option name="presentableId" value="LOCAL-00004" />
       <option name="project" value="LOCAL" />
-      <updated>1796803284709</updated>
+      <updated>1797526525905</updated>
     </task>
-    <task id="LOCAL-00005" summary="change pycharm env">
+    <task id="LOCAL-00005" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796804589391</created>
+      <created>1797532690189</created>
       <option name="number" value="00005" />
       <option name="presentableId" value="LOCAL-00005" />
       <option name="project" value="LOCAL" />
-      <updated>1796804589391</updated>
+      <updated>1797532690189</updated>
     </task>
-    <task id="LOCAL-00006" summary="change pycharm env">
+    <task id="LOCAL-00006" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796806373045</created>
+      <created>1797533958572</created>
       <option name="number" value="00006" />
       <option name="presentableId" value="LOCAL-00006" />
       <option name="project" value="LOCAL" />
-      <updated>1796806373045</updated>
+      <updated>1797533958572</updated>
     </task>
-    <task id="LOCAL-00007" summary="change pycharm env">
+    <task id="LOCAL-00007" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796808296637</created>
+      <created>1797554019253</created>
       <option name="number" value="00007" />
       <option name="presentableId" value="LOCAL-00007" />
       <option name="project" value="LOCAL" />
-      <updated>1796808296637</updated>
+      <updated>1797554019253</updated>
     </task>
-    <task id="LOCAL-00008" summary="change pycharm env">
+    <task id="LOCAL-00008" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796808348255</created>
+      <created>1797554047345</created>
       <option name="number" value="00008" />
       <option name="presentableId" value="LOCAL-00008" />
       <option name="project" value="LOCAL" />
-      <updated>1796808348255</updated>
+      <updated>1797554047345</updated>
     </task>
-    <task id="LOCAL-00009" summary="change pycharm env">
+    <task id="LOCAL-00009" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796809322951</created>
+      <created>1797554084879</created>
       <option name="number" value="00009" />
       <option name="presentableId" value="LOCAL-00009" />
       <option name="project" value="LOCAL" />
-      <updated>1796809322951</updated>
+      <updated>1797554084879</updated>
     </task>
-    <task id="LOCAL-00010" summary="change pycharm env">
+    <task id="LOCAL-00010" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796809787226</created>
+      <created>1797554195131</created>
       <option name="number" value="00010" />
       <option name="presentableId" value="LOCAL-00010" />
       <option name="project" value="LOCAL" />
-      <updated>1796809787226</updated>
+      <updated>1797554195131</updated>
     </task>
-    <task id="LOCAL-00011" summary="change pycharm env">
+    <task id="LOCAL-00011" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796811950399</created>
+      <created>1797554722562</created>
       <option name="number" value="00011" />
       <option name="presentableId" value="LOCAL-00011" />
       <option name="project" value="LOCAL" />
-      <updated>1796811950399</updated>
+      <updated>1797554722562</updated>
     </task>
-    <task id="LOCAL-00012" summary="change pycharm env">
+    <task id="LOCAL-00012" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
-      <created>1796817066048</created>
+      <created>1797554817827</created>
       <option name="number" value="00012" />
       <option name="presentableId" value="LOCAL-00012" />
       <option name="project" value="LOCAL" />
-      <updated>1796817066048</updated>
+      <updated>1797554817827</updated>
     </task>
     <option name="localTasksCounter" value="13" />
     <servers />
@@ -258,7 +240,18 @@
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="change pycharm env" />
-    <option name="LAST_COMMIT_MESSAGE" value="change pycharm env" />
+    <MESSAGE value="revise train_model_PC.ipynb and split_files.py" />
+    <option name="LAST_COMMIT_MESSAGE" value="revise train_model_PC.ipynb and split_files.py" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="jupyter-line">
+          <url>file://$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb</url>
+          <line>431</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
