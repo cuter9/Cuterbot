@@ -4,12 +4,12 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="revise train_model_PC.ipynb and split_files.py">
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;.idea/Cuterbot.iml&#10;#&#9;.idea/deployment.xml&#10;#&#9;.idea/misc.xml&#10;#&#9;docker/build.sh&#10;#&#9;docker/build_cv.sh&#10;#&#9;jetbot/fleet_manager.py&#10;#&#9;jetbot/fleet_manager_trt.py&#10;#&#9;jetbot/object_follower.py&#10;#&#9;jetbot/road_cruiser.py&#10;#&#9;jetbot/utils/split_files.py&#10;#&#9;notebooks/object_following/live_demo.ipynb&#10;#&#9;notebooks/road_following/train_model_PC.ipynb&#10;#&#9;scripts/update_cuterbot.sh">
+      <change beforePath="$PROJECT_DIR$/.idea/Cuterbot.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Cuterbot.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/fleet_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/fleet_manager.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/fleet_manager_trt.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/fleet_manager_trt.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/object_follower.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/object_follower.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/road_cruiser_trt.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/road_cruiser_trt.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/object_follower_0.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/utils/model_selection_demo.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/update_cuterbot.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/update_cuterbot.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,7 +17,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Merge.Settings">
-    <option name="BRANCH" value="v2.30" />
+    <option name="BRANCH" value="v2.30.1" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -38,59 +38,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000466852642451" />
-      <entry key="S5" value="1.0377218437761255" />
-      <entry key="S10" value="1.4539723409519145" />
-      <entry key="S30" value="3.9203921747745727" />
-      <entry key="S60" value="6.050425924732586" />
-      <entry key="M2" value="8.77802062890016" />
-      <entry key="M5" value="13.009110112568926" />
-      <entry key="M10" value="15.520267956242925" />
-      <entry key="M15" value="16.554786328684692" />
-      <entry key="M30" value="17.709542812163573" />
-      <entry key="H1" value="18.33676635791355" />
-      <entry key="H2" value="18.663744493866396" />
-      <entry key="H4" value="18.830694932214435" />
-      <entry key="D1" value="18.97161745308824" />
-      <entry key="W1" value="18.995941288785147" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000044729704174" />
+      <entry key="S60" value="1.006462777500845" />
+      <entry key="M2" value="1.2868885564192585" />
+      <entry key="M5" value="4.311114818553494" />
+      <entry key="M10" value="8.830014037640133" />
+      <entry key="M15" value="11.491376277610438" />
+      <entry key="M30" value="15.098139108451468" />
+      <entry key="H1" value="17.360628087316268" />
+      <entry key="H2" value="18.629394279088743" />
+      <entry key="H4" value="19.301456454651177" />
+      <entry key="D1" value="19.88169202835209" />
+      <entry key="W1" value="19.983052121727155" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.1671240311061005E-185" />
-      <entry key="S2" value="6.522084550155968E-47" />
-      <entry key="S5" value="4.5677299891360125E-19" />
-      <entry key="S10" value="9.349726869919078E-10" />
-      <entry key="S30" value="0.0015443180554684194" />
-      <entry key="S60" value="0.05553971837641054" />
-      <entry key="M2" value="0.3332321005943424" />
-      <entry key="M5" value="0.9765622314256946" />
-      <entry key="M10" value="1.3975332797749427" />
-      <entry key="M15" value="1.5748921386935382" />
-      <entry key="M30" value="1.7747618890165102" />
-      <entry key="H1" value="1.884017650161653" />
-      <entry key="H2" value="1.9411426951077233" />
-      <entry key="H4" value="1.9703515684436628" />
-      <entry key="D1" value="1.9950277903386322" />
-      <entry key="W1" value="1.9992889262685882" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="4.713940630687732E-136" />
+      <entry key="S5" value="1.007626306491317E-54" />
+      <entry key="S10" value="1.3886681058072137E-27" />
+      <entry key="S30" value="1.7619892779440903E-9" />
+      <entry key="S60" value="5.932488832878272E-5" />
+      <entry key="M2" value="0.010890892187849213" />
+      <entry key="M5" value="0.24855733003514094" />
+      <entry key="M10" value="0.7050590382561935" />
+      <entry key="M15" value="0.9980670058577145" />
+      <entry key="M30" value="1.4128450554097662" />
+      <entry key="H1" value="1.680978613272881" />
+      <entry key="H2" value="1.8335639954390375" />
+      <entry key="H4" value="1.9149746496362974" />
+      <entry key="D1" value="1.9855713630281915" />
+      <entry key="W1" value="1.99793236443382" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9138314502294005" />
-      <entry key="MS500" value="0.9821395952633915" />
-      <entry key="S2" value="0.9955512100164475" />
-      <entry key="S5" value="1.0358665797601716" />
-      <entry key="S10" value="1.4526851195173136" />
-      <entry key="S30" value="3.920543497743063" />
-      <entry key="S60" value="6.102957883335332" />
-      <entry key="M2" value="9.10446707136938" />
-      <entry key="M5" value="13.978075675637918" />
-      <entry key="M10" value="16.91239914632361" />
-      <entry key="M15" value="18.12562576460973" />
-      <entry key="M30" value="19.482023783695045" />
-      <entry key="H1" value="20.219573915394925" />
-      <entry key="H2" value="20.60426393078802" />
-      <entry key="H4" value="20.80073021459271" />
-      <entry key="D1" value="20.966591873280954" />
-      <entry key="W1" value="20.99522257456819" />
+      <entry key="MS100" value="0.0076517210748978624" />
+      <entry key="MS500" value="0.37735649213013994" />
+      <entry key="S2" value="0.7837687734420306" />
+      <entry key="S5" value="0.9071418071836509" />
+      <entry key="S10" value="0.9524399231361792" />
+      <entry key="S30" value="0.9838929263368343" />
+      <entry key="S60" value="0.9984304044435613" />
+      <entry key="M2" value="1.2935052218512335" />
+      <entry key="M5" value="4.556115666997909" />
+      <entry key="M10" value="9.531535900369686" />
+      <entry key="M15" value="12.486333658417347" />
+      <entry key="M30" value="16.50889770472345" />
+      <entry key="H1" value="19.040391671523658" />
+      <entry key="H2" value="20.462301881663418" />
+      <entry key="H4" value="21.21608986898439" />
+      <entry key="D1" value="21.867204634381267" />
+      <entry key="W1" value="21.980976045168084" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -107,7 +107,8 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "v2.30",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "D:/Course_Demos/NTUC/AI_Lecture_Demos/Cuterbot/jetbot/utils",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -117,6 +118,11 @@
     "settings.editor.selected.configurable": "com.intellij.jupyter.py.connections.configurable.JupyterServersConfigurable"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Course_Demos\NTUC\AI_Lecture_Demos\Cuterbot\jetbot\utils" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -233,7 +239,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797554817827</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="revise train_model_PC.ipynb and split_files.py">
+      <option name="closed" value="true" />
+      <created>1797555811097</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1797555811097</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -242,16 +256,5 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="revise train_model_PC.ipynb and split_files.py" />
     <option name="LAST_COMMIT_MESSAGE" value="revise train_model_PC.ipynb and split_files.py" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="jupyter-line">
-          <url>file://$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb</url>
-          <line>431</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
