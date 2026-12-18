@@ -104,8 +104,6 @@ class RoadCruiser(HasTraits):
     # 2. Normalize using same parameters as we did during training (our camera provides values in [0, 255] range and training loaded images in [0, 1] range so we need to scale by 255.0
     # 3. Transfer the data from CPU memory to GPU memory
     # 4. Add a batch dimension
-
-
     def preprocess_rc(self, image):
         # tv = int(torchvision.__version__.split(".")[1])  # torchvision version
         image = PIL.Image.fromarray(image)
