@@ -15,6 +15,7 @@ def norm(vec):
     """Computes the length of the 2D vector"""
     return np.sqrt(vec[0] ** 2 + vec[1] ** 2)
 
+
 class FleeterTRT(ObjectFollower, RoadCruiserTRT):
     # model parameters
     # inheritance of the model parameters from ObjectFollower and RoadCruiserTRT
@@ -29,6 +30,7 @@ class FleeterTRT(ObjectFollower, RoadCruiserTRT):
     target_view_fm = Float(default_value=0.6).tag(config=True)
     mean_view_fm = Float(default_value=0).tag(config=True)
     e_view_fm = Float(default_value=0).tag(config=True)
+
 
     def __init__(self, init_sensor_fm=False):
 
