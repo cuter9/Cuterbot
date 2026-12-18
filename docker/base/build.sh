@@ -10,7 +10,7 @@ sudo apt-get update
 sudo apt-get install python3-pip -y
 sudo pip3 install pip -U
 
-docker build \
+docker build --no-cache \
     --build-arg BASE_IMAGE="$JETBOT_BASE_IMAGE" \
     -t "$JETBOT_DOCKER_REMOTE"/jetbot:base-"$JETBOT_VERSION"-$L4T_VERSION \
     -f Dockerfile \
