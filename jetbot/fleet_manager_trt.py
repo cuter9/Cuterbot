@@ -2,7 +2,6 @@ from jetbot import Camera
 from jetbot import Robot
 from jetbot import bgr8_to_jpeg
 from jetbot import ObjectFollower
-from jetbot.object_follower import object_center_detection
 from jetbot import RoadCruiserTRT
 # from jetbot.utils import get_cls_dict_yolo, get_cls_dict_ssd
 import cv2
