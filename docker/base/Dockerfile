@@ -91,7 +91,6 @@ RUN apt-get install -y \
 # =======================
 # INSTALL JUPYTER RELATED
 # =======================
-
 # Install traitlets (master, to support the unlink() method)
 RUN echo -e "\n\e[48;5;172m Install traitlets \e[0m"
 #sudo python3 -m pip install git+https://github.com/ipython/traitlets@master
