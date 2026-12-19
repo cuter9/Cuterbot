@@ -81,7 +81,6 @@ RUN echo "deb https://repo.download.nvidia.com/jetson/common r32.7 main" > /etc/
     && rm /etc/apt/sources.list.d/nvidia-l4t-apt-source.list \
     && rm -rf /var/lib/apt/lists/*
 
-
 # =================
 # INSTALL GSTREAMER
 # =================
