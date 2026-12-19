@@ -1,6 +1,6 @@
 #!/bin/bash
 
-LOG_FILE="$HOME"/Cuterbot/docker/docker_build_.log
+LOG_FILE="$HOME"/Cuterbot/docker/docker_build.log
 # shellcheck disable=SC2188
 > "$LOG_FILE"
 
