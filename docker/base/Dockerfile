@@ -156,4 +156,6 @@ RUN pip3 install 'sparkfun-qwiic-i2c<1.0.0'
 #    cd ${QWIIC_I2C_DIR} && python3 setup.py bdist_wheel && cd dist && pip3 install *.whl && \
 #    cd /opt && rm -rf Qwiic_Py
 
+RUN apt-get autoremove -y
+
 
