@@ -14,16 +14,16 @@ RUN apt-add-repository 'deb https://apt.kitware.com/ubuntu/ bionic main'
 # RUN echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ bionic main' | tee /etc/apt/sources.list.d/kitware.list >/dev/null
 # RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
 # RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | apt-key add -
-RUN apt-get -y install software-properties-common wget ca-certificates gpg
-RUN apt-get update && apt-get install -y net-tools nano cmake python3-tk apt-utils
+RUN apt-get update
+RUN apt-get install -y software-properties-common wget ca-certificates gpg
+RUN apt-get install -y net-tools nano cmake python3-tk apt-utils
 
 # ==================
 # INSTALL TENSORFLOW
 # ==================
 ARG HDF5_DIR="/usr/lib/aarch64-linux-gnu/hdf5/serial/"
 ARG MAKEFLAGS=-j6
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
+RUN apt-get install -y --no-install-recommends \
 		  gfortran \
 		  build-essential \
 		  liblapack-dev \
@@ -41,7 +41,7 @@ RUN apt-get update && \
     && rm -rf /var/lib/apt/lists/*
 
 # RUN pip3 install setuptools Cython wheel
-RUN apt-get update && apt-get install -y python3-pip pkg-config
+RUN apt-get install -y python3-pip pkg-config
 RUN pip3 install pip -U   # upgrade pip for following installation of protobuf
 RUN pip3 install setuptools wheel
 RUN pip3 install matplotlib pillow sympy timm paramiko
@@ -84,8 +84,7 @@ RUN echo "deb https://repo.download.nvidia.com/jetson/common r32.7 main" > /etc/
 # =================
 # INSTALL GSTREAMER
 # =================
-RUN apt-get update && \
-    apt-get install -y \
+RUN apt-get install -y \
     libwayland-egl1 \
     gstreamer1.0-plugins-bad \
     libgstreamer-plugins-bad1.0-0 \
@@ -131,8 +130,8 @@ RUN cd && \
 # ============================
 # INSTALL MISC DEPENDENCIES
 # ============================
-RUN apt-get update && apt-get install -y supervisor unzip
-RUN apt install -y python3-smbus && pip3 install pyzmq
+RUN apt-get install -y supervisor unzip
+RUN apt-get install -y python3-smbus && pip3 install pyzmq
 
 # =================
 # INSTALL TORCH2TRT
