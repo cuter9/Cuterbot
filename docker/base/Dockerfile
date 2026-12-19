@@ -22,25 +22,24 @@ RUN apt-get update && apt-get install -y net-tools nano cmake python3-tk apt-uti
 # ==================
 ARG HDF5_DIR="/usr/lib/aarch64-linux-gnu/hdf5/serial/"
 ARG MAKEFLAGS=-j6
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-		  gfortran \
-		  build-essential \
-		  liblapack-dev \
- 	      libblas-dev \
-		  libhdf5-serial-dev \
-		  hdf5-tools \
-		  libhdf5-dev \
-		  zlib1g-dev \
-          libfreetype6-dev \
-          libpng-dev \
-          libjpeg-dev \
-		  zip \
-		  libjpeg8-dev \
-          python3-pyqt5 \
+RUN apt-get install -y --no-install-recommends \
+    gfortran \
+    build-essential \
+	liblapack-dev \
+ 	libblas-dev \
+	libhdf5-serial-dev \
+	hdf5-tools \
+	libhdf5-dev \
+	zlib1g-dev \
+    libfreetype6-dev \
+    libpng-dev \
+    libjpeg-dev \
+	zip \
+	libjpeg8-dev \
+    python3-pyqt5
 
 # RUN pip3 install setuptools Cython wheel
-RUN apt-get update && apt-get install -y python3-pip pkg-config
+RUN apt-get install -y python3-pip pkg-config
 RUN pip3 install pip -U   # upgrade pip for following installation of protobuf
 RUN pip3 install setuptools wheel
 RUN pip3 install matplotlib pillow sympy timm paramiko
@@ -76,12 +75,10 @@ RUN echo "deb https://repo.download.nvidia.com/jetson/common r32.7 main" > /etc/
     apt-get update && \
     apt-get install -y --no-install-recommends libopencv-python
 
-
 # =================
 # INSTALL GSTREAMER
 # =================
-RUN apt-get update && \
-    apt-get install -y \
+RUN apt-get install -y \
     libwayland-egl1 \
     gstreamer1.0-plugins-bad \
     libgstreamer-plugins-bad1.0-0 \
@@ -101,11 +98,11 @@ RUN cd ${REPO_DIR} && git clone -b 4.3.3 https://github.com/ipython/traitlets.gi
 
 # Install jupyter lab
 RUN echo -e "\e[48;5;172m Install Jupyter Lab \e[0m"
-RUN apt-get update && apt-get install -y curl
+RUN apt-get install -y curl
 # RUN curl -sL https://deb.nodesource.com/setup_10.x | bash -
 # RUN curl -sL https://deb.nodesource.com/setup_14.x | bash -
 RUN curl -sL https://deb.nodesource.com/setup_16.x | bash -
-RUN apt-get update && apt-get install -y nodejs libffi-dev
+RUN apt-get install -y nodejs libffi-dev
 # RUN pip3 install jupyter jupyterlab==2.2.6
 RUN pip3 install jupyter jupyterlab jupyter_packaging
 # RUN jupyter labextension install @jupyter-widgets/jupyterlab-manager
@@ -113,7 +110,7 @@ RUN pip3 install jupyter jupyterlab jupyter_packaging
 
 # Install jupyter_clickable_image_widget
 RUN echo "\e[42m Install jupyter_clickable_image_widget \e[0m"
-RUN apt-get update && cd && \
+RUN cd && \
     apt-get install -y libssl1.0-dev && \
     git clone https://github.com/jaybdub/jupyter_clickable_image_widget && \
     cd jupyter_clickable_image_widget && \
@@ -125,8 +122,7 @@ RUN apt-get update && cd && \
 # ============================
 # INSTALL MISC DEPENDENCIES
 # ============================
-RUN apt-get update && \
-    apt-get install -y supervisor unzip python3-smbus && \
+RUN apt-get install -y supervisor unzip python3-smbus && \
     pip3 install pyzmq
 
 # =================
