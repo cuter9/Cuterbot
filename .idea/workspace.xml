@@ -38,61 +38,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0018606210899295" />
-      <entry key="MS500" value="1.2844206745048496" />
-      <entry key="S2" value="1.7969277025915351" />
-      <entry key="S5" value="2.2596689331660276" />
-      <entry key="S10" value="2.720266945924762" />
-      <entry key="S30" value="3.4021550139842716" />
-      <entry key="S60" value="3.7750046167115765" />
-      <entry key="M2" value="4.813559749231997" />
-      <entry key="M5" value="9.647935760538175" />
-      <entry key="M10" value="15.18179740597801" />
-      <entry key="M15" value="18.158096129447156" />
-      <entry key="M30" value="22.005453113711862" />
-      <entry key="H1" value="24.338788518611086" />
-      <entry key="H2" value="25.62550589924906" />
-      <entry key="H4" value="26.301394428920794" />
-      <entry key="D1" value="26.881954212154724" />
-      <entry key="W1" value="26.983096399326957" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.000000000040122" />
+      <entry key="S60" value="1.0000129637719757" />
+      <entry key="M2" value="1.0089201737777043" />
+      <entry key="M5" value="1.7791071364152495" />
+      <entry key="M10" value="5.3142427833339525" />
+      <entry key="M15" value="8.848582674598772" />
+      <entry key="M30" value="15.467409646856009" />
+      <entry key="H1" value="20.7346391056051" />
+      <entry key="H2" value="24.07477972067537" />
+      <entry key="H4" value="25.95808917564502" />
+      <entry key="D1" value="27.64810085405255" />
+      <entry key="W1" value="27.94943738366034" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="4.0737808019927077E-123" />
-      <entry key="S5" value="1.5064159894419747E-49" />
-      <entry key="S10" value="5.369343279509702E-25" />
-      <entry key="S30" value="1.2836427272417522E-8" />
-      <entry key="S60" value="1.6012435044444336E-4" />
-      <entry key="M2" value="0.01789260953941618" />
-      <entry key="M5" value="0.30315913935765465" />
-      <entry key="M10" value="0.7786593975384097" />
-      <entry key="M15" value="1.066369534358784" />
-      <entry key="M30" value="1.4603889933157477" />
-      <entry key="H1" value="1.709028068821467" />
-      <entry key="H2" value="1.8487984831890163" />
-      <entry key="H4" value="1.922913644334358" />
-      <entry key="D1" value="1.9869409442259711" />
-      <entry key="W1" value="1.998129178746916" />
+      <entry key="S2" value="4.8352011769900994E-287" />
+      <entry key="S5" value="4.0523940890082166E-115" />
+      <entry key="S10" value="8.806524526044045E-58" />
+      <entry key="S30" value="1.513812047872171E-19" />
+      <entry key="S60" value="5.498842458921335E-10" />
+      <entry key="M2" value="3.315741254768182E-5" />
+      <entry key="M5" value="0.024481241874466902" />
+      <entry key="M10" value="0.22127325221600397" />
+      <entry key="M15" value="0.4609232924213586" />
+      <entry key="M30" value="0.9601277329251376" />
+      <entry key="H1" value="1.3857325780102367" />
+      <entry key="H2" value="1.664771728419045" />
+      <entry key="H4" value="1.824703642312956" />
+      <entry key="D1" value="1.9696560099354479" />
+      <entry key="W1" value="1.995636690103802" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0035375067079720527" />
-      <entry key="MS500" value="0.5629602725799829" />
-      <entry key="S2" value="1.5139828986768813" />
-      <entry key="S5" value="2.1151789882848986" />
-      <entry key="S10" value="2.6291183534331064" />
-      <entry key="S30" value="3.360876431534165" />
-      <entry key="S60" value="3.752172012299998" />
-      <entry key="M2" value="4.818843015122196" />
-      <entry key="M5" value="9.943590355709235" />
-      <entry key="M10" value="15.954817088640802" />
-      <entry key="M15" value="19.219953668252042" />
-      <entry key="M30" value="23.463073287659082" />
-      <entry key="H1" value="26.046270782773835" />
-      <entry key="H2" value="27.473486165905953" />
-      <entry key="H4" value="28.223886956782938" />
-      <entry key="D1" value="28.868823241850357" />
-      <entry key="W1" value="28.98121526142861" />
+      <entry key="MS100" value="0.8645372313078652" />
+      <entry key="MS500" value="0.9713074955416333" />
+      <entry key="S2" value="0.992748375440308" />
+      <entry key="S5" value="0.9970930153280337" />
+      <entry key="S10" value="0.9985454498058832" />
+      <entry key="S30" value="0.9995149147051959" />
+      <entry key="S60" value="0.9997703132745273" />
+      <entry key="M2" value="1.0088086709801916" />
+      <entry key="M5" value="1.8029338389670566" />
+      <entry key="M10" value="5.533889126246897" />
+      <entry key="M15" value="9.307539546847226" />
+      <entry key="M30" value="16.425708942302975" />
+      <entry key="H1" value="22.1191142542534" />
+      <entry key="H2" value="25.738812654987527" />
+      <entry key="H4" value="27.782392198554547" />
+      <entry key="D1" value="29.61768540658826" />
+      <entry key="W1" value="29.945063745920365" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -140,7 +140,7 @@
       <workItem from="1797553680191" duration="571000" />
       <workItem from="1797643660392" duration="211000" />
       <workItem from="1797644782788" duration="2047000" />
-      <workItem from="1797648585626" duration="285000" />
+      <workItem from="1797648585626" duration="1304000" />
     </task>
     <task id="LOCAL-00001" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
@@ -302,7 +302,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797646697366</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="revise train_model_PC.ipynb and split_files.py">
+      <option name="closed" value="true" />
+      <created>1797648878628</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1797648878628</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
