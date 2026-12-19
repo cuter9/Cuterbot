@@ -11,7 +11,7 @@ source ./configure.sh >> $LOG_FILE
 base_img=$(docker images --format "{{.Tag}}" | grep "^base.*") >> "$LOG_FILE"
 if [[ -z "$base_img" || "$1" == "re_base" ]]; then
   echo -e "\n\e[48;5;172m Building bsae image! \e[0m"
-  cd base && ./build.sh2 >&1 | tee -a "$LOG_FILE"
+  cd base && ./build.sh 2>&1 | tee -a "$LOG_FILE"
   cd ..
 else
   echo -e "\n\e[48;5;172m The base image will not be built! \e[0m"
