@@ -26,17 +26,17 @@ ARG MAKEFLAGS=-j6
 RUN apt-get install -y --no-install-recommends \
     gfortran \
     build-essential \
-	liblapack-dev \
- 	libblas-dev \
-	libhdf5-serial-dev \
-	hdf5-tools \
-	libhdf5-dev \
-	zlib1g-dev \
+    liblapack-dev \
+    libblas-dev \
+    libhdf5-serial-dev \
+    hdf5-tools \
+    libhdf5-dev \
+    zlib1g-dev \
     libfreetype6-dev \
     libpng-dev \
     libjpeg-dev \
-	zip \
-	libjpeg8-dev \
+    zip \
+    libjpeg8-dev \
     python3-pyqt5
 
 # RUN pip3 install setuptools Cython wheel
@@ -134,7 +134,9 @@ ENV OPT=/opt
 RUN cd ${OPT} && git clone https://github.com/NVIDIA-AI-IOT/torch2trt
 COPY ./jetbot/utils/torch_model_conversion/native_converters.py ${OPT}/torch2trt/torch2trt/converters/
 RUN cd ${OPT}/torch2trt && \
-    python3 setup.py bdist_wheel && cd dist && pip3 install *.whl
+    python3 setup.py bdist_wheel && \
+    cd dist && \
+    pip3 install *.whl
 
 # ==================================
 # INSTALL JETBOT DEPENDENCIES QWIIC
