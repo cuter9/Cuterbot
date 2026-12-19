@@ -80,6 +80,7 @@ RUN echo "deb https://repo.download.nvidia.com/jetson/common r32.7 main" > /etc/
 # =================
 # INSTALL GSTREAMER
 # =================
+RUN echo -e "\n\e[48;5;172m Install gstreamer \e[0m"
 RUN apt-get install -y \
     libwayland-egl1 \
     gstreamer1.0-plugins-bad \
