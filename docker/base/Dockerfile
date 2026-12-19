@@ -45,6 +45,7 @@ RUN pip3 install pip -U   # upgrade pip for following installation of protobuf
 RUN pip3 install setuptools wheel
 RUN pip3 install matplotlib pillow sympy timm paramiko
 
+RUN echo -e "\n\e[48;5;172m Install tensorflow \e[0m"
 # TF 1.15
 # ARG TENSORFLOW_URL=https://nvidia.box.com/shared/static/rummpy6q1km1wivomalpkwt2jy28mndf.whl
 # ARG TENSORFLOW_URL= https://developer.download.nvidia.com/compute/redist/jp/v461/tensorflow/tensorflow-1.15.5+nv22.1-cp36-cp36m-linux_aarch64.whl
@@ -70,7 +71,7 @@ RUN rm tensorflow-2.7.0+nv22.1-cp36-cp36m-linux_aarch64.whl
 # ==============
 # INSTALL OPENCV
 # ==============
-RUN echo -e "\e[48;5;172m Install opencv \e[0m"
+RUN echo -e "\n\e[48;5;172m Install opencv \e[0m"
 COPY jetson-ota-public.asc /etc/apt/trusted.gpg.d/jetson-ota-public.asc
 RUN echo "deb https://repo.download.nvidia.com/jetson/common r32.7 main" > /etc/apt/sources.list.d/nvidia-l4t-apt-source.list && \
     apt-get update && \
@@ -91,14 +92,14 @@ RUN apt-get install -y \
 # =======================
 
 # Install traitlets (master, to support the unlink() method)
-RUN echo -e "\e[48;5;172m Install traitlets \e[0m"
+RUN echo -e "\n\e[48;5;172m Install traitlets \e[0m"
 #sudo python3 -m pip install git+https://github.com/ipython/traitlets@master
 # RUN python3 -m pip install git+https://github.com/ipython/traitlets@dead2b8cdde5913572254cf6dc70b5a6065b86f8
 ENV REPO_DIR=/opt/
 RUN cd ${REPO_DIR} && git clone -b 4.3.3 https://github.com/ipython/traitlets.git && cd traitlets && pip3 install -e .
 
 # Install jupyter lab
-RUN echo -e "\e[48;5;172m Install Jupyter Lab \e[0m"
+RUN echo -e "\n\e[48;5;172m Install Jupyter Lab \e[0m"
 RUN apt-get install -y curl
 # RUN curl -sL https://deb.nodesource.com/setup_10.x | bash -
 # RUN curl -sL https://deb.nodesource.com/setup_14.x | bash -
@@ -110,7 +111,7 @@ RUN pip3 install jupyter jupyterlab jupyter_packaging
 # RUN pip3 install ipywidgets -U      # update the latest ipython widgets
 
 # Install jupyter_clickable_image_widget
-RUN echo "\e[42m Install jupyter_clickable_image_widget \e[0m"
+RUN echo "\n\e[42m Install jupyter_clickable_image_widget \e[0m"
 RUN cd && \
     apt-get install -y libssl1.0-dev && \
     git clone https://github.com/jaybdub/jupyter_clickable_image_widget && \
@@ -129,7 +130,6 @@ RUN apt-get install -y supervisor unzip python3-smbus && \
 # =================
 # INSTALL TORCH2TRT
 # =================
-
 ENV OPT=/opt
 RUN cd ${OPT} && git clone https://github.com/NVIDIA-AI-IOT/torch2trt
 COPY ./jetbot/utils/torch_model_conversion/native_converters.py ${OPT}/torch2trt/torch2trt/converters/
