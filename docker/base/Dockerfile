@@ -8,6 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # ====================
 # INSTALL COMMON TOOLS
 # ====================
+RUN apt-get install -y software-properties-common wget ca-certificates gpg
 RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | tee /etc/apt/trusted.gpg.d/kitware-archive-keyring.gpg >/dev/null
 RUN apt-add-repository 'deb https://apt.kitware.com/ubuntu/ bionic main'
 # RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null
@@ -15,7 +16,6 @@ RUN apt-add-repository 'deb https://apt.kitware.com/ubuntu/ bionic main'
 # RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
 # RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | apt-key add -
 RUN apt-get update
-RUN apt-get install -y software-properties-common wget ca-certificates gpg
 RUN apt-get install -y net-tools nano cmake python3-tk apt-utils
 
 # ==================
@@ -38,7 +38,6 @@ RUN apt-get install -y --no-install-recommends \
 		  zip \
 		  libjpeg8-dev \
           python3-pyqt5 \
-    && rm -rf /var/lib/apt/lists/*
 
 # RUN pip3 install setuptools Cython wheel
 RUN apt-get install -y python3-pip pkg-config
@@ -75,10 +74,7 @@ RUN echo -e "\e[48;5;172m Install opencv \e[0m"
 COPY jetson-ota-public.asc /etc/apt/trusted.gpg.d/jetson-ota-public.asc
 RUN echo "deb https://repo.download.nvidia.com/jetson/common r32.7 main" > /etc/apt/sources.list.d/nvidia-l4t-apt-source.list && \
     apt-get update && \
-    apt-get install -y --no-install-recommends \
-            libopencv-python \
-    && rm /etc/apt/sources.list.d/nvidia-l4t-apt-source.list \
-    && rm -rf /var/lib/apt/lists/*
+    apt-get install -y --no-install-recommends libopencv-python
 
 
 # =================
@@ -90,7 +86,6 @@ RUN apt-get install -y \
     libgstreamer-plugins-bad1.0-0 \
     gstreamer1.0-plugins-good \
     python3-gst-1.0
-
 
 # =======================
 # INSTALL JUPYTER RELATED
@@ -105,7 +100,6 @@ RUN cd ${REPO_DIR} && git clone -b 4.3.3 https://github.com/ipython/traitlets.gi
 
 # Install jupyter lab
 RUN echo -e "\e[48;5;172m Install Jupyter Lab \e[0m"
-RUN apt-get update
 RUN apt-get install -y curl
 # RUN curl -sL https://deb.nodesource.com/setup_10.x | bash -
 # RUN curl -sL https://deb.nodesource.com/setup_14.x | bash -
@@ -156,5 +150,4 @@ RUN pip3 install 'sparkfun-qwiic-i2c<1.0.0'
 #    cd ${QWIIC_I2C_DIR} && python3 setup.py bdist_wheel && cd dist && pip3 install *.whl && \
 #    cd /opt && rm -rf Qwiic_Py
 
-
-
+RUN rm /etc/apt/sources.list.d/nvidia-l4t-apt-source.list && rm -rf /var/lib/apt/lists/*
