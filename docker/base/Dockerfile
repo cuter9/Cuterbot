@@ -15,7 +15,8 @@ RUN apt-add-repository 'deb https://apt.kitware.com/ubuntu/ bionic main'
 # RUN echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ bionic main' | tee /etc/apt/sources.list.d/kitware.list >/dev/null
 # RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
 # RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | apt-key add -
-RUN apt-get update && apt-get install -y net-tools nano cmake python3-tk apt-utils
+RUN apt-get update
+RUN apt-get install -y net-tools nano cmake python3-tk apt-utils
 
 # ==================
 # INSTALL TENSORFLOW
