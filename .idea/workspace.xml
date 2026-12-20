@@ -6,7 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jetbot/apps/stats.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/apps/stats.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/display/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/display/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/apps/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/apps/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/apps/bkup_init_.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/apps/bkup_init_.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/apps/stats.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/apps/stats_ic2_0.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/motor.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/motor.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/motor_i2c_1.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/motor_ic2_0.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/robot.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/robot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/robot_ic2_1.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/robot_ic2_0.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,61 +46,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0215057500804654" />
-      <entry key="MS500" value="1.8132133149442982" />
-      <entry key="S2" value="2.865882811125614" />
-      <entry key="S5" value="3.420380206423704" />
-      <entry key="S10" value="3.697119983356092" />
-      <entry key="S30" value="4.745756572587725" />
-      <entry key="S60" value="6.774578051682421" />
-      <entry key="M2" value="9.976648962172545" />
-      <entry key="M5" value="15.165036035850656" />
-      <entry key="M10" value="18.379899862003068" />
-      <entry key="M15" value="19.73396104400364" />
-      <entry key="M30" value="21.265109493972652" />
-      <entry key="H1" value="22.105264608401985" />
-      <entry key="H2" value="22.545567139422822" />
-      <entry key="H4" value="22.770985970501194" />
-      <entry key="D1" value="22.961578624364368" />
-      <entry key="W1" value="22.994505015962744" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000000115" />
+      <entry key="S2" value="1.0003281174633194" />
+      <entry key="S5" value="1.0404098826893216" />
+      <entry key="S10" value="1.2038635688897616" />
+      <entry key="S30" value="1.785713687302966" />
+      <entry key="S60" value="2.5224392979010344" />
+      <entry key="M2" value="4.418735805397079" />
+      <entry key="M5" value="10.514653293547665" />
+      <entry key="M10" value="16.228115983431493" />
+      <entry key="M15" value="19.07399987829813" />
+      <entry key="M30" value="22.603547611776488" />
+      <entry key="H1" value="24.680067712843886" />
+      <entry key="H2" value="25.807749189871252" />
+      <entry key="H4" value="26.395558068768604" />
+      <entry key="D1" value="26.898083139520526" />
+      <entry key="W1" value="26.985411350984187" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.213357912242809E-225" />
-      <entry key="S2" value="8.401308780759084E-57" />
-      <entry key="S5" value="5.054574856263406E-23" />
-      <entry key="S10" value="9.835377388231796E-12" />
-      <entry key="S30" value="3.3837695961523806E-4" />
-      <entry key="S60" value="0.025997745660167815" />
-      <entry key="M2" value="0.22798844658615913" />
-      <entry key="M5" value="0.8390084356924361" />
-      <entry key="M10" value="1.295374550245947" />
-      <entry key="M15" value="1.4971763205110398" />
-      <entry key="M30" value="1.7304185473824962" />
-      <entry key="H1" value="1.8603321893231852" />
-      <entry key="H2" value="1.92890229025132" />
-      <entry key="H4" value="1.9641294494263515" />
-      <entry key="D1" value="1.9939763988578" />
-      <entry key="W1" value="1.999138372671937" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="3.0780546297994714E-107" />
+      <entry key="S5" value="3.3826446975813303E-43" />
+      <entry key="S10" value="8.045942118048731E-22" />
+      <entry key="S30" value="1.4689130042514737E-7" />
+      <entry key="S60" value="5.4166819572525E-4" />
+      <entry key="M2" value="0.03290877091340149" />
+      <entry key="M5" value="0.38683508493852703" />
+      <entry key="M10" value="0.8795795528221831" />
+      <entry key="M15" value="1.1566255793466325" />
+      <entry key="M30" value="1.5209365019750194" />
+      <entry key="H1" value="1.7440963029448247" />
+      <entry key="H2" value="1.8676702849822462" />
+      <entry key="H4" value="1.9327028965436976" />
+      <entry key="D1" value="1.9886232468024236" />
+      <entry key="W1" value="1.9983707732993292" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8552208597687401" />
-      <entry key="MS500" value="1.7671719397597003" />
-      <entry key="S2" value="2.8508255950586436" />
-      <entry key="S5" value="3.4136377917383722" />
-      <entry key="S10" value="3.6935671729777653" />
-      <entry key="S30" value="4.7445662043253325" />
-      <entry key="S60" value="6.798550189598232" />
-      <entry key="M2" value="10.199684474352992" />
-      <entry key="M5" value="15.997393315091195" />
-      <entry key="M10" value="19.670204890665385" />
-      <entry key="M15" value="21.227243088347876" />
-      <entry key="M30" value="22.993283326283375" />
-      <entry key="H1" value="23.964391522592184" />
-      <entry key="H2" value="24.47384490344192" />
-      <entry key="H4" value="24.73479753345961" />
-      <entry key="D1" value="24.955501247988657" />
-      <entry key="W1" value="24.99363568683641" />
+      <entry key="MS100" value="0.9460576467255959" />
+      <entry key="MS500" value="0.9889709163809429" />
+      <entry key="S2" value="0.9975584603406057" />
+      <entry key="S5" value="1.0392566649831287" />
+      <entry key="S10" value="1.2031951043471405" />
+      <entry key="S30" value="1.7853657122790347" />
+      <entry key="S60" value="2.522695733977909" />
+      <entry key="M2" value="4.450773726810729" />
+      <entry key="M5" value="10.898347037888525" />
+      <entry key="M10" value="17.104213338886982" />
+      <entry key="M15" value="20.227589766176557" />
+      <entry key="M30" value="24.122497218729457" />
+      <entry key="H1" value="26.423027005986306" />
+      <entry key="H2" value="27.674811232531056" />
+      <entry key="H4" value="28.327946389277866" />
+      <entry key="D1" value="28.886652458767912" />
+      <entry key="W1" value="28.98377438304057" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -116,8 +124,10 @@
     "WebServerToolWindowPanel.toolwindow.show.size": "false",
     "git-widget-placeholder": "v2.50",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",

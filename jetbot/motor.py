@@ -32,26 +32,14 @@
 #==================================================================================
 import atexit
 import qwiic
-import smbus
 
 from Adafruit_MotorHAT import Adafruit_MotorHAT
 import traitlets
 from traitlets.config.configurable import Configurable
 
-# Scan for devices on I2C bus
-# addresses = qwiic.scan()
 
-bus = smbus.SMBus(0)
-addresses = []
-for addr in range(0x03, 0x78):
-    try:
-        #bus.write_quick(addr)
-        bus.read_byte(addr)
-        addresses.append(addr)
-    except OSError:
-        pass
-# print(f"smbus: {bus}; addresses_smbus: {addresses}")
-bus.close()
+# Scan for devices on I2C bus
+addresses = qwiic.scan()
 
 
 class Motor(Configurable):

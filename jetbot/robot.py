@@ -35,26 +35,12 @@
 import traitlets
 from traitlets.config.configurable import SingletonConfigurable
 import qwiic
-import smbus
-
 from Adafruit_MotorHAT import Adafruit_MotorHAT
 from jetbot import Motor
 
 # Scan for devices on I2C bus
 addresses = qwiic.scan()
-# Scan for devices on I2C bus 0
 
-bus = smbus.SMBus(0)
-addresses = []
-for addr in range(0x03, 0x78):
-    try:
-        #bus.write_quick(addr)
-        bus.read_byte(addr)
-        addresses.append(addr)
-    except OSError:
-        pass
-# print(f"smbus: {bus}; addresses_smbus: {addresses}")
-bus.close()
 
 class Robot(SingletonConfigurable):
     left_motor = traitlets.Instance(Motor)
@@ -63,7 +49,7 @@ class Robot(SingletonConfigurable):
     # right_motor = Motor()
 
     # config
-    i2c_bus = traitlets.Integer(default_value=0).tag(config=True)
+    i2c_bus = traitlets.Integer(default_value=1).tag(config=True)
     left_motor_channel = traitlets.Integer(default_value=1).tag(config=True)
     # set maximum output power limit (alpha) of motor
     # left_motor_alpha = traitlets.Float(default_value=1.0).tag(config=True)
@@ -74,7 +60,6 @@ class Robot(SingletonConfigurable):
 
     # Adafruit Hardware
     if 96 in addresses:
-        print("96 Adafruit_MotorHAT is detected")
 
         def __init__(self, *args, **kwargs):
             super(Robot, self).__init__(*args, **kwargs)
@@ -108,7 +93,6 @@ class Robot(SingletonConfigurable):
 
     # SparkFun Hardware
     elif 93 in addresses:
-        print("93 SparkFun is detected")
 
         def __init__(self, *args, **kwargs):
             super(Robot, self).__init__(*args, **kwargs)
