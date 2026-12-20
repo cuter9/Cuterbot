@@ -32,14 +32,27 @@
 #==================================================================================
 import atexit
 import qwiic
+import smbus
+
 from Adafruit_MotorHAT import Adafruit_MotorHAT
 import traitlets
 from traitlets.config.configurable import Configurable
 
-
-
 # Scan for devices on I2C bus
-addresses = qwiic.scan()
+# addresses = qwiic.scan()
+
+bus = smbus.SMBus(0)
+addresses = []
+for addr in range(0x03, 0x78):
+    try:
+        #bus.write_quick(addr)
+        bus.read_byte(addr)
+        addresses.append(addr)
+    except OSError:
+        pass
+# print(f"smbus: {bus}; addresses_smbus: {addresses}")
+bus.close()
+
 
 class Motor(Configurable):
 
@@ -51,7 +64,8 @@ class Motor(Configurable):
     
     # Adafruit Hardware
     if 96 in addresses:
-        
+        print("96 Adafruit_MotorHAT is detected")
+
         def __init__(self, driver, channel, *args, **kwargs):
             super(Motor, self).__init__(*args, **kwargs)  # initializes traitlets
 
@@ -94,6 +108,7 @@ class Motor(Configurable):
 
     # SparkFun Hardware
     elif 93 in addresses:
+        print("93 SparkFun is detected")
 
         def __init__(self, driver, channel, *args, **kwargs):
             super(Motor, self).__init__(*args, **kwargs)  # initializes traitlets

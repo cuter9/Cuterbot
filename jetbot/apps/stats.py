@@ -32,6 +32,7 @@ import subprocess
 
 # For scanning I2C bus and SparkFun Hardware
 import qwiic
+import smbus
 
 # For Adafruit Hardware
 import Adafruit_SSD1306
@@ -40,15 +41,51 @@ from PIL import ImageDraw
 from PIL import ImageFont
 
 # Scan for devices on I2C bus
-addresses = qwiic.scan()
+# addresses = qwiic.scan()
+
+# Initialize Bus 0 driver once and reuse it
+# i2c_bus0 = qwiic_i2c.getI2CDriver(iBus=0)
+# i2c_bus0 = qwiic_i2c.LinuxI2C(iBus=0)
+# addresses = i2c_bus0.scan()
+# print(f"i2c bus: {i2c_bus0}; addresses: {addresses}")
+
+
+# Scan for devices on I2C bus 0
+bus = smbus.SMBus(0)
+addresses = []
+for addr in range(0x03, 0x78):
+    try:
+        bus.read_byte(addr)
+        addresses.append(addr)
+    except OSError:
+        pass
+# print(f"smbus: {bus}; addresses_smbus: {addresses}")
+bus.close()
+
+"""
+Since 61 (0x3d) is also in [3, 4, ..., 119], 
+make sure your script doesn't accidentally try to initialize disp2 (QwiicMicroOled) at address 61 after disp1 (60). 
+You can replace that loop with a clean i2cdetect parse so addresses only contains the real devices ([60, 65, 96, 112]):
+"""
+"""
+# Cleanly scan Bus 0 using i2cdetect -y -r 0
+out = subprocess.check_output(['i2cdetect', '-y', '-r', '0']).decode()
+addresses = []
+for line in out.splitlines()[1:]:
+    for token in line.split()[1:]:
+        if token != '--':
+            addresses.append(int(token, 16))
+"""
+
 
 # Initialize Display-----------------------------------------------------------
 # Try to connect to the OLED display module via I2C.
 
 # 128x32 display (default)---------------------------------------------
 if 60 in addresses:
-    disp1 = Adafruit_SSD1306.SSD1306_128_32(rst=None, i2c_bus=1,
-                                            gpio=1)  # setting gpio to 1 is hack to avoid platform detection
+    print('address 60 SSD1306_128_32 is detected')
+    disp1 = Adafruit_SSD1306.SSD1306_128_32(rst=None, i2c_bus=0, gpio=1)  # setting gpio to 1 is hack to avoid platform detection
+
     try:
         # Initialize Display
         disp1.begin()
@@ -88,7 +125,9 @@ if 60 in addresses:
         time.sleep(5)
 # 48 x 64 display------------------------------------------------------
 elif 61 in addresses:
+    print('address 61 QwiicMicroOled is detected')
     disp2 = qwiic.QwiicMicroOled()
+    # disp2 = qwiic.QwiicMicroOled(i2c_driver=i2c_bus0)
     try:
         # Initialize Display
         disp2.begin()
@@ -112,7 +151,7 @@ elif 61 in addresses:
     except OSError as err:
         print("OS error: {0}".format(err))
         time.sleep(5)
-
+print("no device is detected ")
 while True:
     # Check Eth0, Wlan0, and Wlan1 Connections---------------------------------
     a = 0  # Indexing of Connections
@@ -161,21 +200,7 @@ while True:
     DiskUsage = subprocess.check_output(cmd, shell=True)
 
     # Power Status
-    # ref. https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3276/index.html#page/Tegra%20Linux%20Driver%20Package%20Development%20Guide/power_management_nano.html#wwpID0E0BF0HA
-    # to list and check all the states provided by ina3221x in jetson nano
-    # sudo ls /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/
     IN_CURR, IN_VOLT, IN_PWR = get_power_states()
-
-    """
-    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_current0_input"
-    IN_CURR = float(subprocess.check_output(cmd, shell=True)) / 1000
-
-    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_voltage0_input"
-    IN_VOLT = float(subprocess.check_output(cmd, shell=True)) / 1000
-
-    cmd = "cat /sys/bus/i2c/drivers/ina3221x/6-0040/iio:device0/in_power0_input"
-    IN_PWR = float(subprocess.check_output(cmd, shell=True)) / 1000
-    """
 
     try:
         # 128x32 display (default)-------------------------------------------------

@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb">
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/build.sh" beforeDir="false" afterPath="$PROJECT_DIR$/docker/build.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/apps/stats.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/apps/stats.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,7 +19,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="v2.30.1" />
+        <entry key="$PROJECT_DIR$" value="v2.30" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -38,61 +38,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000000456078" />
-      <entry key="MS500" value="1.013545899429917" />
-      <entry key="S2" value="1.3411551737688074" />
-      <entry key="S5" value="1.6505261950149857" />
-      <entry key="S10" value="1.822483848317376" />
-      <entry key="S30" value="2.802995295957315" />
-      <entry key="S60" value="4.8185925366186355" />
-      <entry key="M2" value="8.010826228188375" />
-      <entry key="M5" value="13.186597231136345" />
-      <entry key="M10" value="16.393124780749737" />
-      <entry key="M15" value="17.74346394842088" />
-      <entry key="M30" value="19.27024894995489" />
-      <entry key="H1" value="20.10794078262002" />
-      <entry key="H2" value="20.54693311871279" />
-      <entry key="H4" value="20.771676099955137" />
-      <entry key="D1" value="20.961694652056504" />
-      <entry key="W1" value="20.994521616177895" />
+      <entry key="MS100" value="1.0215057500804654" />
+      <entry key="MS500" value="1.8132133149442982" />
+      <entry key="S2" value="2.865882811125614" />
+      <entry key="S5" value="3.420380206423704" />
+      <entry key="S10" value="3.697119983356092" />
+      <entry key="S30" value="4.745756572587725" />
+      <entry key="S60" value="6.774578051682421" />
+      <entry key="M2" value="9.976648962172545" />
+      <entry key="M5" value="15.165036035850656" />
+      <entry key="M10" value="18.379899862003068" />
+      <entry key="M15" value="19.73396104400364" />
+      <entry key="M30" value="21.265109493972652" />
+      <entry key="H1" value="22.105264608401985" />
+      <entry key="H2" value="22.545567139422822" />
+      <entry key="H4" value="22.770985970501194" />
+      <entry key="D1" value="22.961578624364368" />
+      <entry key="W1" value="22.994505015962744" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="8.011551622070439E-225" />
-      <entry key="S2" value="1.0556898124731595E-56" />
-      <entry key="S5" value="5.53809480570569E-23" />
-      <entry key="S10" value="1.0295060553149646E-11" />
-      <entry key="S30" value="3.435685558976763E-4" />
-      <entry key="S60" value="0.026196423541963897" />
-      <entry key="M2" value="0.22885794603186857" />
-      <entry key="M5" value="0.8402868941529352" />
-      <entry key="M10" value="1.2963611029965212" />
-      <entry key="M15" value="1.4979363869052522" />
-      <entry key="M30" value="1.7308577294898966" />
-      <entry key="H1" value="1.8605682515113628" />
-      <entry key="H2" value="1.929024667978833" />
-      <entry key="H4" value="1.964191754781953" />
-      <entry key="D1" value="1.9939869407432989" />
-      <entry key="W1" value="1.9991398825508244" />
+      <entry key="MS500" value="3.213357912242809E-225" />
+      <entry key="S2" value="8.401308780759084E-57" />
+      <entry key="S5" value="5.054574856263406E-23" />
+      <entry key="S10" value="9.835377388231796E-12" />
+      <entry key="S30" value="3.3837695961523806E-4" />
+      <entry key="S60" value="0.025997745660167815" />
+      <entry key="M2" value="0.22798844658615913" />
+      <entry key="M5" value="0.8390084356924361" />
+      <entry key="M10" value="1.295374550245947" />
+      <entry key="M15" value="1.4971763205110398" />
+      <entry key="M30" value="1.7304185473824962" />
+      <entry key="H1" value="1.8603321893231852" />
+      <entry key="H2" value="1.92890229025132" />
+      <entry key="H4" value="1.9641294494263515" />
+      <entry key="D1" value="1.9939763988578" />
+      <entry key="W1" value="1.999138372671937" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9395227496425075" />
-      <entry key="MS500" value="1.0009788033914109" />
-      <entry key="S2" value="1.3369784104830083" />
-      <entry key="S5" value="1.6484681074406806" />
-      <entry key="S10" value="1.8213430889050624" />
-      <entry key="S30" value="2.8026275011912003" />
-      <entry key="S60" value="4.843166017427678" />
-      <entry key="M2" value="8.234920857640601" />
-      <entry key="M5" value="14.020306101643044" />
-      <entry key="M10" value="17.68445411255436" />
-      <entry key="M15" value="19.237531818047373" />
-      <entry key="M30" value="20.998875260103866" />
-      <entry key="H1" value="21.967310538154386" />
-      <entry key="H2" value="22.47533668672885" />
-      <entry key="H4" value="22.735551691092265" />
-      <entry key="D1" value="22.955628106094398" />
-      <entry key="W1" value="22.993653838183416" />
+      <entry key="MS100" value="0.8552208597687401" />
+      <entry key="MS500" value="1.7671719397597003" />
+      <entry key="S2" value="2.8508255950586436" />
+      <entry key="S5" value="3.4136377917383722" />
+      <entry key="S10" value="3.6935671729777653" />
+      <entry key="S30" value="4.7445662043253325" />
+      <entry key="S60" value="6.798550189598232" />
+      <entry key="M2" value="10.199684474352992" />
+      <entry key="M5" value="15.997393315091195" />
+      <entry key="M10" value="19.670204890665385" />
+      <entry key="M15" value="21.227243088347876" />
+      <entry key="M30" value="22.993283326283375" />
+      <entry key="H1" value="23.964391522592184" />
+      <entry key="H2" value="24.47384490344192" />
+      <entry key="H4" value="24.73479753345961" />
+      <entry key="D1" value="24.955501247988657" />
+      <entry key="W1" value="24.99363568683641" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -103,27 +103,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.mappings&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.symlinks&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v2.30&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.jupyter.py.connections.configurable.JupyterServersConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.mappings": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.symlinks": "true",
+    "WebServerToolWindowPanel.toolwindow.show.date": "false",
+    "WebServerToolWindowPanel.toolwindow.show.permissions": "false",
+    "WebServerToolWindowPanel.toolwindow.show.size": "false",
+    "git-widget-placeholder": "v2.50",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.jupyter.py.connections.configurable.JupyterServersConfigurable"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -144,6 +144,7 @@
       <workItem from="1797526452776" duration="5535000" />
       <workItem from="1797553680191" duration="571000" />
       <workItem from="1797660571866" duration="1078000" />
+      <workItem from="1797736001709" duration="313000" />
     </task>
     <task id="LOCAL-00001" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
@@ -257,7 +258,31 @@
       <option name="project" value="LOCAL" />
       <updated>1797661584655</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
+      <option name="closed" value="true" />
+      <created>1797665196768</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1797665196768</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
+      <option name="closed" value="true" />
+      <created>1797665219095</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1797665219096</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
+      <option name="closed" value="true" />
+      <created>1797665252072</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1797665252072</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -266,7 +291,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="revise train_model_PC.ipynb and split_files.py" />
     <MESSAGE value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb" />
-    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb" />
+    <MESSAGE value="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
