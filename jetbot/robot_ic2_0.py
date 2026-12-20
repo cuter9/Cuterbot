@@ -41,7 +41,7 @@ from Adafruit_MotorHAT import Adafruit_MotorHAT
 from jetbot import Motor
 
 # Scan for devices on I2C bus
-addresses = qwiic.scan()
+# addresses = qwiic.scan()
 # Scan for devices on I2C bus 0
 
 bus = smbus.SMBus(0)
