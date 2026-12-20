@@ -5,8 +5,8 @@ cd /home/cuterbot/Cuterbot
 
 # sudo git pull origin v2.30
 # sudo git reset --hard origin/v2.30
-sudo git fetch origin v2.30
-sudo git reset --hard origin/v2.30
+sudo git fetch origin v2.50
+sudo git reset --hard origin/v2.50
 # shellcheck disable=SC1065
 sleep 5
 # shellcheck disable=SC1072
