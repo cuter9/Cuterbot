@@ -5,8 +5,12 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="revise subfix files name motor, robot, stats with ic2_0">
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.50'&#10;&#10;# Conflicts:&#10;#&#9;jetbot/apps/__init__.py&#10;#&#9;jetbot/apps/bkup_init_.py&#10;#&#9;jetbot/utils/model_selection.py&#10;#&#9;notebooks/road_following/live_demo_build_trt.ipynb&#10;#&#9;notebooks/road_following/train_model_PC.ipynb&#10;#&#9;scripts/update_cuterbot.sh">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/apps/stats_ic2_0.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/motor_ic2_0.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/robot_ic2_0.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -15,12 +19,12 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Merge.Settings">
-    <option name="BRANCH" value="v2.30.1" />
+    <option name="BRANCH" value="v2.50" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="v2.30.1" />
+        <entry key="$PROJECT_DIR$" value="v2.50" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -40,22 +44,22 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000040115744566" />
-      <entry key="S2" value="1.1195823417021578" />
-      <entry key="S5" value="1.7524735609016664" />
-      <entry key="S10" value="2.604150213544763" />
-      <entry key="S30" value="3.8897578548929017" />
-      <entry key="S60" value="4.390702709929116" />
-      <entry key="M2" value="4.6802698376751275" />
-      <entry key="M5" value="4.868270018774796" />
-      <entry key="M10" value="4.933499812216314" />
-      <entry key="M15" value="4.956326509448159" />
-      <entry key="M30" value="5.006375411479818" />
-      <entry key="H1" value="5.15825774026696" />
-      <entry key="H2" value="5.439692052599867" />
-      <entry key="H4" value="7.404503556019571" />
-      <entry key="D1" value="131.09601608748642" />
-      <entry key="W1" value="298.52308287051403" />
+      <entry key="MS500" value="1.0000000000394278" />
+      <entry key="S2" value="1.0025058226645804" />
+      <entry key="S5" value="1.0911949325721744" />
+      <entry key="S10" value="1.3109034064830485" />
+      <entry key="S30" value="1.880392085728906" />
+      <entry key="S60" value="2.351435442992174" />
+      <entry key="M2" value="3.195917223586236" />
+      <entry key="M5" value="4.977862838195167" />
+      <entry key="M10" value="6.192656037663509" />
+      <entry key="M15" value="6.717341438310758" />
+      <entry key="M30" value="7.340525420691997" />
+      <entry key="H1" value="7.80460336090643" />
+      <entry key="H2" value="8.250631916751576" />
+      <entry key="H4" value="10.276259241558392" />
+      <entry key="D1" value="133.72639988107494" />
+      <entry key="W1" value="301.4028245553058" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -65,35 +69,35 @@
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
-      <entry key="M2" value="2.1990376439302627E-228" />
-      <entry key="M5" value="8.647549676700437E-92" />
-      <entry key="M10" value="2.9406874806816505E-46" />
-      <entry key="M15" value="4.4238500251949E-31" />
-      <entry key="M30" value="6.860397308244746E-16" />
-      <entry key="H1" value="3.494706290949882E-8" />
-      <entry key="H2" value="3.955295214831235E-4" />
-      <entry key="H4" value="0.06440330410509716" />
-      <entry key="D1" value="8.342801059636042" />
-      <entry key="W1" value="20.606215592435035" />
+      <entry key="M2" value="2.890729728937179E-229" />
+      <entry key="M5" value="3.840634647991662E-92" />
+      <entry key="M10" value="1.9597642799699202E-46" />
+      <entry key="M15" value="3.375232586643341E-31" />
+      <entry key="M30" value="5.992401759502777E-16" />
+      <entry key="H1" value="3.266152881662623E-8" />
+      <entry key="H2" value="3.8237704935951803E-4" />
+      <entry key="H4" value="0.06332345545606115" />
+      <entry key="D1" value="8.319322569897825" />
+      <entry key="W1" value="20.59792123270426" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8526348917679567" />
-      <entry key="MS500" value="0.9686569513059435" />
-      <entry key="S2" value="1.1106655474037912" />
-      <entry key="S5" value="1.746823626917055" />
-      <entry key="S10" value="2.5998769441231584" />
-      <entry key="S30" value="3.8875804216854757" />
-      <entry key="S60" value="4.38946472055038" />
-      <entry key="M2" value="4.679607454218422" />
-      <entry key="M5" value="4.867993763007025" />
-      <entry key="M10" value="4.933359719457964" />
-      <entry key="M15" value="4.95623263069417" />
-      <entry key="M30" value="5.006327530242482" />
-      <entry key="H1" value="5.15823196323058" />
-      <entry key="H2" value="5.4400724967495755" />
-      <entry key="H4" value="7.468852809470497" />
-      <entry key="D1" value="139.43788786210754" />
-      <entry key="W1" value="319.12897485395314" />
+      <entry key="MS100" value="0.8293195458144417" />
+      <entry key="MS500" value="0.9632618940578126" />
+      <entry key="S2" value="0.993163485089586" />
+      <entry key="S5" value="1.0870279050723195" />
+      <entry key="S10" value="1.3074640590514293" />
+      <entry key="S30" value="1.8722731329818347" />
+      <entry key="S60" value="2.343076597591322" />
+      <entry key="M2" value="3.1897694665741296" />
+      <entry key="M5" value="4.974696122891606" />
+      <entry key="M10" value="6.19091997412224" />
+      <entry key="M15" value="6.716146415831045" />
+      <entry key="M30" value="7.339907391504477" />
+      <entry key="H1" value="7.804287467545795" />
+      <entry key="H2" value="8.250852875042996" />
+      <entry key="H4" value="10.339455900476425" />
+      <entry key="D1" value="142.04478347312593" />
+      <entry key="W1" value="322.0004205501785" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -104,29 +108,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.mappings&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.symlinks&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v2.50&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.mappings": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.symlinks": "true",
+    "WebServerToolWindowPanel.toolwindow.show.date": "false",
+    "WebServerToolWindowPanel.toolwindow.show.permissions": "false",
+    "WebServerToolWindowPanel.toolwindow.show.size": "false",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -370,26 +374,5 @@
     <MESSAGE value="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
     <MESSAGE value="revise subfix files name motor, robot, stats with ic2_0" />
     <option name="LAST_COMMIT_MESSAGE" value="revise subfix files name motor, robot, stats with ic2_0" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/jetbot/apps/stats_ic2_0.py</url>
-          <line>20</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/jetbot/motor_ic2_0.py</url>
-          <line>32</line>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="jupyter-line">
-          <url>file://$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb</url>
-          <line>445</line>
-          <option name="timeStamp" value="5" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
