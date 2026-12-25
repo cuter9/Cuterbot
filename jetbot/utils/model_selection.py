@@ -9,7 +9,7 @@ import re
 import warnings
 
 import torch
-from torch import Tensor
+from torch import Tensor, nn
 import torchvision
 import torchvision.models as pth_models
 # Jetpack used in Jetson nano jetpack does not support torchvision.transforms.v2
@@ -387,7 +387,9 @@ def load_model(pth_model_name="resnet18", pretrained=True):
         model_type = "MnasNet"
         model, preprocess = load_pth_model(pth_model_name, pretrained)
         if model is not None:
-            model.classifier[1] = torch.nn.Linear(model.classifier[1].in_features, 2)
+            model.classifier[1] = torch.nn.Linear(1280, 2)
+            # dropout=0.5
+            # model.classifier = nn.Sequential(nn.Dropout(p=dropout, inplace=True), nn.Linear(1280, 2))
 
     elif "vit" in pth_model_name:  #  vit_b_16,  vit_b_32, vit_l_16, vit_l_32, vit_h_14
         # need to pip install flash-attn --no-build-isolation in linux environment only
