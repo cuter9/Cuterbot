@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AirSandboxBuildReloadHold">{}</component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb">
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="revise subfix files name motor, robot, stats with ic2_0">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/build.sh" beforeDir="false" afterPath="$PROJECT_DIR$/docker/build.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,61 +39,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000000456078" />
-      <entry key="MS500" value="1.013545899429917" />
-      <entry key="S2" value="1.3411551737688074" />
-      <entry key="S5" value="1.6505261950149857" />
-      <entry key="S10" value="1.822483848317376" />
-      <entry key="S30" value="2.802995295957315" />
-      <entry key="S60" value="4.8185925366186355" />
-      <entry key="M2" value="8.010826228188375" />
-      <entry key="M5" value="13.186597231136345" />
-      <entry key="M10" value="16.393124780749737" />
-      <entry key="M15" value="17.74346394842088" />
-      <entry key="M30" value="19.27024894995489" />
-      <entry key="H1" value="20.10794078262002" />
-      <entry key="H2" value="20.54693311871279" />
-      <entry key="H4" value="20.771676099955137" />
-      <entry key="D1" value="20.961694652056504" />
-      <entry key="W1" value="20.994521616177895" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000040115744566" />
+      <entry key="S2" value="1.1195823417021578" />
+      <entry key="S5" value="1.7524735609016664" />
+      <entry key="S10" value="2.604150213544763" />
+      <entry key="S30" value="3.8897578548929017" />
+      <entry key="S60" value="4.390702709929116" />
+      <entry key="M2" value="4.6802698376751275" />
+      <entry key="M5" value="4.868270018774796" />
+      <entry key="M10" value="4.933499812216314" />
+      <entry key="M15" value="4.956326509448159" />
+      <entry key="M30" value="5.006375411479818" />
+      <entry key="H1" value="5.15825774026696" />
+      <entry key="H2" value="5.439692052599867" />
+      <entry key="H4" value="7.404503556019571" />
+      <entry key="D1" value="131.09601608748642" />
+      <entry key="W1" value="298.52308287051403" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="8.011551622070439E-225" />
-      <entry key="S2" value="1.0556898124731595E-56" />
-      <entry key="S5" value="5.53809480570569E-23" />
-      <entry key="S10" value="1.0295060553149646E-11" />
-      <entry key="S30" value="3.435685558976763E-4" />
-      <entry key="S60" value="0.026196423541963897" />
-      <entry key="M2" value="0.22885794603186857" />
-      <entry key="M5" value="0.8402868941529352" />
-      <entry key="M10" value="1.2963611029965212" />
-      <entry key="M15" value="1.4979363869052522" />
-      <entry key="M30" value="1.7308577294898966" />
-      <entry key="H1" value="1.8605682515113628" />
-      <entry key="H2" value="1.929024667978833" />
-      <entry key="H4" value="1.964191754781953" />
-      <entry key="D1" value="1.9939869407432989" />
-      <entry key="W1" value="1.9991398825508244" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="2.1990376439302627E-228" />
+      <entry key="M5" value="8.647549676700437E-92" />
+      <entry key="M10" value="2.9406874806816505E-46" />
+      <entry key="M15" value="4.4238500251949E-31" />
+      <entry key="M30" value="6.860397308244746E-16" />
+      <entry key="H1" value="3.494706290949882E-8" />
+      <entry key="H2" value="3.955295214831235E-4" />
+      <entry key="H4" value="0.06440330410509716" />
+      <entry key="D1" value="8.342801059636042" />
+      <entry key="W1" value="20.606215592435035" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9395227496425075" />
-      <entry key="MS500" value="1.0009788033914109" />
-      <entry key="S2" value="1.3369784104830083" />
-      <entry key="S5" value="1.6484681074406806" />
-      <entry key="S10" value="1.8213430889050624" />
-      <entry key="S30" value="2.8026275011912003" />
-      <entry key="S60" value="4.843166017427678" />
-      <entry key="M2" value="8.234920857640601" />
-      <entry key="M5" value="14.020306101643044" />
-      <entry key="M10" value="17.68445411255436" />
-      <entry key="M15" value="19.237531818047373" />
-      <entry key="M30" value="20.998875260103866" />
-      <entry key="H1" value="21.967310538154386" />
-      <entry key="H2" value="22.47533668672885" />
-      <entry key="H4" value="22.735551691092265" />
-      <entry key="D1" value="22.955628106094398" />
-      <entry key="W1" value="22.993653838183416" />
+      <entry key="MS100" value="0.8526348917679567" />
+      <entry key="MS500" value="0.9686569513059435" />
+      <entry key="S2" value="1.1106655474037912" />
+      <entry key="S5" value="1.746823626917055" />
+      <entry key="S10" value="2.5998769441231584" />
+      <entry key="S30" value="3.8875804216854757" />
+      <entry key="S60" value="4.38946472055038" />
+      <entry key="M2" value="4.679607454218422" />
+      <entry key="M5" value="4.867993763007025" />
+      <entry key="M10" value="4.933359719457964" />
+      <entry key="M15" value="4.95623263069417" />
+      <entry key="M30" value="5.006327530242482" />
+      <entry key="H1" value="5.15823196323058" />
+      <entry key="H2" value="5.4400724967495755" />
+      <entry key="H4" value="7.468852809470497" />
+      <entry key="D1" value="139.43788786210754" />
+      <entry key="W1" value="319.12897485395314" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -114,14 +115,16 @@
     &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
     &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
     &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v2.30&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;v2.50&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.jupyter.py.connections.configurable.JupyterServersConfigurable&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable&quot;
   }
 }</component>
   <component name="SharedIndexes">
@@ -144,6 +147,8 @@
       <workItem from="1797526452776" duration="5535000" />
       <workItem from="1797553680191" duration="571000" />
       <workItem from="1797660571866" duration="1078000" />
+      <workItem from="1797736001709" duration="313000" />
+      <workItem from="1798039921634" duration="63620000" />
     </task>
     <task id="LOCAL-00001" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
@@ -257,7 +262,103 @@
       <option name="project" value="LOCAL" />
       <updated>1797661584655</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
+      <option name="closed" value="true" />
+      <created>1797665196768</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1797665196768</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
+      <option name="closed" value="true" />
+      <created>1797665219095</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1797665219096</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
+      <option name="closed" value="true" />
+      <created>1797665252072</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1797665252072</updated>
+    </task>
+    <task id="LOCAL-00018" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1797737964145</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1797737964145</updated>
+    </task>
+    <task id="LOCAL-00019" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1797738049033</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1797738049033</updated>
+    </task>
+    <task id="LOCAL-00020" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1797743412522</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1797743412522</updated>
+    </task>
+    <task id="LOCAL-00021" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1798055321107</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1798055321107</updated>
+    </task>
+    <task id="LOCAL-00022" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1798055481039</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1798055481039</updated>
+    </task>
+    <task id="LOCAL-00023" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1798057958117</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1798057958117</updated>
+    </task>
+    <task id="LOCAL-00024" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1798083889119</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1798083889119</updated>
+    </task>
+    <task id="LOCAL-00025" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1798083912852</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1798083912852</updated>
+    </task>
+    <task id="LOCAL-00026" summary="revise subfix files name motor, robot, stats with ic2_0">
+      <option name="closed" value="true" />
+      <created>1798096995121</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1798096995121</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -266,15 +367,27 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="revise train_model_PC.ipynb and split_files.py" />
     <MESSAGE value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb" />
-    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'v2.30.1'&#10;&#10;# Conflicts:&#10;#&#9;notebooks/road_following/train_model_PC.ipynb" />
+    <MESSAGE value="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
+    <MESSAGE value="revise subfix files name motor, robot, stats with ic2_0" />
+    <option name="LAST_COMMIT_MESSAGE" value="revise subfix files name motor, robot, stats with ic2_0" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/jetbot/apps/stats_ic2_0.py</url>
+          <line>20</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/jetbot/motor_ic2_0.py</url>
+          <line>32</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="jupyter-line">
           <url>file://$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb</url>
-          <line>431</line>
-          <option name="timeStamp" value="1" />
+          <line>445</line>
+          <option name="timeStamp" value="5" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

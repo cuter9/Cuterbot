@@ -38,7 +38,7 @@ def plot_loss(loss_data, best_loss, best_epoch, no_epoch, epoch, info_train,
     # 修正 title 寫法（保持與您原本一致，但使用 ax_1 設定更安全）
     ax_1.set_title(
         f"Training convergence ({train_method} with {processor}) -- {train_model} \n "
-        f"the best test loss : {best_loss:.5f}@{best_epoch}th epoch",
+        f"The best test loss : {best_loss:.5f}@{best_epoch}th epoch; Current progress: {epoch}/{no_epoch}epoch",
         fontdict=font_title)
     ax_1.set_xlabel('epoch', fontdict=font)
     ax_1.set_ylabel('loss', fontdict=font)

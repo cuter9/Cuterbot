@@ -2,6 +2,8 @@ import os
 import paramiko
 import stat
 
+from paramiko import transport
+
 # --- CONFIGURATION ---
 REMOTE_HOST = "192.168.55.1"  # Replace with your remote machine's local IP
 REMOTE_PORT = 22  # Standard SSH/SFTP port
@@ -78,7 +80,102 @@ def download_files_from_remote(remote_host=REMOTE_HOST, remote_dir=REMOTE_DIR, r
             transport.close()
         print("Connection to Nano closed.")
 
-def save_files_to_remote(remote_host=REMOTE_HOST, remote_dir=REMOTE_DIR_REPO, local_dir=LOCAL_DIR_REPO):
+
+def setup_sftp(remote_host=REMOTE_HOST):
+    transport = None
+    sftp = None
+    try:
+        print(f"Connecting to Nano on {remote_host}...")
+        # Initialize SSH transport session
+        transport = paramiko.Transport((remote_host, REMOTE_PORT))
+        transport.connect(username=REMOTE_USER, password=REMOTE_PASSWORD)
+        # Initialize SFTP client
+        sftp = paramiko.SFTPClient.from_transport(transport)
+
+    except Exception as err:
+        print(f"Failed to connect to Nano on {remote_host}, with error: {err}")
+
+    """
+    finally:
+        # Securely close connections
+        if sftp:
+            sftp.close()
+        if transport:
+            transport.close()
+    """
+    return sftp, transport
+
+
+def close_sftp(sftp=None, transport=None):
+    if sftp:
+        sftp.close()
+        print("sftp is closed")
+
+    if transport:
+        transport.close()
+        print("transport is closed")
+
+
+def save_files_to_remote(remote_host=REMOTE_HOST, remote_dir=REMOTE_DIR_REPO, local_dir=LOCAL_DIR_REPO,
+                         files_name=None, file_mata=None):
+
+    sftp, transport = setup_sftp(remote_host)
+
+    remote_dir_rc = os.path.join(remote_dir, "road_following").replace("\\", "/")
+    remote_dir_od = os.path.join(remote_dir, "object_detection").replace("\\", "/")
+    try:
+        # Check if the directory already exists
+        sftp.stat(remote_dir)
+        print(f"Directory '{remote_dir}' already exists.")
+    except IOError:
+        # If stat() throws an IOError, the directory does not exist, so we create it
+        sftp.mkdir(remote_dir)
+        print(f"Directory '{remote_dir}' created successfully.")
+
+    try:
+        # Check if the directory already exists
+        sftp.stat(remote_dir_rc)
+        print(f"Directory '{remote_dir_rc}' already exists.")
+    except IOError:
+        # If stat() throws an IOError, the directory does not exist, so we create it
+        sftp.mkdir(remote_dir_rc)
+        print(f"Directory '{remote_dir_rc}' created successfully.")
+
+    try:
+        # Check if the directory already exists
+        sftp.stat(remote_dir_od)
+        print(f"Directory '{remote_dir_od}' already exists.")
+    except IOError:
+        # If stat() throws an IOError, the directory does not exist, so we create it
+        sftp.mkdir(remote_dir_od)
+        print(f"Directory '{remote_dir_od}' created successfully.")
+
+    if files_name:
+        for file in files_name:
+            # print(f"Uploading {file} to {remote_dir_rc}...")
+            f_name = file.split("\\")[-1]
+            remote_file_path = os.path.join(remote_dir_rc, f_name).replace("\\", "/")
+            # print(remote_file_path)
+            sftp.put(file, remote_file_path)
+            print(f"Uploaded: {file} -> {remote_file_path}")
+
+    if file_mata:
+        remote_file_mata = os.path.join(remote_dir, file_mata).replace("\\", "/")
+        local_file_mata = os.path.join(local_dir, file_mata)
+        file_stat = sftp.stat(remote_file_mata)
+        if stat.S_ISREG(file_stat.st_mode):
+            # print(f"Downloading: {remote_file_mata} -> {local_file_mata}")
+            sftp.get(remote_file_mata, local_file_mata)
+            print(f"Downloaded: {remote_file_mata} -> {local_file_mata}")
+
+    # upload_dir_recursive(sftp, local_dir, remote_dir)
+    print("🚀 Directory sync complete!")
+
+    close_sftp(sftp, transport)
+
+
+def save_files_to_remote_0(remote_host=REMOTE_HOST, remote_dir=REMOTE_DIR_REPO, local_dir=LOCAL_DIR_REPO,
+                         files_name=None, file_mata=None):
     transport = None
     sftp = None
     try:
@@ -117,7 +214,25 @@ def save_files_to_remote(remote_host=REMOTE_HOST, remote_dir=REMOTE_DIR_REPO, lo
             sftp.mkdir(remote_dir_od)
             print(f"Directory '{remote_dir_od}' created successfully.")
 
-        upload_dir_recursive(sftp, local_dir, remote_dir)
+        if files_name:
+            for file in files_name:
+                # print(f"Uploading {file} to {remote_dir_rc}...")
+                f_name = file.split("\\")[-1]
+                remote_file_path = os.path.join(remote_dir_rc, f_name).replace("\\", "/")
+                # print(remote_file_path)
+                sftp.put(file, remote_file_path)
+                print(f"Uploaded: {file} -> {remote_file_path}")
+
+        if file_mata:
+            remote_file_mata = os.path.join(remote_dir, file_mata).replace("\\", "/")
+            local_file_mata = os.path.join(local_dir, file_mata).replace("\\", "/")
+            file_stat = sftp.stat(remote_file_mata)
+            if stat.S_ISREG(file_stat.st_mode):
+                # print(f"Downloading: {remote_file_mata} -> {local_file_mata}")
+                sftp.get(remote_file_mata, local_file_mata)
+                print(f"Downloaded: {remote_file_mata} -> {local_file_mata}")
+
+        # upload_dir_recursive(sftp, local_dir, remote_dir)
         print("🚀 Directory sync complete!")
 
     except Exception as err:
@@ -129,6 +244,20 @@ def save_files_to_remote(remote_host=REMOTE_HOST, remote_dir=REMOTE_DIR_REPO, lo
             sftp.close()
         if transport:
             transport.close()
+
+def save_remote_file_mata(remote_host=REMOTE_HOST, remote_dir=REMOTE_DIR_REPO, local_dir=LOCAL_DIR_REPO, file_mata=None):
+    sftp, transport = setup_sftp(remote_host)
+
+    remote_file_mata = os.path.join(remote_dir, file_mata).replace("\\", "/")
+    local_file_mata = os.path.join(local_dir, file_mata)
+    try:
+        sftp.put(local_file_mata, remote_file_mata)
+        print(f"Uploaded: {local_file_mata} -> {remote_file_mata}")
+    except Exception as e:
+        print(f"Failed to upload {local_file_mata}: {e}")
+
+    close_sftp(sftp, transport)
+
 
 def upload_dir_recursive(sftp, local_dir, remote_dir):
     for item in os.listdir(local_dir):
