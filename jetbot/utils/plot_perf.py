@@ -18,7 +18,7 @@ font_title = {'fontweight': 'medium', 'fontsize': 18}
 class MplCanvas(FigureCanvas):
     """A custom QWidget that holds a Matplotlib Figure."""
 
-    def __init__(self, parent=None, width=25, height=9, dpi=100, subplot=None):
+    def __init__(self, parent=None, width=36, height=9, dpi=100, subplot=None):
         # Create a Figure object directly (avoid using pyplot's global state)
         self.fig = Figure(figsize=(width, height), dpi=dpi)
         if subplot is None:
@@ -34,7 +34,7 @@ class PlotPerf(QMainWindow):
         super().__init__()
         self.setWindowTitle("Performance Plot")
 
-        width = 16
+        width = 25
         height = 9
         dpi = 100
         # 1. Instantiate the Matplotlib canvas widget

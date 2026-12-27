@@ -16,7 +16,7 @@ class PlotLoss(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Training Convergence Plot")
-        width = 16
+        width = 25
         height = 9
         dpi = 100
         # 1. Instantiate the Matplotlib canvas widget
@@ -85,7 +85,7 @@ class LTPlot(QMainWindow):
         super().__init__()
         self.setWindowTitle("Learning Time Plot")
 
-        width = 16
+        width = 36
         height = 9
         dpi = 100
         # 1. Instantiate the Matplotlib canvas widget
@@ -135,7 +135,7 @@ class LTPlot(QMainWindow):
         time_used = time.strftime("%H:%M:%S", time.gmtime(ceil(overall_time)))
         fig_2.suptitle(f"Training Time Statistics ({train_method} with {processor}) -- {train_model} \n "
                        f"Overall training time : {time_used} ({overall_time:.2f} sec.)",
-                       fontsize=self.font_size+2, fontweight='normal')
+                       fontsize=self.font_size+2, fontweight='bold')
         axh[0].set_ylabel('no. of epochs', fontsize=self.font_size)
         axh[0].set_xlabel('Mean time for training an epoch, sec.', fontsize=self.font_size)
         cf = 0.9 * min_lt_epoch
