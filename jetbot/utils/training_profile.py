@@ -89,7 +89,7 @@ class LTPlot(QMainWindow):
         height = 9
         dpi = 100
         # 1. Instantiate the Matplotlib canvas widget
-        self.canvas = MplCanvas(self, width=width, height=height, dpi=dpi)
+        self.canvas = MplCanvas(self, width=width, height=height, dpi=dpi, subplot=2)
 
         # 3. Arrange widgets in a layout
         layout = QVBoxLayout()
