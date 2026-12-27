@@ -30,6 +30,7 @@ class PlotLoss(QMainWindow):
 
         self.font_size = font_size
 
+
     # plot the training convergence profile
     def plot_loss(self, loss_data, best_loss, best_epoch, no_epoch, epoch, info_train,
                   dir_training_records, train_model, train_method, processor,
@@ -73,6 +74,7 @@ class PlotLoss(QMainWindow):
         if show_training_plot:
             #plt.show(block=False)
             self.canvas.draw()
+
 
 class LTPlot(QMainWindow):
     def __init__(self, font_size=12):
