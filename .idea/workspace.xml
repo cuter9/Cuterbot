@@ -5,13 +5,10 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.50'&#10;&#10;# Conflicts:&#10;#&#9;jetbot/apps/__init__.py&#10;#&#9;jetbot/apps/bkup_init_.py&#10;#&#9;jetbot/utils/model_selection.py&#10;#&#9;notebooks/road_following/live_demo_build_trt.ipynb&#10;#&#9;notebooks/road_following/train_model_PC.ipynb&#10;#&#9;scripts/update_cuterbot.sh">
-      <change afterPath="$PROJECT_DIR$/jetbot/utils/plot_perf_0.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/jetbot/utils/training_profile_0.py" afterDir="false" />
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="revise QT plots">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/jetbot/utils/plot_perf.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/utils/plot_perf.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/jetbot/utils/training_profile.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/utils/training_profile.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/road_following/live_demo_build_trt.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/live_demo_build_trt.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -46,59 +43,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000000013" />
-      <entry key="S10" value="1.0000000959856616" />
-      <entry key="S30" value="1.0178371244154758" />
-      <entry key="S60" value="1.3764974552325633" />
-      <entry key="M2" value="2.734093226674114" />
-      <entry key="M5" value="5.359929995489732" />
-      <entry key="M10" value="7.442275341574677" />
-      <entry key="M15" value="9.860237071085589" />
-      <entry key="M30" value="20.69494173601856" />
-      <entry key="H1" value="40.73972410883966" />
-      <entry key="H2" value="62.5036230234893" />
-      <entry key="H4" value="80.47400449664967" />
-      <entry key="D1" value="170.07696550469402" />
-      <entry key="W1" value="383.609093662803" />
+      <entry key="S2" value="1.000002717101706" />
+      <entry key="S5" value="1.005938029598957" />
+      <entry key="S10" value="1.0770586114523035" />
+      <entry key="S30" value="1.4255405177716314" />
+      <entry key="S60" value="1.654089179643481" />
+      <entry key="M2" value="1.9131817393352573" />
+      <entry key="M5" value="3.4466229231590457" />
+      <entry key="M10" value="6.519769677051181" />
+      <entry key="M15" value="9.431469380848716" />
+      <entry key="M30" value="19.695403556810874" />
+      <entry key="H1" value="39.68857897432076" />
+      <entry key="H2" value="63.39205104659066" />
+      <entry key="H4" value="83.82685960168921" />
+      <entry key="D1" value="176.43973673352548" />
+      <entry key="W1" value="391.0855629092857" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.1573694900691934E-16" />
-      <entry key="MS500" value="6.496723833401784E-4" />
-      <entry key="S2" value="0.15965171989942373" />
-      <entry key="S5" value="0.4800311723577588" />
-      <entry key="S10" value="0.6928428193737443" />
-      <entry key="S30" value="0.8848674913586547" />
-      <entry key="S60" value="0.9406739559266296" />
-      <entry key="M2" value="0.9698834759653991" />
-      <entry key="M5" value="0.988155594195991" />
-      <entry key="M10" value="1.0344175009766308" />
-      <entry key="M15" value="1.2207137582162026" />
-      <entry key="M30" value="2.338394511741249" />
-      <entry key="H1" value="4.4067911605088295" />
-      <entry key="H2" value="6.507797379247273" />
-      <entry key="H4" value="8.03144759850457" />
-      <entry key="D1" value="13.673993662497669" />
-      <entry key="W1" value="28.524447231663082" />
+      <entry key="MS100" value="3.390815578975742E-172" />
+      <entry key="MS500" value="5.082306281770551E-35" />
+      <entry key="S2" value="2.6700242666635422E-9" />
+      <entry key="S5" value="3.720540902456811E-4" />
+      <entry key="S10" value="0.019288703695315587" />
+      <entry key="S30" value="0.2681849158933853" />
+      <entry key="S60" value="0.5178668554458496" />
+      <entry key="M2" value="0.7206890340070334" />
+      <entry key="M5" value="0.9412924241669396" />
+      <entry key="M10" value="1.2008142413308927" />
+      <entry key="M15" value="1.4488545011892922" />
+      <entry key="M30" value="2.4625105193580143" />
+      <entry key="H1" value="4.499930034305589" />
+      <entry key="H2" value="6.8032206583631405" />
+      <entry key="H4" value="8.585062232841713" />
+      <entry key="D1" value="14.544648405465802" />
+      <entry key="W1" value="29.485816472174722" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.0097433608806145E-5" />
-      <entry key="MS500" value="0.12477003413828745" />
-      <entry key="S2" value="0.6980003055398277" />
-      <entry key="S5" value="1.2161316331429917" />
-      <entry key="S10" value="1.5368176950361194" />
-      <entry key="S30" value="1.8433656251918367" />
-      <entry key="S60" value="2.284553020838584" />
-      <entry key="M2" value="3.683853954554656" />
-      <entry key="M5" value="6.337252966127526" />
-      <entry key="M10" value="8.469672145081526" />
-      <entry key="M15" value="11.07402625061939" />
-      <entry key="M30" value="23.023948949503964" />
-      <entry key="H1" value="45.13634616040542" />
-      <entry key="H2" value="69.00349859609133" />
-      <entry key="H4" value="88.50044406741577" />
-      <entry key="D1" value="183.74948577021254" />
-      <entry key="W1" value="412.133097444639" />
+      <entry key="MS100" value="0.8585654364377537" />
+      <entry key="MS500" value="0.9699619103417348" />
+      <entry key="S2" value="0.9924065817604533" />
+      <entry key="S5" value="1.0025197990074668" />
+      <entry key="S10" value="1.0824406505385709" />
+      <entry key="S30" value="1.6349388890313081" />
+      <entry key="S60" value="2.113835171481953" />
+      <entry key="M2" value="2.5928395667708335" />
+      <entry key="M5" value="4.366999955415253" />
+      <entry key="M10" value="7.707946163657812" />
+      <entry key="M15" value="10.870131724522201" />
+      <entry key="M30" value="22.14816464581016" />
+      <entry key="H1" value="44.17848873165901" />
+      <entry key="H2" value="70.18723572754416" />
+      <entry key="H4" value="92.40670638241052" />
+      <entry key="D1" value="190.98284474777907" />
+      <entry key="W1" value="420.5709249715488" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -160,7 +157,7 @@
       <workItem from="1797660571866" duration="1078000" />
       <workItem from="1797736001709" duration="313000" />
       <workItem from="1798039921634" duration="63620000" />
-      <workItem from="1798337949642" duration="8811000" />
+      <workItem from="1798337949642" duration="9934000" />
     </task>
     <task id="LOCAL-00001" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
@@ -378,7 +375,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798203030192</updated>
     </task>
-    <option name="localTasksCounter" value="28" />
+    <task id="LOCAL-00028" summary="revise QT plots">
+      <option name="closed" value="true" />
+      <created>1798346923372</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1798346923372</updated>
+    </task>
+    <task id="LOCAL-00029" summary="revise QT plots">
+      <option name="closed" value="true" />
+      <created>1798346946913</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1798346946913</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -390,7 +403,8 @@
     <MESSAGE value="Merge branch 'v2.30' into v2.30.1&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
     <MESSAGE value="revise subfix files name motor, robot, stats with ic2_0" />
     <MESSAGE value="Merge branch 'v2.50'&#10;&#10;# Conflicts:&#10;#&#9;jetbot/apps/__init__.py&#10;#&#9;jetbot/apps/bkup_init_.py&#10;#&#9;jetbot/utils/model_selection.py&#10;#&#9;notebooks/road_following/live_demo_build_trt.ipynb&#10;#&#9;notebooks/road_following/train_model_PC.ipynb&#10;#&#9;scripts/update_cuterbot.sh" />
-    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'v2.50'&#10;&#10;# Conflicts:&#10;#&#9;jetbot/apps/__init__.py&#10;#&#9;jetbot/apps/bkup_init_.py&#10;#&#9;jetbot/utils/model_selection.py&#10;#&#9;notebooks/road_following/live_demo_build_trt.ipynb&#10;#&#9;notebooks/road_following/train_model_PC.ipynb&#10;#&#9;scripts/update_cuterbot.sh" />
+    <MESSAGE value="revise QT plots" />
+    <option name="LAST_COMMIT_MESSAGE" value="revise QT plots" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

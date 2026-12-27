@@ -28,15 +28,15 @@ font_title = {'fontweight': 'medium', 'fontsize': 18}
 class MplCanvas(FigureCanvas):
     """A custom QWidget that holds a Matplotlib Figure."""
 
-    def __init__(self, parent=None, width=5, height=4, dpi=100, subplot=None):
+    def __init__(self, parent=None, width=25, height=9, dpi=100, subplot=None):
         # Create a Figure object directly (avoid using pyplot's global state)
-        if subplot is None:
-            subplot = [111]
         self.fig = Figure(figsize=(width, height), dpi=dpi)
         # fig_2, axh = plt.subplots(1, 2, figsize=(14, 6))
-        self.axes = []
-        for sp in subplot:
-            self.axes.append(self.fig.add_subplot(sp))
+        if subplot is None:
+            self.axes = self.fig.subplots(1, 1)
+        else:
+            self.axes = self.fig.subplots(1, subplot)
+
         super().__init__(self.fig)
 
 
@@ -47,7 +47,7 @@ class PlotPerf(QMainWindow):
         self.setWindowTitle("Performance Plot")
 
         # 1. Instantiate the Matplotlib canvas widget
-        self.canvas = MplCanvas(self, width=16, height=9, dpi=100, subplot=[111])
+        self.canvas = MplCanvas(self, width=16, height=9, dpi=100)
         self.setCentralWidget(self.canvas)
 
         # 2. Add a button to trigger plot updates

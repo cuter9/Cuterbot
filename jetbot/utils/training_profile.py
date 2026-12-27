@@ -60,12 +60,12 @@ class PlotLoss(QMainWindow):
     def plot_loss(self, loss_data, best_loss, best_epoch, no_epoch, epoch, info_train,
                   dir_training_records, train_model, train_method, processor,
                   show_training_plot=False, save_plot=False):
-        ax_1 = self.canvas.axes[0]
+        ax_1 = self.canvas.axes
         fig_1 = self.canvas.fig
         # print(f"【除錯訊息】當前呼叫 plot_loss 的 save_plot 狀態為: {save_plot}")
         # plt.cla()
         # Clear previous frame
-        self.canvas.axes[0].cla()
+        self.canvas.axes.cla()
 
         ax_1.tick_params(axis='both', labelsize=self.font_size)
         epochs = range(len(loss_data))
@@ -108,7 +108,7 @@ class LTPlot(QMainWindow):
         self.setWindowTitle("Learning Time Plot")
 
         # 1. Instantiate the Matplotlib canvas widget
-        self.canvas = MplCanvas(width=16, height=9, dpi=100, subplot=[111, 121])
+        self.canvas = MplCanvas(width=25, height=9, dpi=100, subplot=2)
 
         # 2. Add a button to trigger plot updates
         # self.update_btn = QPushButton("Update Plot Data")
