@@ -5,8 +5,12 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="revise subfix files name motor, robot, stats with ic2_0">
+    <list default="true" id="578bf649-e42a-4e0a-af5f-cc5d3275a05f" name="Changes" comment="Merge branch 'v2.50'&#10;&#10;# Conflicts:&#10;#&#9;jetbot/apps/__init__.py&#10;#&#9;jetbot/apps/bkup_init_.py&#10;#&#9;jetbot/utils/model_selection.py&#10;#&#9;notebooks/road_following/live_demo_build_trt.ipynb&#10;#&#9;notebooks/road_following/train_model_PC.ipynb&#10;#&#9;scripts/update_cuterbot.sh">
+      <change afterPath="$PROJECT_DIR$/jetbot/utils/plot_perf_0.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jetbot/utils/training_profile_0.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/utils/plot_perf.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/utils/plot_perf.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/jetbot/utils/training_profile.py" beforeDir="false" afterPath="$PROJECT_DIR$/jetbot/utils/training_profile.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/notebooks/road_following/live_demo_build_trt.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/live_demo_build_trt.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb" afterDir="false" />
     </list>
@@ -21,7 +25,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="v2.30.1" />
+        <entry key="$PROJECT_DIR$" value="v2.50" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -40,61 +44,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000013" />
-      <entry key="MS500" value="1.0010408659531969" />
-      <entry key="S2" value="1.1798886948498526" />
-      <entry key="S5" value="1.5406354408605947" />
-      <entry key="S10" value="1.9028508273620692" />
-      <entry key="S30" value="2.4702302726303467" />
-      <entry key="S60" value="2.7048917665383905" />
-      <entry key="M2" value="2.8438656497922854" />
-      <entry key="M5" value="2.935339281122789" />
-      <entry key="M10" value="2.967288735003267" />
-      <entry key="M15" value="2.9781072357564695" />
-      <entry key="M30" value="2.990962122380326" />
-      <entry key="H1" value="3.1344286901154867" />
-      <entry key="H2" value="4.207849166530115" />
-      <entry key="H4" value="6.893970984688495" />
-      <entry key="D1" value="83.29650675934349" />
-      <entry key="W1" value="290.9629709737271" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000000013" />
+      <entry key="S10" value="1.0000000959856616" />
+      <entry key="S30" value="1.0178371244154758" />
+      <entry key="S60" value="1.3764974552325633" />
+      <entry key="M2" value="2.734093226674114" />
+      <entry key="M5" value="5.359929995489732" />
+      <entry key="M10" value="7.442275341574677" />
+      <entry key="M15" value="9.860237071085589" />
+      <entry key="M30" value="20.69494173601856" />
+      <entry key="H1" value="40.73972410883966" />
+      <entry key="H2" value="62.5036230234893" />
+      <entry key="H4" value="80.47400449664967" />
+      <entry key="D1" value="170.07696550469402" />
+      <entry key="W1" value="383.609093662803" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="4.80430755540683E-174" />
-      <entry key="M10" value="2.1918848794115073E-87" />
-      <entry key="M15" value="1.688027978843445E-58" />
-      <entry key="M30" value="1.340105194341098E-29" />
-      <entry key="H1" value="4.884335562753107E-15" />
-      <entry key="H2" value="1.4786871865084224E-7" />
-      <entry key="H4" value="0.0012452508634108728" />
-      <entry key="D1" value="4.322184863648988" />
-      <entry key="W1" value="18.75845293434166" />
+      <entry key="MS100" value="1.1573694900691934E-16" />
+      <entry key="MS500" value="6.496723833401784E-4" />
+      <entry key="S2" value="0.15965171989942373" />
+      <entry key="S5" value="0.4800311723577588" />
+      <entry key="S10" value="0.6928428193737443" />
+      <entry key="S30" value="0.8848674913586547" />
+      <entry key="S60" value="0.9406739559266296" />
+      <entry key="M2" value="0.9698834759653991" />
+      <entry key="M5" value="0.988155594195991" />
+      <entry key="M10" value="1.0344175009766308" />
+      <entry key="M15" value="1.2207137582162026" />
+      <entry key="M30" value="2.338394511741249" />
+      <entry key="H1" value="4.4067911605088295" />
+      <entry key="H2" value="6.507797379247273" />
+      <entry key="H4" value="8.03144759850457" />
+      <entry key="D1" value="13.673993662497669" />
+      <entry key="W1" value="28.524447231663082" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7422617853145256" />
-      <entry key="MS500" value="0.9431159930990467" />
-      <entry key="S2" value="1.1626192967529385" />
-      <entry key="S5" value="1.5316663737542693" />
-      <entry key="S10" value="1.8972813675730886" />
-      <entry key="S30" value="2.4677856508319294" />
-      <entry key="S60" value="2.7035460192818945" />
-      <entry key="M2" value="2.843156076400841" />
-      <entry key="M5" value="2.9350457697203147" />
-      <entry key="M10" value="2.967140286803109" />
-      <entry key="M15" value="2.978007888099632" />
-      <entry key="M30" value="2.990912223764759" />
-      <entry key="H1" value="3.1344025638215753" />
-      <entry key="H2" value="4.207831772539571" />
-      <entry key="H4" value="6.895200659091291" />
-      <entry key="D1" value="87.61820373709877" />
-      <entry key="W1" value="309.72112811174037" />
+      <entry key="MS100" value="3.0097433608806145E-5" />
+      <entry key="MS500" value="0.12477003413828745" />
+      <entry key="S2" value="0.6980003055398277" />
+      <entry key="S5" value="1.2161316331429917" />
+      <entry key="S10" value="1.5368176950361194" />
+      <entry key="S30" value="1.8433656251918367" />
+      <entry key="S60" value="2.284553020838584" />
+      <entry key="M2" value="3.683853954554656" />
+      <entry key="M5" value="6.337252966127526" />
+      <entry key="M10" value="8.469672145081526" />
+      <entry key="M15" value="11.07402625061939" />
+      <entry key="M30" value="23.023948949503964" />
+      <entry key="H1" value="45.13634616040542" />
+      <entry key="H2" value="69.00349859609133" />
+      <entry key="H4" value="88.50044406741577" />
+      <entry key="D1" value="183.74948577021254" />
+      <entry key="W1" value="412.133097444639" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -105,29 +109,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.mappings&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.symlinks&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v2.50&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.mappings": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.symlinks": "true",
+    "WebServerToolWindowPanel.toolwindow.show.date": "false",
+    "WebServerToolWindowPanel.toolwindow.show.permissions": "false",
+    "WebServerToolWindowPanel.toolwindow.show.size": "false",
+    "git-widget-placeholder": "v2.50.1",
+    "last_opened_file_path": "D:/Course_Demos/NTUC/AI_Lecture_Demos/Cuterbot/jetbot/utils",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Course_Demos\NTUC\AI_Lecture_Demos\Cuterbot\jetbot\utils" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -150,6 +160,7 @@
       <workItem from="1797660571866" duration="1078000" />
       <workItem from="1797736001709" duration="313000" />
       <workItem from="1798039921634" duration="63620000" />
+      <workItem from="1798337949642" duration="8811000" />
     </task>
     <task id="LOCAL-00001" summary="revise train_model_PC.ipynb and split_files.py">
       <option name="closed" value="true" />
@@ -396,7 +407,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="jupyter-line">
           <url>file://$PROJECT_DIR$/notebooks/road_following/train_model_PC.ipynb</url>
-          <line>445</line>
+          <line>466</line>
           <option name="timeStamp" value="5" />
         </line-breakpoint>
       </breakpoints>
