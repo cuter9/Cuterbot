@@ -13,7 +13,7 @@ from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
 from .plot_perf import MplCanvas
 
 class PlotLoss(QMainWindow):
-    def __init__(self, font_size=12):
+    def __init__(self):
         super().__init__()
         self.setWindowTitle("Training Convergence Plot")
         width = 16
@@ -81,7 +81,7 @@ class PlotLoss(QMainWindow):
 
 
 class LTPlot(QMainWindow):
-    def __init__(self, font_size=12):
+    def __init__(self):
         super().__init__()
         self.setWindowTitle("Learning Time Plot")
 
