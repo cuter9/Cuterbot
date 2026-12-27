@@ -34,8 +34,12 @@ class PlotPerf(QMainWindow):
         super().__init__()
         self.setWindowTitle("Performance Plot")
 
+        width = 16
+        height = 9
+        dpi = 100
         # 1. Instantiate the Matplotlib canvas widget
-        self.canvas = MplCanvas(self, width=16, height=9, dpi=100)
+        self.canvas = MplCanvas(self, width=width, height=height, dpi=dpi)
+
         self.setCentralWidget(self.canvas)
 
         # 3. Arrange widgets in a layout
@@ -45,6 +49,11 @@ class PlotPerf(QMainWindow):
         container = QWidget()
         container.setLayout(layout)
         self.setCentralWidget(container)
+
+        # %height of font_size in canvas  = font_size/height * dpi
+        ratio_font = 0.02    # percent
+        self.font_size = int(height * ratio_font * 72)
+        # self.font_size = font_size
 
 
     def plot_exec_time(self, execution_time, model_name, model_str):
@@ -76,14 +85,16 @@ class PlotPerf(QMainWindow):
             sbin = (max_execute_time * 1.2 - min_execute_time * 0.8) / nbin
             ax.hist(execute_time, bins=(np.arange(min_execute_time * 0.8, max_execute_time * 1.2, sbin)).tolist())
             # ax.hist(execute_time, bins=(0.003 * np.array(list(range(151)))).tolist())
-            ax.set_xlabel('processing time, sec.', fontdict=font)
-            ax.set_ylabel('No. of processes', fontdict=font)
-            ax.set_title('Histogram of processing time of  ' + model_name + "\n" + model_str, fontdict=font_title)
+            ax.set_xlabel('processing time, sec.', fontsize=self.font_size)
+            ax.set_ylabel('No. of processes', fontsize=self.font_size)
+            ax.set_title('Histogram of processing time of  ' + model_name + "\n" + model_str,
+                         fontsize=self.font_size, fontweight='normal')
             props = dict(boxstyle='round', facecolor='wheat')
             text_str = " mean execution time : %.4f sec. (%.1f FPS)\n max execution time : %.4f sec. (%.1f FPS)\n min execution time : %.4f sec. (%.1f FPS)" \
                        % (float(mean_execute_time), float(mean_fps), float(max_execute_time), float(min_fps),
                           float(min_execute_time), float(max_fps))
-            ax.text(0.55, 0.85, text_str, transform=ax.transAxes, fontsize=12, verticalalignment='top', bbox=props)
+            ax.text(0.55, 0.85, text_str, transform=ax.transAxes, fontsize=max(8, self.font_size - 2),
+                    verticalalignment='top', bbox=props)
 
 
             self.canvas.draw()

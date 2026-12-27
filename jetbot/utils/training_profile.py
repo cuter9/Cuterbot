@@ -16,9 +16,11 @@ class PlotLoss(QMainWindow):
     def __init__(self, font_size=12):
         super().__init__()
         self.setWindowTitle("Training Convergence Plot")
-
+        width = 16
+        height = 9
+        dpi = 100
         # 1. Instantiate the Matplotlib canvas widget
-        self.canvas = MplCanvas(self, width=16, height=9, dpi=100)
+        self.canvas = MplCanvas(self, width=width, height=height, dpi=dpi)
 
         # 3. Arrange widgets in a layout
         layout = QVBoxLayout()
@@ -27,8 +29,10 @@ class PlotLoss(QMainWindow):
         container = QWidget()
         container.setLayout(layout)
         self.setCentralWidget(container)
-
-        self.font_size = font_size
+        # %height of font_size in canvas  = font_size/height * dpi
+        ratio_font = 0.02    # percent
+        self.font_size = int(height * ratio_font * 72)
+        # self.font_size = font_size
 
 
     # plot the training convergence profile
@@ -81,8 +85,11 @@ class LTPlot(QMainWindow):
         super().__init__()
         self.setWindowTitle("Learning Time Plot")
 
+        width = 16
+        height = 9
+        dpi = 100
         # 1. Instantiate the Matplotlib canvas widget
-        self.canvas = MplCanvas(width=25, height=9, dpi=100, subplot=2)
+        self.canvas = MplCanvas(self, width=width, height=height, dpi=dpi)
 
         # 3. Arrange widgets in a layout
         layout = QVBoxLayout()
@@ -92,7 +99,10 @@ class LTPlot(QMainWindow):
         container.setLayout(layout)
         self.setCentralWidget(container)
 
-        self.font_size = font_size
+        # %height of font_size in canvas  = font_size/height * dpi
+        ratio_font = 0.02    # percent
+        self.font_size = int(height * ratio_font * 72)
+        # self.font_size = font_size
 
         # plot the statistical histogram of learning time in terms of epoch and sample
     def lt_plot(self, lt_epoch, lt_sample, overall_time, info_train, dir_training_records, train_model, train_method, processor, save_plot=False):
