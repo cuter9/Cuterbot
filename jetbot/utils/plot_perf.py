@@ -6,21 +6,11 @@ import matplotlib
 # import matplotlib.pyplot as plt
 
 import sys
-# import numpy as np
-from PyQt6.QtWidgets import (
-    QApplication,
-    QMainWindow,
-    QVBoxLayout,
-    QWidget,
-    QPushButton,
-)
-
 # For PyQt5, replace the PyQt6 import above with:
-# from PyQt5.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, QPushButton
+from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
 
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-
 
 font = {'fontweight': 'normal', 'fontsize': 12}
 font_title = {'fontweight': 'medium', 'fontsize': 18}
@@ -31,12 +21,10 @@ class MplCanvas(FigureCanvas):
     def __init__(self, parent=None, width=25, height=9, dpi=100, subplot=None):
         # Create a Figure object directly (avoid using pyplot's global state)
         self.fig = Figure(figsize=(width, height), dpi=dpi)
-        # fig_2, axh = plt.subplots(1, 2, figsize=(14, 6))
         if subplot is None:
             self.axes = self.fig.subplots(1, 1)
         else:
             self.axes = self.fig.subplots(1, subplot)
-
         super().__init__(self.fig)
 
 
@@ -50,40 +38,13 @@ class PlotPerf(QMainWindow):
         self.canvas = MplCanvas(self, width=16, height=9, dpi=100)
         self.setCentralWidget(self.canvas)
 
-        # 2. Add a button to trigger plot updates
-        # self.update_btn = QPushButton("Update Plot Data")
-        # self.update_btn.clicked.connect(self.update_plot)
-
         # 3. Arrange widgets in a layout
         layout = QVBoxLayout()
         layout.addWidget(self.canvas)
-        # layout.addWidget(self.update_btn)
 
         container = QWidget()
         container.setLayout(layout)
         self.setCentralWidget(container)
-
-        # Initial plot
-        # self.x = np.linspace(0, 10, 100)
-        # self.phase = 0
-        # self.update_plot()
-
-    def update_plot(self, x, y):
-        """Clears the axes, plots new data, and refreshes the canvas."""
-        # self.phase += 0.5
-        # y = np.sin(self.x + self.phase)
-
-        # Clear previous frame
-        self.canvas.axes.cla()
-
-        # Plot new data
-        # self.canvas.axes.plot(self.x, y, color="tab:blue", linewidth=2)
-        # self.canvas.axes.set_title(f"Sine Wave (Phase: {self.phase:.1f})")
-        # self.canvas.axes.set_ylim(-1.2, 1.2)
-        self.canvas.axes.grid(True)
-
-        # Redraw the widget
-        self.canvas.draw()
 
 
     def plot_exec_time(self, execution_time, model_name, model_str):
@@ -111,9 +72,6 @@ class PlotPerf(QMainWindow):
                 "The execution time statistics of %s  ----- \n     Mean execution time of : %.4f sec.\n     Max execution time : %.4f sec.\n     Min execution time of : %.4f sec. " \
                 % (model_name, float(mean_execute_time), float(max_execute_time), float(min_execute_time)))
 
-            # plt.close('all')
-            # fig, ax = plt.subplots(figsize=(12, 6))
-
             nbin = 150
             sbin = (max_execute_time * 1.2 - min_execute_time * 0.8) / nbin
             ax.hist(execute_time, bins=(np.arange(min_execute_time * 0.8, max_execute_time * 1.2, sbin)).tolist())
@@ -129,6 +87,5 @@ class PlotPerf(QMainWindow):
 
 
             self.canvas.draw()
-            # fig.canvas.draw()
-            # fig.canvas.flush_events()
-            # plt.show()
+            self.canvas.flush_events()
+

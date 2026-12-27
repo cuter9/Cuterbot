@@ -8,25 +8,9 @@ import numpy as np
 import os
 import matplotlib
 
-from PyQt6.QtWidgets import (
-    QApplication,
-    QMainWindow,
-    QVBoxLayout,
-    QWidget,
-    QPushButton,
-)
+from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
+
 from .plot_perf import MplCanvas
-# matplotlib.use("TkAgg")
-# matplotlib.use("Qt5Agg")
-# import matplotlib.pyplot as plt
-
-# dir_training_records = os.path.join(dir_depo, 'training records', TRAIN_MODEL)
-# os.makedirs(dir_training_records, exist_ok=True)
-# plt.close('all')
-# fig_1, ax_1 = plt.subplots(figsize=(14, 6))
-
-# font = {'fontweight': 'normal', 'fontsize': 2}
-# font_title = {'fontweight': 'normal', 'fontsize': 4}
 
 class PlotLoss(QMainWindow):
     def __init__(self, font_size=12):
@@ -36,25 +20,15 @@ class PlotLoss(QMainWindow):
         # 1. Instantiate the Matplotlib canvas widget
         self.canvas = MplCanvas(self, width=16, height=9, dpi=100)
 
-        # 2. Add a button to trigger plot updates
-        # self.update_btn = QPushButton("Update Plot Data")
-        # self.update_btn.clicked.connect(self.update_plot)
-
         # 3. Arrange widgets in a layout
         layout = QVBoxLayout()
         layout.addWidget(self.canvas)
-        # layout.addWidget(self.update_btn)
 
         container = QWidget()
         container.setLayout(layout)
         self.setCentralWidget(container)
 
         self.font_size = font_size
-        # Initial plot
-        # self.x = np.linspace(0, 10, 100)
-        # self.phase = 0
-        # self.update_plot()
-
 
     # plot the training convergence profile
     def plot_loss(self, loss_data, best_loss, best_epoch, no_epoch, epoch, info_train,
@@ -62,9 +36,7 @@ class PlotLoss(QMainWindow):
                   show_training_plot=False, save_plot=False):
         ax_1 = self.canvas.axes
         fig_1 = self.canvas.fig
-        # print(f"【除錯訊息】當前呼叫 plot_loss 的 save_plot 狀態為: {save_plot}")
-        # plt.cla()
-        # Clear previous frame
+
         self.canvas.axes.cla()
 
         ax_1.tick_params(axis='both', labelsize=self.font_size)
@@ -110,25 +82,15 @@ class LTPlot(QMainWindow):
         # 1. Instantiate the Matplotlib canvas widget
         self.canvas = MplCanvas(width=25, height=9, dpi=100, subplot=2)
 
-        # 2. Add a button to trigger plot updates
-        # self.update_btn = QPushButton("Update Plot Data")
-        # self.update_btn.clicked.connect(self.update_plot)
-
         # 3. Arrange widgets in a layout
         layout = QVBoxLayout()
         layout.addWidget(self.canvas)
-        # layout.addWidget(self.update_btn)
 
         container = QWidget()
         container.setLayout(layout)
         self.setCentralWidget(container)
 
         self.font_size = font_size
-
-        # Initial plot
-        # self.x = np.linspace(0, 10, 100)
-        # self.phase = 0
-        # self.update_plot()
 
         # plot the statistical histogram of learning time in terms of epoch and sample
     def lt_plot(self, lt_epoch, lt_sample, overall_time, info_train, dir_training_records, train_model, train_method, processor, save_plot=False):
