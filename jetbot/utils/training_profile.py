@@ -135,7 +135,7 @@ class LTPlot(QMainWindow):
         time_used = time.strftime("%H:%M:%S", time.gmtime(ceil(overall_time)))
         fig_2.suptitle(f"Training Time Statistics ({train_method} with {processor}) -- {train_model} \n "
                        f"Overall training time : {time_used} ({overall_time:.2f} sec.)",
-                       fontsize=self.font_size, fontweight='normal')
+                       fontsize=self.font_size+2, fontweight='normal')
         axh[0].set_ylabel('no. of epochs', fontsize=self.font_size)
         axh[0].set_xlabel('Mean time for training an epoch, sec.', fontsize=self.font_size)
         cf = 0.9 * min_lt_epoch
