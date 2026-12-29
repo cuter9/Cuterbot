@@ -150,8 +150,8 @@ class RoadCruiser(HasTraits):
         # the speed limit is set by alpha value of Motor Class in robot.py to 0.8
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
-        # end_time = time.time()
-        self.execution_time_rc["controller"].append(time.time() - start_time)
+        end_time = time.time()
+        self.execution_time_rc["controller"].append(end_time - start_time)
 
 
     def execute_rc(self, change):
@@ -188,7 +188,9 @@ class RoadCruiser(HasTraits):
         model_name = "road cruiser model"
         cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
         # plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_str)
-        plot_exec_time(self.execution_time_rc["model"][1:] + self.execution_time_rc["controller"][1:], model_name,
+        overall_exec_time = (np.asarray(self.execution_time_rc["model"][1:]) +
+                             np.asarray(self.execution_time_rc["controller"][1:])).tolist()
+        plot_exec_time(overall_exec_time, model_name,
                        "Overall System")
         plot_exec_time(self.execution_time_rc["model"][1:], model_name,
                        cruiser_model_str)
