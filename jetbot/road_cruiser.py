@@ -194,6 +194,6 @@ class RoadCruiser(HasTraits):
                        cruiser_model_str)
         plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
                        "Controller")
-        # plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
-        # plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
-        self.pwr_record.stop()
+        plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
+        plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
+        # self.pwr_record.stop()
