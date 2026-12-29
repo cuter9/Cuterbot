@@ -19,6 +19,7 @@ if [[ -z "$JETBOT_JUPYTER_MEMORY" ]]; then
 	    -v "$WORKSPACE":/workspace \
       -v /tmp/.X11-unix:/tmp/.X11-unix \
       -v "$HOME"/.Xauthority:/root/.Xauthority \
+      -v /sys/bus/i2c/drivers:/sys/bus/i2c/drivers \
 	    --workdir /workspace \
 	    --name=jetbot_jupyter \
 	    --memory-swap="$JETBOT_JUPYTER_MEMORY_SWAP" \
