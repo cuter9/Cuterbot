@@ -123,7 +123,7 @@ class PowerRecord:
 
     def power_stats(self):
         # Calculate quick stats
-        self.avg_power =  self.system_in["power"].mean()    # np.float64 type data
-        self.max_power =  self.system_in["power"].max()
-        self.max_current = self.system_in["current"].max()
-        self.min_volt = self.system_in["voltage"].min()
+        self.avg_power =  float(self.system_in["power"].mean())    # convert np.float64 type data for use in python list
+        self.max_power =  float(self.system_in["power"].max())
+        self.max_current = float(self.system_in["current"].max())
+        self.min_volt = float(self.system_in["voltage"].min())
