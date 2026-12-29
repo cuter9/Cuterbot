@@ -8,6 +8,8 @@ import pkg_resources
 import platform
 import os
 
+from traitlets import HasTraits, Dict, Unicode, List, Float
+
 
 def notebooks_dir():
     return pkg_resources.resource_filename('jetbot', 'notebooks')

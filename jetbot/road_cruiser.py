@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import torchvision
 
-from traitlets import HasTraits, Float, Unicode, Bytes, Dict, Int, List
+from traitlets import HasTraits, Float, Unicode, Bytes, Dict, Int, List, default
 import traitlets
 
 from jetbot import Camera, bgr8_to_jpeg
@@ -33,13 +33,19 @@ class RoadCruiser(HasTraits):
     rc_display_image = Bytes(default_value=b"").tag(config=True)
     execution_time_rc = Dict(key_trait=Unicode(), value_trait=List(),
                              default_value={"model": [], "controller": []}).tag(config=True)
-    power_consumption_rc = Dict(key_trait=Unicode(), value_trait=Dict(),
-                                default_value={"System": {"time": [], "avg_power": [], "max_power": []},
-                                               "CPU": {"time": [], "avg_power": [], "max_power": []},
-                                               "GPU": {"time": [], "avg_power": [], "max_power": []}}).tag(config=True)
+    power_consumption_rc = Dict(key_trait=Unicode(), value_trait=Dict(key_trait=Unicode(),
+                                                                      value_trait=List(Float()),
+                                                                      ),).tag(config=True)
 
-    def __init__(self, init_sensor_rc=False):
-        super().__init__()
+    @default("power_consumption_rc")
+    def _default_power_consumption_rc(self):
+        return {
+            component: {"time": [], "avg_power": [], "max_power": []}
+            for component in ("System", "CPU", "GPU")
+        }
+
+    def __init__(self, init_sensor_rc=False, **kwargs):
+        super().__init__(**kwargs)
 
         self.cruiser_model_type_pth = None
         self.cruiser_model_pth = None
@@ -68,6 +74,7 @@ class RoadCruiser(HasTraits):
         self.rc_is_loaded = True
 
         self.pwr_record = PowerRecord()
+
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
