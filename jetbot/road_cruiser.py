@@ -14,7 +14,7 @@ import traitlets
 from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
-
+from jetbot.utils.utils import PowerRecord
 
 
 class RoadCruiser(HasTraits):
@@ -62,6 +62,7 @@ class RoadCruiser(HasTraits):
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
         self.rc_is_loaded = True
+        self.pwr_record = PowerRecord()
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
@@ -120,13 +121,16 @@ class RoadCruiser(HasTraits):
     def rc_control(self):
 
         start_time = time.time()
+        self.pwr_record.start()
         xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
         # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
-        # end_time = time.time()
-        self.execution_time_rc["model"].append(time.time() - start_time)
+        end_time = time.time()
+        self.execution_time_rc["model"].append(end_time - start_time)
+        self.pwr_record.power_stats()
+        self.pwr_record.stop()
 
         start_time = time.time()
-        x = xy[0]           #  the range of x: -1(left) ~ +1(right)
+        x = xy[0]  # the range of x: -1(left) ~ +1(right)
         # y = (0.5 - xy[1]) / 2.0  # This is suitable for the image window without referring to the central line
         y = (1 - xy[1])     # range of y : 2(up) ~ 0(down). This is suitable for the y data around 0, i.e. the central line is at the middle of image
 
@@ -190,5 +194,5 @@ class RoadCruiser(HasTraits):
                        cruiser_model_str)
         plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
                        "Controller")
-        # plot_exec_time(self.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
-        # plot_exec_time(self.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
+        plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
+        plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")

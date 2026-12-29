@@ -40,7 +40,7 @@ from PIL import Image
 from PIL import ImageDraw
 from PIL import ImageFont
 
-from jetbot.utils.utils import PowerRecord
+# from jetbot.utils.utils import PowerRecord
 
 # Scan for devices on I2C bus
 # addresses = qwiic.scan()
@@ -64,8 +64,8 @@ for addr in range(0x03, 0x78):
 # print(f"smbus: {bus}; addresses_smbus: {addresses}")
 bus.close()
 
-pwr_record = PowerRecord()
-pwr_record.start()
+# pwr_record = PowerRecord()
+# pwr_record.start()
 # pwr_record.power_stats()
 # pwr_record.power_consumption["System"]["avg_power"].append(pwr_record.avg_power) # convert np.float64 type data to float for list
 # pwr_record.power_consumption["System"]["max_power"].append(pwr_record.max_power)
@@ -208,10 +208,10 @@ while True:
     DiskUsage = subprocess.check_output(cmd, shell=True)
 
     # Power Status
-    # IN_CURR, IN_VOLT, IN_PWR = get_power_states()
-    IN_CURR  = pwr_record.system_in.loc[-1]["current"]
-    IN_VOLT = pwr_record.system_in.loc[-1]["voltage"]
-    IN_PWR = pwr_record.system_in.loc[-1]["power"]
+    IN_CURR, IN_VOLT, IN_PWR = get_power_states()
+    # IN_CURR  = pwr_record.system_in.loc[-1]["current"]
+    # IN_VOLT = pwr_record.system_in.loc[-1]["voltage"]
+    # IN_PWR = pwr_record.system_in.loc[-1]["power"]
 
     try:
         # 128x32 display (default)-------------------------------------------------

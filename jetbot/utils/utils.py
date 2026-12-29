@@ -114,7 +114,6 @@ class PowerRecord(HasTraits):
         while self._running:
             pwr_in = list(get_power_states())
             pwr_in.insert(0, time.time())
-            # self.power_stats()
             self.system_in.loc[len(self.system_in)] = pwr_in
 
     def start(self):
@@ -134,12 +133,13 @@ class PowerRecord(HasTraits):
             return
         self._running = False
         self._thread.join()
-        # self.clear_record(self)
+        self.clear_record(self)
         print("Subscription thread for power record is stopped")
 
     def power_stats(self):
         # Calculate quick stats
-        self.avg_power =  float(self.system_in["power"].mean())    # convert np.float64 type data for use in python list
-        self.max_power =  float(self.system_in["power"].max())
-        self.max_current = float(self.system_in["current"].max())
-        self.min_volt = float(self.system_in["voltage"].min())
+        self.power_consumption["System"]["time"].append(time.time())
+        self.power_consumption["System"]["avg_power"].append(float(self.system_in["power"].mean())) # convert np.float64 type data to float for list
+        self.power_consumption["System"]["max_power"].append(float(self.system_in["power"].max()))
+        self.power_consumption["System"]["current"].append(float(self.system_in["current"].max()))
+        self.power_consumption["System"]["max_power"].append(float(self.system_in["voltage"].min()))
