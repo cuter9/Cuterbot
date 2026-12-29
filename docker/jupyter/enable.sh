@@ -20,6 +20,8 @@ if [[ -z "$JETBOT_JUPYTER_MEMORY" ]]; then
       -v /tmp/.X11-unix:/tmp/.X11-unix \
       -v "$HOME"/.Xauthority:/root/.Xauthority \
       -v /sys/bus/i2c/drivers:/sys/bus/i2c/drivers \
+      -v app_shared_sockets:/sockets/app.sock \
+      --env APP_HOST=unix:///sockets/app.sock \
 	    --workdir /workspace \
 	    --name=jetbot_jupyter \
 	    --memory-swap="$JETBOT_JUPYTER_MEMORY_SWAP" \

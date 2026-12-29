@@ -14,8 +14,7 @@ import traitlets
 from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
-# from jetbot.utils.utils import PowerRecord
-
+from jetbot.utils.unix_socket_utils import unix_socket_recv
 
 class RoadCruiser(HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
@@ -118,13 +117,14 @@ class RoadCruiser(HasTraits):
         return image[None, ...]
 
     def rc_control(self):
-
         start_time = time.time()
         # self.pwr_record.start()
         xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
         # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
         end_time = time.time()
         self.execution_time_rc["model"].append(end_time - start_time)
+        power_stats_recv([start_time, end_time])
+
         # self.pwr_record.power_stats()
         # print("max power: ", self.pwr_record.power_consumption["System"]["max_power"])
         # self.pwr_record.stop()

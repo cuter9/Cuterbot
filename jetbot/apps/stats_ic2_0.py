@@ -69,9 +69,11 @@ def get_power_in(change):
     global power_in
     power_in = change["new"]
 
+# power states operation
 pwr_record = PowerRecord()
 pwr_record.observe(get_power_in,"power_in")
 pwr_record.start()
+
 
 # pwr_record.power_stats()
 # pwr_record.power_consumption["System"]["avg_power"].append(pwr_record.avg_power) # convert np.float64 type data to float for list
@@ -167,6 +169,7 @@ elif 61 in addresses:
         print("OS error: {0}".format(err))
         time.sleep(5)
 print("no device is detected ")
+
 while True:
     # Check Eth0, Wlan0, and Wlan1 Connections---------------------------------
     a = 0  # Indexing of Connections

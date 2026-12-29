@@ -10,9 +10,7 @@ import atexit
 import numpy as np
 from gi.repository import GObject, Gst
 
-
 Gst.init(None)
-
 
 class GstCamera(object):
     

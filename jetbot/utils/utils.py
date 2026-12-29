@@ -10,6 +10,8 @@ import os
 
 from traitlets import HasTraits, Dict, Unicode, List, Float, default, observe
 
+from jetbot import unix_socket_recv
+
 
 def notebooks_dir():
     return pkg_resources.resource_filename('jetbot', 'notebooks')
@@ -79,7 +81,7 @@ def get_power_states():
         return in_curr, in_volt, in_pwr
 
 COLS = ["time", "current", "voltage", "power"]
-class PowerRecord(HasTraits):
+class PowerStatsManager(HasTraits):
     power_in = List(trait=Float(), default_value=[]).tag(config=True)
     power_consumption = Dict(
         key_trait=Unicode(), value_trait=Dict(
@@ -91,9 +93,9 @@ class PowerRecord(HasTraits):
     def _default_power_consumption(self):
         # Runs fresh for every new PowerMonitor() instance
         return {
-            "System": {"time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
-            "CPU": {"time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
-            "GPU": {"time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
+            "System": {"start_time": [], "end_time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
+            "CPU": {"start_time": [], "end_time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
+            "GPU": {"start_time": [], "end_time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
         }
 
     def __init__(self, *args, **kwargs):
@@ -114,10 +116,7 @@ class PowerRecord(HasTraits):
     def _run(self):
         while self._running:
             self.power_in = list(get_power_states())
-            # print(self.power_in)
             time.sleep(0.1)
-            # self.power_in.insert(0, time.time())
-            # self.system_in.loc[len(self.system_in)] = pwr_in
 
     def start(self):
         if self._running:
@@ -125,14 +124,13 @@ class PowerRecord(HasTraits):
         self._running = True
         self._thread = threading.Thread(target=self._run)
         self._thread.start()
-        print("Subscription thread for power record is started ")
+        print("Thread for power record is started ")
 
     @observe("power_in")
     def update_power_db(self, change):
         _power_in = change['new']
         _power_in.insert(0, time.time())
         self.system_in.loc[len(self.system_in)] = _power_in
-        # print(self.system_in)
 
     @staticmethod
     def clear_record(self):
@@ -143,13 +141,17 @@ class PowerRecord(HasTraits):
             return
         self._running = False
         self._thread.join()
-        # self.clear_record(self)
-        print("Subscription thread for power record is stopped")
+        print("Thread for power record is stopped")
 
-    def power_stats(self):
+    def power_stats(self, start_time, end_time):
         # Calculate quick stats
-        self.power_consumption["System"]["time"].append(time.time())
-        self.power_consumption["System"]["avg_power"].append(float(self.system_in["power"].mean())) # convert np.float64 type data to float for list
-        self.power_consumption["System"]["max_power"].append(float(self.system_in["power"].max()))
-        self.power_consumption["System"]["max_current"].append(float(self.system_in["current"].max()))
-        self.power_consumption["System"]["min_voltage"].append(float(self.system_in["voltage"].min()))
+        df = self.system_in
+        window_df = df[(df["time"] >= start_time) & (df["time"] <= end_time)]
+        self.power_consumption["System"]["start_time"].append(start_time)
+        self.power_consumption["System"]["end_time"].append(end_time)
+        self.power_consumption["System"]["avg_power"].append(float(window_df["power"].mean())) # convert np.float64 type data to float for list
+        self.power_consumption["System"]["max_power"].append(float(window_df["power"].max()))
+        self.power_consumption["System"]["max_current"].append(float(window_df["current"].max()))
+        self.power_consumption["System"]["min_voltage"].append(float(window_df["voltage"].min()))
+
+    def
