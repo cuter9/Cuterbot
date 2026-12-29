@@ -40,7 +40,6 @@ class ZmqCamera(CameraBase):
         self.stop()
         
     def _run(self):
-        
         context = zmq.Context()
         self.socket = context.socket(zmq.SUB)
         self.socket.setsockopt(zmq.CONFLATE, 1)  # last msg only.

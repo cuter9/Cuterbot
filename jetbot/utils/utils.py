@@ -8,7 +8,7 @@ import pkg_resources
 import platform
 import os
 
-from traitlets import HasTraits, Dict, Unicode, List, Float, default
+from traitlets import HasTraits, Dict, Unicode, List, Float, default, observe
 
 
 def notebooks_dir():
@@ -80,6 +80,7 @@ def get_power_states():
 
 COLS = ["time", "current", "voltage", "power"]
 class PowerRecord(HasTraits):
+    power_in = List(trait=Float(), default_value=[]).tag(config=True)
     power_consumption = Dict(
         key_trait=Unicode(), value_trait=Dict(
             key_trait=Unicode(),
@@ -112,9 +113,11 @@ class PowerRecord(HasTraits):
 
     def _run(self):
         while self._running:
-            pwr_in = list(get_power_states())
-            pwr_in.insert(0, time.time())
-            self.system_in.loc[len(self.system_in)] = pwr_in
+            self.power_in = list(get_power_states())
+            print(self.power_in)
+            time.sleep(0.1)
+            # self.power_in.insert(0, time.time())
+            # self.system_in.loc[len(self.system_in)] = pwr_in
 
     def start(self):
         if self._running:
@@ -123,6 +126,13 @@ class PowerRecord(HasTraits):
         self._thread = threading.Thread(target=self._run)
         self._thread.start()
         print("Subscription thread for power record is started ")
+
+    @observe("power_in")
+    def update_power_db(self, change):
+        _power_in = change['new']
+        _power_in.insert(0, time.time())
+        self.system_in.loc[len(self.system_in)] = _power_in
+        print(self.system_in)
 
     @staticmethod
     def clear_record(self):
