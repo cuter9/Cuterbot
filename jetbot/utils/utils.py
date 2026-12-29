@@ -133,7 +133,7 @@ class PowerRecord(HasTraits):
             return
         self._running = False
         self._thread.join()
-        self.clear_record(self)
+        # self.clear_record(self)
         print("Subscription thread for power record is stopped")
 
     def power_stats(self):

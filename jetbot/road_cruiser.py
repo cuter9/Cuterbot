@@ -127,7 +127,7 @@ class RoadCruiser(HasTraits):
         self.execution_time_rc["model"].append(end_time - start_time)
         self.pwr_record.power_stats()
         print("max power: ", self.pwr_record.power_consumption["System"]["max_power"])
-        self.pwr_record.stop()
+        # self.pwr_record.stop()
 
         start_time = time.time()
         x = xy[0]  # the range of x: -1(left) ~ +1(right)
@@ -196,3 +196,4 @@ class RoadCruiser(HasTraits):
                        "Controller")
         # plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
         # plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
+        self.pwr_record.stop()
