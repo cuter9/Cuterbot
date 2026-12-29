@@ -126,7 +126,7 @@ class RoadCruiser(HasTraits):
         end_time = time.time()
         self.execution_time_rc["model"].append(end_time - start_time)
         self.pwr_record.power_stats()
-        print(f"max power: {self.pwr_record.power_consumption["System"]["max_power"]}")
+        print("max power: ", self.pwr_record.power_consumption["System"]["max_power"])
         self.pwr_record.stop()
 
         start_time = time.time()
