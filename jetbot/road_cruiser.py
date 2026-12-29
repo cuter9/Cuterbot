@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import torchvision
 
-from traitlets import HasTraits, Float, Unicode, Bytes
+from traitlets import HasTraits, Float, Unicode, Bytes, Dict, Int, List
 import traitlets
 
 from jetbot import Camera, bgr8_to_jpeg
@@ -30,6 +30,9 @@ class RoadCruiser(HasTraits):
     y_slider = Float(default_value=0).tag(config=True)
     use_gpu = Unicode(default_value='gpu').tag(config=True)
     rc_display_image = Bytes(default_value=b"").tag(config=True)
+    execution_time_rc = Dict(key_trait=Unicode(), value_trait=List(), default_value={"model": [], "controller": []}).tag(config=True)
+    power_consumption_rc = Dict(key_trait=Unicode(), value_trait=Float(), default_value={"model": 0.0, "controller": 0.0}).tag(config=True)
+
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()
@@ -55,7 +58,7 @@ class RoadCruiser(HasTraits):
         self.y_slider = 0
 
         self.enable_rc_exec = True
-        self.execution_time_rc = []
+        #　self.execution_time_rc = []
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
         self.rc_is_loaded = True
@@ -118,9 +121,11 @@ class RoadCruiser(HasTraits):
         start_time = time.time()
         xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
         # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
-        end_time = time.time()
-        self.execution_time_rc.append(end_time - start_time)
+        # end_time = time.time()
+        # self.execution_time_rc.append(end_time - start_time)
+        self.execution_time_rc["model"].append(time.time() - start_time)
 
+        start_time = time.time()
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
         # y = (0.5 - xy[1]) / 2.0  # This is suitable for the image window without referring to the central line
         y = (1 - xy[1])     # range of y : 2(up) ~ 0(down). This is suitable for the y data around 0, i.e. the central line is at the middle of image
@@ -141,6 +146,8 @@ class RoadCruiser(HasTraits):
         # the speed limit is set by alpha value of Motor Class in robot.py to 0.8
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
+        # end_time = time.time()
+        self.execution_time_rc["controller"].append(time.time() - start_time)
 
 
     def execute_rc(self, change):
@@ -176,4 +183,6 @@ class RoadCruiser(HasTraits):
         # plot execution time of road cruiser model processing
         model_name = "road cruiser model"
         cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
-        plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_str)
+        # plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_str)
+        plot_exec_time(self.execution_time_rc["model"][1:], model_name, cruiser_model_str)
+        plot_exec_time(self.execution_time_rc["controller"][1:], model_name, "controller")
