@@ -39,9 +39,11 @@ class RoadCruiser(HasTraits):
 
     @default("power_consumption_rc")
     def _default_power_consumption_rc(self):
+        # Runs fresh for every new PowerMonitor() instance
         return {
-            component: {"time": [], "avg_power": [], "max_power": []}
-            for component in ("System", "CPU", "GPU")
+            "System": {"time": [], "avg_power": [], "max_power": []},
+            "CPU": {"time": [], "avg_power": [], "max_power": []},
+            "GPU": {"time": [], "avg_power": [], "max_power": []},
         }
 
     def __init__(self, init_sensor_rc=False, **kwargs):
