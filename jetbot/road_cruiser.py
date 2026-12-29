@@ -117,7 +117,6 @@ class RoadCruiser(HasTraits):
 
         return image[None, ...]
 
-
     def rc_control(self):
 
         start_time = time.time()
