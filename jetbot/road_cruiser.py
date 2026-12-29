@@ -143,8 +143,8 @@ class RoadCruiser(HasTraits):
         self.pwr_record.stop()
         self.pwr_record.power_stats()
         self.power_consumption_rc["System"]["time"].append(end_time)
-        self.power_consumption_rc["System"]["avg_power"].append(self.pwr_record.avg_power)
-        self.power_consumption_rc["System"]["max_power"].append(self.pwr_record.max_power)
+        self.power_consumption_rc["System"]["avg_power"].append(float(self.pwr_record.avg_power)) # convert np.float64 type data to float for list
+        self.power_consumption_rc["System"]["max_power"].append(float(self.pwr_record.max_power))
 
         start_time = time.time()
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
