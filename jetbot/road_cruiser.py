@@ -184,5 +184,9 @@ class RoadCruiser(HasTraits):
         model_name = "road cruiser model"
         cruiser_model_str = self.cruiser_model.split("/")[-1].split('.')[0]
         # plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_str)
-        plot_exec_time(self.execution_time_rc["model"][1:], model_name, cruiser_model_str)
-        plot_exec_time(self.execution_time_rc["controller"][1:], model_name, "controller")
+        plot_exec_time(self.execution_time_rc["model"][1:], model_name,
+                       cruiser_model_str)
+        plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
+                       "Controller")
+        plot_exec_time(self.execution_time_rc["model"][1:] + self.execution_time_rc["controller"][1:], model_name,
+                       "Overall System")
