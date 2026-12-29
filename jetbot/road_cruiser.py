@@ -34,9 +34,9 @@ class RoadCruiser(HasTraits):
     execution_time_rc = Dict(key_trait=Unicode(), value_trait=List(),
                              default_value={"model": [], "controller": []}).tag(config=True)
     power_consumption_rc = Dict(key_trait=Unicode(), value_trait=Dict(),
-                                default_value={"System": {"time": [], "power": []},
-                                               "CPU":{"time": [], "power": []},
-                                               "GPU": {"time": [], "power": []}}).tag(config=True)
+                                default_value={"System": {"time": [], "avg_power": [], "max_power": []},
+                                               "CPU": {"time": [], "avg_power": [], "max_power": []},
+                                               "GPU": {"time": [], "avg_power": [], "max_power": []}}).tag(config=True)
 
     def __init__(self, init_sensor_rc=False):
         super().__init__()
@@ -129,10 +129,13 @@ class RoadCruiser(HasTraits):
         self.pwr_record.start()
         xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
         # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
-        # end_time = time.time()
-        # self.execution_time_rc.append(end_time - start_time)
-        self.execution_time_rc["model"].append(time.time() - start_time)
+        end_time = time.time()
+        self.execution_time_rc["model"].append(end_time - start_time)
         self.pwr_record.stop()
+        self.pwr_record.power_stats()
+        self.power_consumption_rc["System"]["time"].append(end_time)
+        self.power_consumption_rc["System"]["avg_power"].append(self.pwr_record.avg_power)
+        self.power_consumption_rc["System"]["max_power"].append(self.pwr_record.max_power)
 
         start_time = time.time()
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
@@ -199,3 +202,7 @@ class RoadCruiser(HasTraits):
                        cruiser_model_str)
         plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
                        "Controller")
+        plot_exec_time(self.power_consumption_rc["System"]["avg_power"][1:], model_name,
+                       "Average Power Consumption")
+        plot_exec_time(self.power_consumption_rc["System"]["max_power"][1:], model_name,
+                       "Maximum Power Consumption")
