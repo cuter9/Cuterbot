@@ -23,10 +23,12 @@ class ZmqCamera(CameraBase):
     # height_display = traitlets.Integer(default_value=224).tag(config=True)
 
     def __init__(self, *args, **kwargs):
+
         self.value = np.zeros((self.capture_height, self.capture_width, 3), dtype=np.uint8)
 
         super().__init__(self, *args, **kwargs)
-        
+
+        self._thread = None
         self._running = False
         self._port = 1807
         self._image_shape = (self.capture_height, self.capture_width, 3)

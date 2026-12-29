@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 import traitlets
-from traitlets import HasTraits, Unicode, Float, Bytes
+from traitlets import HasTraits, Unicode, Float, Bytes, Dict, List
 from torch2trt import TRTModule
 
 from jetbot import Camera, bgr8_to_jpeg
@@ -30,6 +30,8 @@ class RoadCruiserTRT(HasTraits):
     x_slider = Float(default_value=0).tag(config=True)
     y_slider = Float(default_value=0).tag(config=True)
     rc_display_image = Bytes(default_value=b"").tag(config=True)
+    execution_time_rc = Dict(key_trait=Unicode(), value_trait=List(), default_value={"model": [], "controller": []}).tag(config=True)
+    power_consumption_rc = Dict(key_trait=Unicode(), value_trait=List(), default_value={"model": [], "controller": []}).tag(config=True)
 
 
     def __init__(self, init_sensor_rc=False):
@@ -58,7 +60,7 @@ class RoadCruiserTRT(HasTraits):
         self.speed_rc = self.speed_gain_rc
 
         self.device = torch.device('cuda')
-        self.execution_time_rc = []
+        # self.execution_time_rc = []
 
 
     # ---- Creating the Pre-Processing Function
@@ -92,10 +94,11 @@ class RoadCruiserTRT(HasTraits):
         start_time = time.time()
         xy = self.trt_model_rc(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
         # xy = self.trt_model_rc(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
-        end_time = time.time()
-        # self.execution_time.append(end_time - start_time + self.camera.cap_time)
-        self.execution_time_rc.append(end_time - start_time)
+        # end_time = time.time()
+        # self.execution_time_rc.append(end_time - start_time)
+        self.execution_time_rc["model"].append(time.time() - start_time)
 
+        start_time = time.time()
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
         # y = (0.5 - xy[1]) / 2.0   # This is suitable for the image window without referring to central line
         y = (1 - xy[1])     # the range of y: 2(up) ~ 0(down) , This is suitable for the y data around 0, i.e. the central line is at the middle of image
@@ -115,6 +118,7 @@ class RoadCruiserTRT(HasTraits):
 
         self.robot.left_motor.value = max(min(self.speed_gain_rc + self.steering_rc, 1.0), 0.0)
         self.robot.right_motor.value = max(min(self.speed_gain_rc - self.steering_rc, 1.0), 0.0)
+        self.execution_time_rc["controller"].append(time.time() - start_time)
 
 
     def execute_rc(self, change):
@@ -149,4 +153,10 @@ class RoadCruiserTRT(HasTraits):
         # plot execution time of road cruiser model processing
         model_name = 'road cruiser model'
         cruiser_model_name = self.cruiser_model.split("/")[-1].split('.')[0]
-        plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_name)
+        #plot_exec_time(self.execution_time_rc[1:], model_name, cruiser_model_name)
+        plot_exec_time(self.execution_time_rc["model"][1:] + self.execution_time_rc["controller"][1:], model_name,
+                       "Overall System")
+        plot_exec_time(self.execution_time_rc["model"][1:], model_name,
+                       cruiser_model_str)
+        plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
+                       "Controller")

@@ -1,4 +1,9 @@
 import subprocess
+import threading
+import time
+
+import numpy as np
+import pandas as pd
 import pkg_resources
 import platform
 import os
@@ -71,3 +76,52 @@ def get_power_states():
     else:
         return in_curr, in_volt, in_pwr
 
+
+COLS = ["time", "current", "voltage", "power"]
+class PowerRecord:
+    def __init__(self):
+        self.system_in = pd.DataFrame(columns=COLS).astype(float)
+        self.cpu = pd.DataFrame(columns=COLS).astype(float)
+        self.gpu = pd.DataFrame(columns=COLS).astype(float)
+        self._running = False
+        self._thread = None
+        self.avg_power = None
+        self.max_power = None
+        self.max_current = None
+        self.min_volt = None
+
+    def __del__(self):
+        self.stop()
+
+    def _run(self):
+        while self._running:
+            pwr_in = list(get_power_states())
+            pwr_in.insert(0, time.time())
+            self.system_in.loc[len(self.system_in)] = pwr_in
+
+    def start(self):
+        if self._running:
+            return
+        self._running = True
+        self._thread = threading.Thread(target=self._run)
+        self._thread.start()
+        print("Subscription thread for power record is started ")
+
+    @staticmethod
+    def clear_record(self):
+        self.system_in = pd.DataFrame(columns=COLS).astype(float)
+
+    def stop(self):
+        if not self._running:
+            return
+        self._running = False
+        self._thread.join()
+        self.clear_record(self)
+        print("Subscription thread for power record is stopped")
+
+    def power_stats(self):
+        # Calculate quick stats
+        self.avg_power =  self.system_in["power"].mean()
+        self.max_power =  self.system_in["power"].max()
+        self.max_current = self.system_in["current"].max()
+        self.min_volt = self.system_in["voltage"].min()
