@@ -14,7 +14,7 @@ import traitlets
 from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
-from jetbot.utils.utils import PowerRecord
+
 
 
 class RoadCruiser(HasTraits):
@@ -33,18 +33,6 @@ class RoadCruiser(HasTraits):
     rc_display_image = Bytes(default_value=b"").tag(config=True)
     execution_time_rc = Dict(key_trait=Unicode(), value_trait=List(),
                              default_value={"model": [], "controller": []}).tag(config=True)
-    power_consumption_rc = Dict(key_trait=Unicode(), value_trait=Dict(key_trait=Unicode(),
-                                                                      value_trait=List(Float()),
-                                                                      ),).tag(config=True)
-
-    @default("power_consumption_rc")
-    def _default_power_consumption_rc(self):
-        # Runs fresh for every new PowerMonitor() instance
-        return {
-            "System": {"time": [], "avg_power": [], "max_power": []},
-            "CPU": {"time": [], "avg_power": [], "max_power": []},
-            "GPU": {"time": [], "avg_power": [], "max_power": []},
-        }
 
     def __init__(self, init_sensor_rc=False, **kwargs):
         super().__init__(**kwargs)
@@ -74,9 +62,6 @@ class RoadCruiser(HasTraits):
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
         self.rc_is_loaded = True
-
-        self.pwr_record = PowerRecord()
-
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
@@ -135,16 +120,10 @@ class RoadCruiser(HasTraits):
     def rc_control(self):
 
         start_time = time.time()
-        self.pwr_record.start()
         xy = self.cruiser_model_pth(self.preprocess_rc(self.rc_cap_image)).detach().float().cpu().numpy().flatten()
         # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
-        end_time = time.time()
-        self.execution_time_rc["model"].append(end_time - start_time)
-        self.pwr_record.stop()
-        self.pwr_record.power_stats()
-        self.power_consumption_rc["System"]["time"].append(end_time)
-        self.power_consumption_rc["System"]["avg_power"].append(self.pwr_record.avg_power) # convert np.float64 type data to float for list
-        self.power_consumption_rc["System"]["max_power"].append(self.pwr_record.max_power)
+        # end_time = time.time()
+        self.execution_time_rc["model"].append(time.time() - start_time)
 
         start_time = time.time()
         x = xy[0]           #  the range of x: -1(left) ~ +1(right)
@@ -211,7 +190,5 @@ class RoadCruiser(HasTraits):
                        cruiser_model_str)
         plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
                        "Controller")
-        plot_exec_time(self.power_consumption_rc["System"]["avg_power"][1:], model_name,
-                       "Average Power Consumption")
-        plot_exec_time(self.power_consumption_rc["System"]["max_power"][1:], model_name,
-                       "Maximum Power Consumption")
+        # plot_exec_time(self.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
+        # plot_exec_time(self.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")

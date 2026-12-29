@@ -8,7 +8,7 @@ import pkg_resources
 import platform
 import os
 
-from traitlets import HasTraits, Dict, Unicode, List, Float
+from traitlets import HasTraits, Dict, Unicode, List, Float, default
 
 
 def notebooks_dir():
@@ -78,10 +78,25 @@ def get_power_states():
     else:
         return in_curr, in_volt, in_pwr
 
-
 COLS = ["time", "current", "voltage", "power"]
-class PowerRecord:
-    def __init__(self):
+class PowerRecord(HasTraits):
+    power_consumption = Dict(
+        key_trait=Unicode(), value_trait=Dict(
+            key_trait=Unicode(),
+            value_trait=List(Float()),
+        ),).tag(config=True)
+
+    @default("power_consumption")
+    def _default_power_consumption(self):
+        # Runs fresh for every new PowerMonitor() instance
+        return {
+            "System": {"time": [], "avg_power":[], "max_power":[]},
+            "CPU": {"time": [], "avg_power":[], "max_power":[]},
+            "GPU": {"time": [], "avg_power":[], "max_power":[]},
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
         self.system_in = pd.DataFrame(columns=COLS).astype(float)
         self.cpu = pd.DataFrame(columns=COLS).astype(float)
         self.gpu = pd.DataFrame(columns=COLS).astype(float)
@@ -99,6 +114,7 @@ class PowerRecord:
         while self._running:
             pwr_in = list(get_power_states())
             pwr_in.insert(0, time.time())
+            # self.power_stats()
             self.system_in.loc[len(self.system_in)] = pwr_in
 
     def start(self):
@@ -118,7 +134,7 @@ class PowerRecord:
             return
         self._running = False
         self._thread.join()
-        self.clear_record(self)
+        # self.clear_record(self)
         print("Subscription thread for power record is stopped")
 
     def power_stats(self):
