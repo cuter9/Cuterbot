@@ -126,6 +126,7 @@ class RoadCruiser(HasTraits):
         end_time = time.time()
         self.execution_time_rc["model"].append(end_time - start_time)
         self.pwr_record.power_stats()
+        print(f"max power: {self.pwr_record.power_consumption["System"]["max_power"]}")
         self.pwr_record.stop()
 
         start_time = time.time()
@@ -193,5 +194,5 @@ class RoadCruiser(HasTraits):
                        cruiser_model_str)
         plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
                        "Controller")
-        plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
-        plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
+        # plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
+        # plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
