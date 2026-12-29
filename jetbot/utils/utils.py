@@ -90,9 +90,9 @@ class PowerRecord(HasTraits):
     def _default_power_consumption(self):
         # Runs fresh for every new PowerMonitor() instance
         return {
-            "System": {"time": [], "avg_power":[], "max_power":[]},
-            "CPU": {"time": [], "avg_power":[], "max_power":[]},
-            "GPU": {"time": [], "avg_power":[], "max_power":[]},
+            "System": {"time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
+            "CPU": {"time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
+            "GPU": {"time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
         }
 
     def __init__(self, *args, **kwargs):
@@ -141,5 +141,5 @@ class PowerRecord(HasTraits):
         self.power_consumption["System"]["time"].append(time.time())
         self.power_consumption["System"]["avg_power"].append(float(self.system_in["power"].mean())) # convert np.float64 type data to float for list
         self.power_consumption["System"]["max_power"].append(float(self.system_in["power"].max()))
-        self.power_consumption["System"]["current"].append(float(self.system_in["current"].max()))
-        self.power_consumption["System"]["max_power"].append(float(self.system_in["voltage"].min()))
+        self.power_consumption["System"]["max_current"].append(float(self.system_in["current"].max()))
+        self.power_consumption["System"]["min_voltage"].append(float(self.system_in["voltage"].min()))
