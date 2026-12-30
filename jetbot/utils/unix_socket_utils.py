@@ -53,7 +53,7 @@ class UnixSocketServer:
                     break
             time.sleep(1)
 
-            if request:     # try request n times
+            if request:     # try request 10 times
                 n += 1
                 if  n>= 10:
                     print(f"Session request try for {n} times failed!")
@@ -118,7 +118,6 @@ class UnixSocketServer:
             # Spawn a quick handler thread so multiple senders don't block each other either
             self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
             self.recv_threading.start()
-
 
     def start_send(self, out_data):
         #socket_path = "/sockets/app.sock"
