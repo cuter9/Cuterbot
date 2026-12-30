@@ -177,6 +177,8 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
         end_time = time_period[1]
         self.power_stats(start_time, end_time)
         self.ack_info = {ACKNOWLEDGE:DATA_ACK, "power consumption": self.power_consumption}
+        print(f"ack_info : {self.ack_info}")
+        logger.info(f"ack_info : {self.ack_info}")
         self.acknowledge()
 
     def listen_request(self):
@@ -190,7 +192,7 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
                     if "time_period" in req_keys:
                         self.publish_power_stats(self.recv_info["time_period"])
 
-            time.sleep(1)
+            time.sleep(2)
 
 
 

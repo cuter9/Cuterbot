@@ -211,7 +211,6 @@ class UnixSocketServer:
             logger.error(f"[Main Send Thread] Sending data failed: {e}")
             pass
 
-
     def request(self):
         self.start_send(self.request_info)
 
