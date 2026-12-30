@@ -88,6 +88,33 @@ class UnixSocketServer:
         print("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
         logger.info("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
 
+    def recv_server_worker(self):
+        # socket_path = "/sockets/app.sock"
+        if self.scheme == "unix":
+            if os.path.exists(self.socket_path):
+                os.remove(self.socket_path)
+            server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            server.bind(self.socket_path)
+            os.chmod(self.socket_path, 0o666)
+            print("Receiver is listening on", self.socket_path)
+            logger.info(f"[Main Receiver Thread] Receiver is listening on {self.socket_path}")
+        else:
+            server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            server.bind((self.hostname, self.port))
+
+        server.listen(5)
+        print(f"[Background Receiver Thread] Listening on {self.socket_path}...")
+        logger.info(f"[Background Receiver Thread] Listening on {self.socket_path}...")
+
+        while True:
+            # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
+            # execution pauses on that line until an incoming connection arrives.
+            self.conn, _ = server.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
+            # Spawn a quick handler thread so multiple senders don't block each other either
+            self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
+            self.recv_threading.start()
+            self.recv_threading.join()
+
     def handle_client_recv(self):
         """Reads one complete JSON message from a connected client."""
         _received = False
@@ -127,49 +154,11 @@ class UnixSocketServer:
         # except:
         #    pass
 
-    def recv_server_worker(self):
-        # socket_path = "/sockets/app.sock"
-        if self.scheme == "unix":
-            if os.path.exists(self.socket_path):
-                os.remove(self.socket_path)
-            server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-            server.bind(self.socket_path)
-            os.chmod(self.socket_path, 0o666)
-            print("Receiver is listening on", self.socket_path)
-            logger.info(f"[Main Receiver Thread] Receiver is listening on {self.socket_path}")
-        else:
-            server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            server.bind((self.hostname, self.port))
-
-        server.listen(5)
-        print(f"[Background Receiver Thread] Listening on {self.socket_path}...")
-        logger.info(f"[Background Receiver Thread] Listening on {self.socket_path}...")
-
-        while True:
-            # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
-            # execution pauses on that line until an incoming connection arrives.
-            self.conn, _ = server.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
-            # Spawn a quick handler thread so multiple senders don't block each other either
-            self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
-            self.recv_threading.start()
-            self.recv_threading.join()
 
     def start_send(self, out_data):
         #socket_path = "/sockets/app.sock"
         self.send_threading = threading.Thread(target=self.send_server_worker, args=(out_data,), daemon=True)
         self.send_threading.start()
-
-    def handle_client_send(self, out_data):
-        try:
-            # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
-            payload = (json.dumps(out_data) + "\n").encode("utf-8")
-            # payload = (json.dumps(out_data) + "\n").encode("utf-8")
-            self.client.sendall(payload)
-            # self.client.close()
-
-        except (OSError, json.JSONDecodeError) as e:
-            logger.error(f"[Main Send Thread] Sending data failed: {e}")
-            pass
 
     def send_server_worker(self, out_data):
         # Wait for the socket file to be created by the receiver container
@@ -199,6 +188,18 @@ class UnixSocketServer:
         finally:
             if hasattr(self, "client"):
                 self.client.close()
+
+    def handle_client_send(self, out_data):
+        try:
+            # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
+            payload = (json.dumps(out_data) + "\n").encode("utf-8")
+            # payload = (json.dumps(out_data) + "\n").encode("utf-8")
+            self.client.sendall(payload)
+            # self.client.close()
+
+        except (OSError, json.JSONDecodeError) as e:
+            logger.error(f"[Main Send Thread] Sending data failed: {e}")
+            pass
 
     def request(self):
         self.start_send(self.request_info)
