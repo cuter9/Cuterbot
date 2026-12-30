@@ -179,7 +179,7 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
             if self.recv_info:
                 print(f"recv_info : {self.recv_info}")
                 req_keys = list(self.recv_info.keys())
-                if REQUEST in req_keys and self.recv_info.keys[REQUEST] == DATA_REQ:
+                if REQUEST in req_keys and self.recv_info[REQUEST] == DATA_REQ:
                     if "time_period" in req_keys:
                         self.publish_power_stats(self.recv_info["time_period"])
             time.sleep(1)

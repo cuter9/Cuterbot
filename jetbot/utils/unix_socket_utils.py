@@ -177,7 +177,7 @@ class UnixSocketServer:
                 self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data,), daemon=True)
                 self.send_handle_threading.start()
                 # 3. Wait here until the sender thread exits (e.g., on disconnect)
-                self.send_handle_threading.join()
+                # self.send_handle_threading.join()
 
             except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
                 logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
