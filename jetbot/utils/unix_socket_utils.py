@@ -37,7 +37,6 @@ class UnixSocketServer:
         self.recv_threading = None
         self.send_thread = None
 
-
     def setup_session(self, request=False):
         self.start_recv()
         n = 0
@@ -74,20 +73,6 @@ class UnixSocketServer:
 
         # 2. Your main script continues running immediately without halting!
         print("[Main Thread] Doing other work right away...")
-        """
-        while True:
-            # Check if new float data arrived from the background thread (non-blocking)
-            try:
-                self.recv_info = self.data_queue.get_nowait()
-                print("[Main Thread] Processing new info:", self.recv_info)
-
-            except queue.Empty:
-                pass
-
-            # Simulate your main script doing other tasks
-            print("[Main Thread] Running main task...")
-            time.sleep(1)
-            """
 
     def handle_client_recv(self):
         """Reads one complete JSON message from a connected client."""
@@ -124,16 +109,6 @@ class UnixSocketServer:
             server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             server.bind((self.hostname, self.port))
 
-        """
-        # Remove the socket file if it already exists from a previous run
-        if os.path.exists(socket_path):
-          os.remove(socket_path)
-    
-        server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        server.bind(socket_path)
-        # Ensure permissions allow other containers/users to write to it
-        os.chmod(socket_path, 0o666)
-        """
         server.listen(5)
         print(f"[Background Thread] Listening on {self.socket_path}...")
         # raw_data = []
@@ -144,18 +119,6 @@ class UnixSocketServer:
             self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
             self.recv_threading.start()
 
-            """
-            raw_data.append(server.recv(4096))
-          
-            if raw_data:  # Sender closed the connection; all data has arrived
-            raw_data.append(raw_data)
-            if raw_data:
-                b"".join(raw_data).decode("utf-8")
-                for line in raw_data.splitlines():
-                    data = json.loads(line)  # Back to a Python list of floats
-                    print(data)
-            conn.close()
-            """
 
     def start_send(self, out_data):
         #socket_path = "/sockets/app.sock"
@@ -187,14 +150,6 @@ class UnixSocketServer:
 
             self.send_thread = threading.Thread(target=self.handle_client_send, args=(out_data,), daemon=True)
             self.send_thread.start()
-
-            """
-            # Wait briefly for the receiver container to create the socket file
-            while not os.path.exists(socket_path):
-                time.sleep(0.5)
-            client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-            client.connect(socket_path)
-            """
 
     def request(self):
         self.start_send(self.request_info)
