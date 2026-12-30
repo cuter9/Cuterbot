@@ -177,8 +177,8 @@ class UnixSocketServer:
 
             except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
                 logger.error(f"Connection failed: {e}. Retrying in 2 seconds...")
-                print(f"Connection failed: {e}. Retrying in 2 seconds...")
-                time.sleep(2)
+                print(f"Connection failed: {e}. Retrying in 0.2 seconds...")
+                time.sleep(0.2)
 
             finally:
                 if hasattr(self, "client"):
