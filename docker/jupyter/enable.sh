@@ -21,7 +21,7 @@ if [[ -z "$JETBOT_JUPYTER_MEMORY" ]]; then
       -v "$HOME"/.Xauthority:/root/.Xauthority \
       -v /sys/bus/i2c/drivers:/sys/bus/i2c/drivers \
       -v app_shared_sockets:/sockets \
-      -v /var/log/cuterbot:/var/log/cuterbot
+      -v /var/log/cuterbot:/var/log/cuterbot \
       --env APP_HOST=unix:///sockets/app.sock \
 	    --workdir /workspace \
 	    --name=jetbot_jupyter \
