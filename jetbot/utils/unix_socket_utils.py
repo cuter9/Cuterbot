@@ -169,17 +169,17 @@ class UnixSocketServer:
         # while True:
         try:
             if self.scheme == "unix":
-                self.client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-                self.client.connect(self.socket_path)  # Connects to "/sockets/app.sock"
+                _client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                _client.connect(self.socket_path)  # Connects to "/sockets/app.sock"
                 logger.error(f"[Main Send Thread] Connect to {self.socket_path}")
                 print(f"[Main Send Thread] Connect to {self.socket_path}")
 
             else:
-                self.client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                self.client.connect((self.hostname, self.port))
+                _client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                _client.connect((self.hostname, self.port))
                 logger.info(f"[Main Send Thread] Connected to {self.hostname}:{self.port}")
 
-            self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data,), daemon=True)
+            self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data, _client), daemon=True)
             self.send_handle_threading.start()
             # 3. Wait here until the sender thread exits (e.g., on disconnect)
             self.send_handle_threading.join()
@@ -187,22 +187,21 @@ class UnixSocketServer:
         except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
             logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
             print(f"[Main Send Thread] Connection failed: {e}. Retrying in 0.2 seconds...")
-            time.sleep(2)
 
         finally:
-            if hasattr(self, "client"):
+            if _client:
                 try:
-                    self.client.close()
+                    _client.close()
                 except OSError:
                     pass
+            time.sleep(2)
 
-
-    def handle_client_send(self, out_data):
+    def handle_client_send(self, out_data, _client):
         try:
             # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
             payload = (json.dumps(out_data) + "\n").encode("utf-8")
             # payload = (json.dumps(out_data) + "\n").encode("utf-8")
-            self.client.sendall(payload)
+            _client.sendall(payload)
             # self.client.close()
 
         except (OSError, json.JSONDecodeError) as e:
