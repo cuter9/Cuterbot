@@ -151,9 +151,6 @@ class UnixSocketServer:
             # time.sleep(1)
             _received = False
 
-        # except:
-        #    pass
-
 
     def start_send(self, out_data):
         #socket_path = "/sockets/app.sock"
