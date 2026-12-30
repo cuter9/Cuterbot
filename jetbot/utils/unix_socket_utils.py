@@ -82,7 +82,7 @@ class UnixSocketServer:
         # 1. Start the socket server in a background daemon thread
         self.listener_thread = threading.Thread(target=self.recv_server_worker, daemon=True)
         self.listener_thread.start()
-        self.listener_thread.join()
+        # self.listener_thread.join()
 
         # 2. Your main script continues running immediately without halting!
         print("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
