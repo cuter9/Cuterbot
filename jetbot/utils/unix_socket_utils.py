@@ -110,18 +110,18 @@ class UnixSocketServer:
         while True:
             # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
             # execution pauses on that line until an incoming connection arrives.
-            self.conn, _ = server.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
+            _conn, _ = server.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
             # Spawn a quick handler thread so multiple senders don't block each other either
-            self.recv_handle_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
+            self.recv_handle_threading = threading.Thread(target=self.handle_client_recv, args=(_conn,), daemon=True)
             self.recv_handle_threading.start()
             self.recv_handle_threading.join()
 
 
-    def handle_client_recv(self):
+    def handle_client_recv(self, _conn):
         """Reads one complete JSON message from a connected client."""
         _received = False
         try:
-            with self.conn.makefile("r", encoding="utf-8") as f:
+            with _conn.makefile("r", encoding="utf-8") as f:
                 for line in f:
                     _info = json.loads(line)
                     self.data_queue.put(_info)
@@ -136,7 +136,7 @@ class UnixSocketServer:
             pass
 
         finally:
-            self.conn.close()
+            _conn.close()
 
         while True:
             # Check if new float data arrived from the background thread (non-blocking)
@@ -199,6 +199,8 @@ class UnixSocketServer:
 
     def handle_client_send(self, out_data, _client):
         try:
+            logger.error(f"[Main Send Thread] The data to be sent {out_data}")
+            print(f"[Main Send Thread] The data to be sent {out_data}")
             # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
             payload = (json.dumps(out_data) + "\n").encode("utf-8")
             # payload = (json.dumps(out_data) + "\n").encode("utf-8")
