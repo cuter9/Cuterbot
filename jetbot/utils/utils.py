@@ -12,6 +12,12 @@ from traitlets import HasTraits, Dict, Unicode, List, Float, default, observe
 
 from jetbot.utils.unix_socket_utils import *
 
+LOG_PATH = os.getenv("LOG_PATH", "/var/log/cuterbot/display.log")
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
+                     handlers = [
+                         logging.FileHandler(LOG_PATH, encoding="utf-8"),])
+
 
 def notebooks_dir():
     return pkg_resources.resource_filename('jetbot', 'notebooks')
@@ -178,6 +184,7 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
         while True:
             if self.recv_info:
                 print(f"recv_info : {self.recv_info}")
+                logger.info(f"recv_info : {self.recv_info}")
                 req_keys = list(self.recv_info.keys())
                 if REQUEST in req_keys and self.recv_info[REQUEST] == DATA_REQ:
                     if "time_period" in req_keys:

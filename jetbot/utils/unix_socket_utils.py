@@ -22,7 +22,6 @@ SESSION_ACK = 21
 DATA_ACK = 21
 
 logger = logging.getLogger(__name__)
-
 logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
                      handlers = [
                          logging.FileHandler(LOG_PATH, encoding="utf-8"),])
@@ -91,6 +90,7 @@ class UnixSocketServer:
 
     def handle_client_recv(self):
         """Reads one complete JSON message from a connected client."""
+        _received = False
         try:
             with self.conn.makefile("r", encoding="utf-8") as f:
                 for line in f:
@@ -122,6 +122,7 @@ class UnixSocketServer:
             logger.info(f"[Main Receiver Thread] New info is received for next Processing: {self.recv_info}")
             print("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
             # time.sleep(1)
+            _received = False
 
         # except:
         #    pass

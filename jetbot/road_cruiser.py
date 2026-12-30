@@ -128,6 +128,7 @@ class RoadCruiser(HasTraits, UnixSocketServer):
 
         self.request_info = {REQUEST: DATA_REQ, "time_period":[start_time, end_time]}
         self.request()
+        self.start_recv()
 
         # self.pwr_record.power_stats()
         # print("max power: ", self.pwr_record.power_consumption["System"]["max_power"])
