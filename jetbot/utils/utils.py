@@ -10,7 +10,7 @@ import os
 
 from traitlets import HasTraits, Dict, Unicode, List, Float, default, observe
 
-from jetbot import unix_socket_recv
+from jetbot.utils.unix_socket_utils import *
 
 
 def notebooks_dir():
@@ -81,7 +81,7 @@ def get_power_states():
         return in_curr, in_volt, in_pwr
 
 COLS = ["time", "current", "voltage", "power"]
-class PowerStatsManager(HasTraits):
+class PowerStatsManager(HasTraits, UnixSocketServer):
     power_in = List(trait=Float(), default_value=[]).tag(config=True)
     power_consumption = Dict(
         key_trait=Unicode(), value_trait=Dict(
@@ -100,15 +100,19 @@ class PowerStatsManager(HasTraits):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
         self.system_in = pd.DataFrame(columns=COLS).astype(float)
         self.cpu = pd.DataFrame(columns=COLS).astype(float)
         self.gpu = pd.DataFrame(columns=COLS).astype(float)
         self._running = False
+        self._thread_listen = None
         self._thread = None
         self.avg_power = None
         self.max_power = None
         self.max_current = None
         self.min_volt = None
+
+        # self.socket_server = UnixSocketServer()
 
     def __del__(self):
         self.stop()
@@ -124,6 +128,11 @@ class PowerStatsManager(HasTraits):
         self._running = True
         self._thread = threading.Thread(target=self._run)
         self._thread.start()
+
+        self.setup_session()
+        self._thread_listen = threading.Thread(target=self.listen_request)
+        self._thread_listen.start()
+
         print("Thread for power record is started ")
 
     @observe("power_in")
@@ -141,6 +150,9 @@ class PowerStatsManager(HasTraits):
             return
         self._running = False
         self._thread.join()
+        self._thread_listen.join()
+        self.stop_session()
+
         print("Thread for power record is stopped")
 
     def power_stats(self, start_time, end_time):
@@ -154,4 +166,26 @@ class PowerStatsManager(HasTraits):
         self.power_consumption["System"]["max_current"].append(float(window_df["current"].max()))
         self.power_consumption["System"]["min_voltage"].append(float(window_df["voltage"].min()))
 
-    def
+    def publish_power_stats(self, time_period):
+        start_time = time_period[0]
+        end_time = time_period[1]
+        self.power_stats(start_time, end_time)
+        self.ack_info = {ACKNOWLEDGE:DATA_ACK, "power consumption": self.power_consumption}
+        self.acknowledge()
+
+    def listen_request(self):
+        while True:
+            if self.recv_info:
+                print(f"recv_info : {self.recv_info}")
+                req_keys = list(self.recv_info.keys())
+                if REQUEST in req_keys and self.recv_info.keys[REQUEST] == DATA_REQ:
+                    if "time_period" in req_keys:
+                        self.publish_power_stats(self.recv_info["time_period"])
+            time.sleep(0.1)
+
+
+
+
+
+
+

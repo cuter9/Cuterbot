@@ -14,9 +14,10 @@ import traitlets
 from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
-from jetbot.utils.unix_socket_utils import unix_socket_recv
+from jetbot.utils.unix_socket_utils import *
 
-class RoadCruiser(HasTraits):
+
+class RoadCruiser(HasTraits, UnixSocketServer):
     cruiser_model = Unicode(default_value='').tag(config=True)
     type_cruiser_model = Unicode(default_value='').tag(config=True)
     cruiser_model_preprocess = Unicode(default_value='').tag(config=True)
@@ -61,7 +62,8 @@ class RoadCruiser(HasTraits):
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
         self.rc_is_loaded = True
-        # self.pwr_record = PowerRecord()
+
+        # self.setup_session(request=True)    # request connection session to PowerStatsManager
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
@@ -123,7 +125,9 @@ class RoadCruiser(HasTraits):
         # xy = self.cruiser_model_pth(self.preprocess_rc(self.cap_image.value)).detach().float().cpu().numpy().flatten()
         end_time = time.time()
         self.execution_time_rc["model"].append(end_time - start_time)
-        power_stats_recv([start_time, end_time])
+
+        self.request_info = {REQUEST: DATA_REQ, "time_period":[start_time, end_time]}
+        self.request()
 
         # self.pwr_record.power_stats()
         # print("max power: ", self.pwr_record.power_consumption["System"]["max_power"])
@@ -171,6 +175,7 @@ class RoadCruiser(HasTraits):
             if self.init_sensor_rc:
                 self.capturer.unobserve_all()
                 self.capturer.observe(self.execute_rc, names='value')
+            self.setup_session(request=True)
         else:
             print("The model can not be loaded, start stopping!")
             self.stop_rc()
@@ -198,4 +203,5 @@ class RoadCruiser(HasTraits):
                        "Controller")
         # plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
         # plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
-        # self.pwr_record.stop()
+
+        self.stop_session()

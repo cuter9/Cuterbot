@@ -40,7 +40,7 @@ from PIL import Image
 from PIL import ImageDraw
 from PIL import ImageFont
 
-from jetbot.utils.utils import PowerRecord
+from jetbot.utils.utils import PowerStatsManager
 
 # Scan for devices on I2C bus
 # addresses = qwiic.scan()
@@ -70,7 +70,7 @@ def get_power_in(change):
     power_in = change["new"]
 
 # power states operation
-pwr_record = PowerRecord()
+pwr_record = PowerStatsManager()
 pwr_record.observe(get_power_in,"power_in")
 pwr_record.start()
 
