@@ -23,7 +23,7 @@ class UnixSocketServer:
     def __init__(self):
         self.parsed = urlparse(APP_HOST)
         self.scheme = self.parsed.scheme
-        self.socket_path = self.parsed.path  # Extracts "/sockets/app.sock"
+        self.socket_path = self.parsed.path     # Extracts "/sockets/app.sock"
         self.hostname = self.parsed.hostname
         self.port = self.parsed.port
         self.data_queue = queue.Queue()
