@@ -113,7 +113,7 @@ class UnixSocketServer:
             # Simulate your main script doing other tasks
             # print("[Main Receiver Thread] Running main task...")
             if _received:
-                logger.info("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
+                logger.info(f"[Main Receiver Thread] New info is received for next Processing: {self.recv_info}")
                 # print("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
                 # time.sleep(1)
 
@@ -132,7 +132,7 @@ class UnixSocketServer:
             server.bind(self.socket_path)
             os.chmod(self.socket_path, 0o666)
             # print("Receiver is listening on", self.socket_path)
-            logger.info("Receiver is listening on", self.socket_path)
+            logger.info(f"Receiver is listening on {self.socket_path}")
         else:
             server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             server.bind((self.hostname, self.port))
