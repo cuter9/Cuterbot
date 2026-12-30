@@ -137,6 +137,8 @@ class RoadCruiser(HasTraits, UnixSocketServer):
         self.start_recv()
         if ACKNOWLEDGE in list(self.ack_info.keys()) and self.ack_info[ACKNOWLEDGE] == DATA_ACK:
             self.power_consumption_recode.append(self.ack_info["power consumption"])
+            print(f"self.power_consumption_recode: {self.power_consumption_recode}")
+
         # self.pwr_record.power_stats()
         # print("max power: ", self.pwr_record.power_consumption["System"]["max_power"])
         # self.pwr_record.stop()
