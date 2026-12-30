@@ -166,35 +166,36 @@ class UnixSocketServer:
             while not os.path.exists(self.socket_path):
                 time.sleep(0.5)
 
-        # while True:
-        try:
-            if self.scheme == "unix":
-                _client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-                _client.connect(self.socket_path)  # Connects to "/sockets/app.sock"
-                logger.error(f"[Main Send Thread] Connect to {self.socket_path}")
-                print(f"[Main Send Thread] Connect to {self.socket_path}")
+        while True:
+            try:
+                if self.scheme == "unix":
+                    _client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    _client.connect(self.socket_path)  # Connects to "/sockets/app.sock"
+                    logger.error(f"[Main Send Thread] Connect to {self.socket_path}")
+                    print(f"[Main Send Thread] Connect to {self.socket_path}")
 
-            else:
-                _client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                _client.connect((self.hostname, self.port))
-                logger.info(f"[Main Send Thread] Connected to {self.hostname}:{self.port}")
+                else:
+                    _client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                    _client.connect((self.hostname, self.port))
+                    logger.info(f"[Main Send Thread] Connected to {self.hostname}:{self.port}")
 
-            self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data, _client), daemon=True)
-            self.send_handle_threading.start()
-            # 3. Wait here until the sender thread exits (e.g., on disconnect)
-            self.send_handle_threading.join()
+                self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data, _client), daemon=True)
+                self.send_handle_threading.start()
+                # 3. Wait here until the sender thread exits (e.g., on disconnect)
+                self.send_handle_threading.join()
 
-        except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
-            logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
-            print(f"[Main Send Thread] Connection failed: {e}. Retrying in 0.2 seconds...")
+            except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
+                logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
+                print(f"[Main Send Thread] Connection failed: {e}. Retrying in 0.2 seconds...")
 
-        finally:
-            if _client:
-                try:
-                    _client.close()
-                except OSError:
-                    pass
-            time.sleep(2)
+            finally:
+                if _client:
+                    try:
+                        _client.close()
+                    except OSError:
+                        pass
+                time.sleep(2)
+
 
     def handle_client_send(self, out_data, _client):
         try:
