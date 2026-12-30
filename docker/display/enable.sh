@@ -15,6 +15,7 @@ sudo docker run -it -d \
     -v "$HOME"/.Xauthority:/root/.Xauthority \
     -v /sys/bus/i2c/drivers:/sys/bus/i2c/drivers \
     -v app_shared_sockets:/sockets \
+    -v /var/log/cuterbot:/var/log/cuterbot
     --env APP_HOST=unix:///sockets/app.sock \
     "$JETBOT_DOCKER_REMOTE"/jetbot:display-"$JETBOT_VERSION"-"$L4T_VERSION"
 

@@ -7,9 +7,11 @@ import time
 from socketserver import ThreadingMixIn
 from urllib.parse import urlparse
 import threading
+import logging
 
 # Thread-safe queue to pass received data from the socket thread to your main script
 APP_HOST = os.getenv("APP_HOST", "unix:///sockets/app.sock")
+LOG_PATH = os.getenv("LOG_PATH", "/var/log/cuterbot/display.log")
 
 REQUEST = "request"
 SESSION_REQ = 11
@@ -18,6 +20,9 @@ DATA_REQ = 12
 ACKNOWLEDGE = "acknowledge"
 SESSION_ACK = 21
 DATA_ACK = 21
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(filename=LOG_PATH, encoding='utf-8', level=logging.DEBUG, format='%(asctime)s %(message)s')
 
 class UnixSocketServer:
     def __init__(self):
@@ -50,6 +55,7 @@ class UnixSocketServer:
                     self.acknowledge({ACKNOWLEDGE: SESSION_ACK})
                 elif ACKNOWLEDGE in list(self.recv_info.keys()) and self.recv_info[ACKNOWLEDGE] == SESSION_ACK:
                     print("Session setup finished!")
+
                     break
             time.sleep(1)
 
