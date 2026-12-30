@@ -144,13 +144,14 @@ class UnixSocketServer:
         print(f"[Background Receiver Thread] Listening on {self.socket_path}...")
         logger.info(f"[Background Receiver Thread] Listening on {self.socket_path}...")
 
-        # while True:
-        # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
-        # execution pauses on that line until an incoming connection arrives.
-        self.conn, _ = server.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
-        # Spawn a quick handler thread so multiple senders don't block each other either
-        self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
-        self.recv_threading.start()
+        while True:
+            # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
+            # execution pauses on that line until an incoming connection arrives.
+            self.conn, _ = server.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
+            # Spawn a quick handler thread so multiple senders don't block each other either
+            self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
+            self.recv_threading.start()
+            self.recv_threading.join()
 
     def start_send(self, out_data):
         #socket_path = "/sockets/app.sock"
