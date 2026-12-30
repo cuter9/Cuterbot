@@ -115,11 +115,11 @@ class UnixSocketServer:
                 print("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
                 # time.sleep(1)
 
-        except:
-            pass
+        # except:
+        #    pass
 
-        # finally:
-        #     self.conn.close()
+        finally:
+             self.conn.close()
 
     def recv_server_worker(self):
         # socket_path = "/sockets/app.sock"
