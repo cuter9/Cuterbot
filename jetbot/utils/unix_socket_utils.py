@@ -118,6 +118,8 @@ class UnixSocketServer:
             # Spawn a quick handler thread so multiple senders don't block each other either
             self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
             self.recv_threading.start()
+            self.recv_threading.join()
+            self.data_queue.join()
 
     def start_send(self, out_data):
         #socket_path = "/sockets/app.sock"
