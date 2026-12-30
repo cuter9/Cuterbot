@@ -47,60 +47,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0004094571296345" />
-      <entry key="S2" value="1.144882630897581" />
-      <entry key="S5" value="1.5981297751268535" />
-      <entry key="S10" value="2.20504695963381" />
-      <entry key="S30" value="3.2580694176224596" />
-      <entry key="S60" value="4.385532191775658" />
-      <entry key="M2" value="6.341246008060348" />
-      <entry key="M5" value="9.228155730723088" />
-      <entry key="M10" value="11.089164387477974" />
-      <entry key="M15" value="12.09540601463607" />
-      <entry key="M30" value="14.512007853945754" />
-      <entry key="H1" value="23.613063875290486" />
-      <entry key="H2" value="57.27767975106818" />
-      <entry key="H4" value="139.72811560141983" />
-      <entry key="D1" value="625.1637147221546" />
-      <entry key="W1" value="1125.798200876501" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000000001768508" />
+      <entry key="S60" value="1.0000323106341884" />
+      <entry key="M2" value="1.0172121923779096" />
+      <entry key="M5" value="1.8681195781773896" />
+      <entry key="M10" value="4.401191926270243" />
+      <entry key="M15" value="6.501004452552479" />
+      <entry key="M30" value="10.786745107105462" />
+      <entry key="H1" value="20.39133585046879" />
+      <entry key="H2" value="52.90546786977436" />
+      <entry key="H4" value="134.01409032992044" />
+      <entry key="D1" value="621.0538439280494" />
+      <entry key="W1" value="1125.479017850912" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.0993362836146796E-140" />
-      <entry key="S2" value="1.2037062152420169E-35" />
-      <entry key="S5" value="1.0769813958052067E-14" />
-      <entry key="S10" value="1.0377771416856346E-7" />
-      <entry key="S30" value="0.004699316547195772" />
-      <entry key="S60" value="0.06855156123091413" />
-      <entry key="M2" value="0.2618235307051566" />
-      <entry key="M5" value="0.5850641266088891" />
-      <entry key="M10" value="0.7648998014016725" />
-      <entry key="M15" value="0.8368978189193226" />
-      <entry key="M30" value="0.9760645174496875" />
-      <entry key="H1" value="1.7696436314359534" />
-      <entry key="H2" value="5.035447961786628" />
-      <entry key="H4" value="12.321847788227362" />
-      <entry key="D1" value="43.38616288509243" />
-      <entry key="W1" value="73.92052410465904" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.2595513447176747E-189" />
+      <entry key="S5" value="2.754776378468742E-76" />
+      <entry key="S10" value="1.6597519026856812E-38" />
+      <entry key="S30" value="2.5508273120740466E-13" />
+      <entry key="S60" value="5.050571563767853E-7" />
+      <entry key="M2" value="7.106737341261353E-4" />
+      <entry key="M5" value="0.05503869219582771" />
+      <entry key="M10" value="0.23460478517847633" />
+      <entry key="M15" value="0.38062208268460274" />
+      <entry key="M30" value="0.6582476206263008" />
+      <entry key="H1" value="1.4532529185561112" />
+      <entry key="H2" value="4.563161139319061" />
+      <entry key="H4" value="11.729775125645153" />
+      <entry key="D1" value="43.03153947785685" />
+      <entry key="W1" value="73.83390582745308" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7737824967711949" />
-      <entry key="MS500" value="0.9503845442329193" />
-      <entry key="S2" value="1.12984488550769" />
-      <entry key="S5" value="1.5891000119528635" />
-      <entry key="S10" value="2.1984344984955695" />
-      <entry key="S30" value="3.2589854932728053" />
-      <entry key="S60" value="4.448841027524998" />
-      <entry key="M2" value="6.595398230371995" />
-      <entry key="M5" value="9.806161982798267" />
-      <entry key="M10" value="11.848998710507905" />
-      <entry key="M15" value="12.92833744910987" />
-      <entry key="M30" value="15.485345534762157" />
-      <entry key="H1" value="25.37965925653336" />
-      <entry key="H2" value="62.30773056754105" />
-      <entry key="H4" value="152.04183126910849" />
-      <entry key="D1" value="668.5432054781305" />
-      <entry key="W1" value="1199.71709496382" />
+      <entry key="MS100" value="6.54870227845856E-11" />
+      <entry key="MS500" value="0.00918821289289816" />
+      <entry key="S2" value="0.3096048549838459" />
+      <entry key="S5" value="0.6256379796923532" />
+      <entry key="S10" value="0.7909728059120321" />
+      <entry key="S30" value="0.9248128401918998" />
+      <entry key="S60" value="0.9617046753835308" />
+      <entry key="M2" value="0.9985507567051468" />
+      <entry key="M5" value="1.914708394321294" />
+      <entry key="M10" value="4.63034249510269" />
+      <entry key="M15" value="6.8772205471048915" />
+      <entry key="M30" value="11.441851894422129" />
+      <entry key="H1" value="21.841434355098073" />
+      <entry key="H2" value="57.4634124451946" />
+      <entry key="H4" value="145.73596126042273" />
+      <entry key="D1" value="664.0787386725791" />
+      <entry key="W1" value="1199.3112916938703" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -164,14 +164,6 @@
       <workItem from="1798039921634" duration="63620000" />
       <workItem from="1798361466292" duration="121000" />
       <workItem from="1798509062368" duration="6060000" />
-    </task>
-    <task id="LOCAL-00020" summary="revise subfix files name motor, robot, stats with ic2_0">
-      <option name="closed" value="true" />
-      <created>1797743412522</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1797743412522</updated>
     </task>
     <task id="LOCAL-00021" summary="revise subfix files name motor, robot, stats with ic2_0">
       <option name="closed" value="true" />
@@ -557,7 +549,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798628187901</updated>
     </task>
-    <option name="localTasksCounter" value="69" />
+    <task id="LOCAL-00069" summary="add traitlets for execution_time_rc and power_consumption_rc">
+      <option name="closed" value="true" />
+      <created>1798630647302</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
+      <option name="project" value="LOCAL" />
+      <updated>1798630647302</updated>
+    </task>
+    <option name="localTasksCounter" value="70" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
