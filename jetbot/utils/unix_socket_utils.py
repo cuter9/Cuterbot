@@ -22,7 +22,13 @@ SESSION_ACK = 21
 DATA_ACK = 21
 
 logger = logging.getLogger(__name__)
-logging.basicConfig(filename=LOG_PATH, encoding='utf-8', level=logging.DEBUG, format='%(asctime)s %(message)s')
+
+logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
+                     handlers = [
+                         logging.FileHandler(LOG_PATH, encoding="utf-8"),
+                         logging.StreamHandler(),
+                     ],)
+
 
 class UnixSocketServer:
     def __init__(self):
@@ -54,7 +60,7 @@ class UnixSocketServer:
                 if REQUEST in list(self.recv_info.keys()) and self.recv_info[REQUEST] == SESSION_REQ:
                     self.acknowledge({ACKNOWLEDGE: SESSION_ACK})
                 elif ACKNOWLEDGE in list(self.recv_info.keys()) and self.recv_info[ACKNOWLEDGE] == SESSION_ACK:
-                    print("Session setup finished!")
+                    # print("Session setup finished!")
                     logger.info("Session setup finished!")
                     break
 
@@ -63,7 +69,7 @@ class UnixSocketServer:
             if request:     # try request 10 times
                 n += 1
                 if  n>= 10:
-                    print(f"Session setup request tries for {n} times failed!")
+                    # print(f"Session setup request tries for {n} times failed!")
                     logger.debug(f"Session setup request tries for {n} times failed!")
                     break
 
@@ -81,7 +87,7 @@ class UnixSocketServer:
         self.listener_thread.start()
 
         # 2. Your main script continues running immediately without halting!
-        print("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
+        # print("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
         logger.info("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
 
 
@@ -94,7 +100,7 @@ class UnixSocketServer:
                     self.data_queue.put(_info)
                 if self.data_queue:
                     logger.info(f"Raw received data: {self.recv_info}")
-                    print(f"Raw received data: {self.recv_info}")
+                    # print(f"Raw received data: {self.recv_info}")
                     _received = True
 
             while True:
@@ -108,7 +114,7 @@ class UnixSocketServer:
             # print("[Main Receiver Thread] Running main task...")
             if _received:
                 logger.info("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
-                print("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
+                # print("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
                 # time.sleep(1)
 
         except:
@@ -125,13 +131,14 @@ class UnixSocketServer:
             server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             server.bind(self.socket_path)
             os.chmod(self.socket_path, 0o666)
-            print("Receiver is listening on", self.socket_path)
+            # print("Receiver is listening on", self.socket_path)
+            logger.info("Receiver is listening on", self.socket_path)
         else:
             server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             server.bind((self.hostname, self.port))
 
         server.listen(5)
-        print(f"[Background Receiver Thread] Listening on {self.socket_path}...")
+        # print(f"[Background Receiver Thread] Listening on {self.socket_path}...")
         logger.info(f"[Background Receiver Thread] Listening on {self.socket_path}...")
 
         while True:
@@ -177,7 +184,7 @@ class UnixSocketServer:
 
             except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
                 logger.error(f"Connection failed: {e}. Retrying in 2 seconds...")
-                print(f"Connection failed: {e}. Retrying in 0.2 seconds...")
+                # print(f"Connection failed: {e}. Retrying in 0.2 seconds...")
                 time.sleep(0.2)
 
             finally:
