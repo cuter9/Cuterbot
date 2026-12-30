@@ -72,7 +72,7 @@ class UnixSocketServer:
                     break
 
     def stop_session(self):
-        self.send_handle_threading.join()
+        # self.send_handle_threading.join()
         self.send_threading.join()
         self.recv_threading.join()
         self.conn.close()
@@ -80,13 +80,14 @@ class UnixSocketServer:
     def start_recv(self, *args, **kwargs):
         # socket_path = "/sockets/app.sock"
         # 1. Start the socket server in a background daemon thread
-        self.listener_thread = threading.Thread(target=self.recv_server_worker, daemon=True)
-        self.listener_thread.start()
+        self.recv_threading = threading.Thread(target=self.recv_server_worker, daemon=True)
+        self.recv_threading.start()
         # self.listener_thread.join()
 
         # 2. Your main script continues running immediately without halting!
         print("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
         logger.info("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
+
 
     def recv_server_worker(self):
         # socket_path = "/sockets/app.sock"
@@ -111,9 +112,10 @@ class UnixSocketServer:
             # execution pauses on that line until an incoming connection arrives.
             self.conn, _ = server.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
             # Spawn a quick handler thread so multiple senders don't block each other either
-            self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
-            self.recv_threading.start()
-            self.recv_threading.join()
+            self.recv_handle_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
+            self.recv_handle_threading.start()
+            self.recv_handle_threading.join()
+
 
     def handle_client_recv(self):
         """Reads one complete JSON message from a connected client."""
@@ -157,6 +159,7 @@ class UnixSocketServer:
         self.send_threading = threading.Thread(target=self.send_server_worker, args=(out_data,), daemon=True)
         self.send_threading.start()
 
+
     def send_server_worker(self, out_data):
         # Wait for the socket file to be created by the receiver container
         if self.scheme == "unix":
@@ -175,7 +178,7 @@ class UnixSocketServer:
             self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data,), daemon=True)
             self.send_handle_threading.start()
             # 3. Wait here until the sender thread exits (e.g., on disconnect)
-            # self.send_handle_threading.join()
+            self.send_handle_threading.join()
 
         except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
             logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
@@ -198,8 +201,10 @@ class UnixSocketServer:
             logger.error(f"[Main Send Thread] Sending data failed: {e}")
             pass
 
+
     def request(self):
         self.start_send(self.request_info)
+
 
     def acknowledge(self):
         self.start_send(self.ack_info)
