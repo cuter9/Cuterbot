@@ -175,7 +175,7 @@ class RoadCruiser(HasTraits, UnixSocketServer):
             if self.init_sensor_rc:
                 self.capturer.unobserve_all()
                 self.capturer.observe(self.execute_rc, names='value')
-            self.setup_session(request=True)
+            # self.setup_session(request=True)
         else:
             print("The model can not be loaded, start stopping!")
             self.stop_rc()

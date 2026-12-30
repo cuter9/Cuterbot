@@ -129,7 +129,7 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
         self._thread = threading.Thread(target=self._run)
         self._thread.start()
 
-        self.setup_session()
+        # self.setup_session()
         self._thread_listen = threading.Thread(target=self.listen_request)
         self._thread_listen.start()
 
@@ -174,6 +174,7 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
         self.acknowledge()
 
     def listen_request(self):
+        self.start_recv()
         while True:
             if self.recv_info:
                 print(f"recv_info : {self.recv_info}")
@@ -181,7 +182,7 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
                 if REQUEST in req_keys and self.recv_info.keys[REQUEST] == DATA_REQ:
                     if "time_period" in req_keys:
                         self.publish_power_stats(self.recv_info["time_period"])
-            time.sleep(0.1)
+            time.sleep(1)
 
 
 
