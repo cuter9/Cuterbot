@@ -61,7 +61,7 @@ class UnixSocketServer:
                     self.acknowledge({ACKNOWLEDGE: SESSION_ACK})
                 elif ACKNOWLEDGE in list(self.recv_info.keys()) and self.recv_info[ACKNOWLEDGE] == SESSION_ACK:
                     # print("Session setup finished!")
-                    logger.info("Session setup finished!")
+                    logger.info("[Session Setup] Session setup finished!")
                     break
 
             time.sleep(1)
@@ -70,7 +70,7 @@ class UnixSocketServer:
                 n += 1
                 if  n>= 10:
                     # print(f"Session setup request tries for {n} times failed!")
-                    logger.debug(f"Session setup request tries for {n} times failed!")
+                    logger.debug(f"[Session Setup] Session setup request tries for {n} times failed!")
                     break
 
     def stop_session(self):
@@ -90,7 +90,6 @@ class UnixSocketServer:
         # print("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
         logger.info("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
 
-
     def handle_client_recv(self):
         """Reads one complete JSON message from a connected client."""
         try:
@@ -99,7 +98,7 @@ class UnixSocketServer:
                     _info = json.loads(line)
                     self.data_queue.put(_info)
                 if self.data_queue:
-                    logger.info(f"Raw received data: {self.recv_info}")
+                    logger.info(f"[Main Receiver Thread] Raw received data: {self.recv_info}")
                     # print(f"Raw received data: {self.recv_info}")
                     _received = True
 
@@ -132,7 +131,7 @@ class UnixSocketServer:
             server.bind(self.socket_path)
             os.chmod(self.socket_path, 0o666)
             # print("Receiver is listening on", self.socket_path)
-            logger.info(f"Receiver is listening on {self.socket_path}")
+            logger.info(f"[Main Receiver Thread] Receiver is listening on {self.socket_path}")
         else:
             server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             server.bind((self.hostname, self.port))
@@ -148,7 +147,6 @@ class UnixSocketServer:
             # Spawn a quick handler thread so multiple senders don't block each other either
             self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
             self.recv_threading.start()
-
 
     def start_send(self, out_data):
         #socket_path = "/sockets/app.sock"
@@ -183,7 +181,7 @@ class UnixSocketServer:
                 self.send_handle_threading.join()
 
             except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
-                logger.error(f"Connection failed: {e}. Retrying in 2 seconds...")
+                logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
                 # print(f"Connection failed: {e}. Retrying in 0.2 seconds...")
                 time.sleep(0.2)
 
