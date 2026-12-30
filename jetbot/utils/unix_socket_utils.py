@@ -55,21 +55,24 @@ class UnixSocketServer:
                     self.acknowledge({ACKNOWLEDGE: SESSION_ACK})
                 elif ACKNOWLEDGE in list(self.recv_info.keys()) and self.recv_info[ACKNOWLEDGE] == SESSION_ACK:
                     print("Session setup finished!")
-
+                    logger.info("Session setup finished!")
                     break
+
             time.sleep(1)
 
             if request:     # try request 10 times
                 n += 1
                 if  n>= 10:
-                    print(f"Session request try for {n} times failed!")
+                    print(f"Session setup request tries for {n} times failed!")
+                    logger.debug(f"Session setup request tries for {n} times failed!")
                     break
 
     def stop_session(self):
-        self.listener_thread.stop()
-        self.recv_threading.stop()
+        self.send_handle_threading.join()
+        self.send_threading.join()
+        self.recv_threading.join()
         self.conn.close()
-        self.send_thread.stop()
+
 
     def start_recv(self, *args, **kwargs):
         # socket_path = "/sockets/app.sock"
@@ -78,7 +81,9 @@ class UnixSocketServer:
         self.listener_thread.start()
 
         # 2. Your main script continues running immediately without halting!
-        print("[Main Thread] Doing other work right away...")
+        print("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
+        logger.info("[Main Receiver Thread] Background receiver Started! Doing other work right away...")
+
 
     def handle_client_recv(self):
         """Reads one complete JSON message from a connected client."""
@@ -87,20 +92,30 @@ class UnixSocketServer:
                 for line in f:
                     _info = json.loads(line)
                     self.data_queue.put(_info)
-        finally:
-            self.conn.close()
+                if self.data_queue:
+                    logger.info(f"Raw received data: {self.recv_info}")
+                    print(f"Raw received data: {self.recv_info}")
+                    _received = True
 
-        while True:
-            # Check if new float data arrived from the background thread (non-blocking)
-            try:
-                self.recv_info = self.data_queue.get_nowait()
-                print("[Main Thread] Processing new info:", self.recv_info)
-            except queue.Empty:
-                pass
+            while True:
+                # Check if new float data arrived from the background thread (non-blocking)
+                try:
+                    self.recv_info = self.data_queue.get_nowait()
+                except queue.Empty:
+                    break
 
             # Simulate your main script doing other tasks
-            print("[Main Thread] Running main task...")
-            # time.sleep(1)
+            # print("[Main Receiver Thread] Running main task...")
+            if _received:
+                logger.info("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
+                print("[Main Receiver Thread] New info is received for next Processing:", self.recv_info)
+                # time.sleep(1)
+
+        except:
+            pass
+
+        # finally:
+        #     self.conn.close()
 
     def recv_server_worker(self):
         # socket_path = "/sockets/app.sock"
@@ -110,36 +125,35 @@ class UnixSocketServer:
             server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             server.bind(self.socket_path)
             os.chmod(self.socket_path, 0o666)
-            print("Listening on", self.socket_path)
+            print("Receiver is listening on", self.socket_path)
         else:
             server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             server.bind((self.hostname, self.port))
 
         server.listen(5)
-        print(f"[Background Thread] Listening on {self.socket_path}...")
-        # raw_data = []
+        print(f"[Background Receiver Thread] Listening on {self.socket_path}...")
+        logger.info(f"[Background Receiver Thread] Listening on {self.socket_path}...")
+
         while True:
-            # Freezes ONLY this background thread until a sender connects
+            # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
+            # execution pauses on that line until an incoming connection arrives.
             self.conn, _ = server.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
             # Spawn a quick handler thread so multiple senders don't block each other either
             self.recv_threading = threading.Thread(target=self.handle_client_recv, daemon=True)
             self.recv_threading.start()
-            self.recv_threading.join()
-            self.data_queue.join()
+
 
     def start_send(self, out_data):
         #socket_path = "/sockets/app.sock"
-        listener_thread = threading.Thread(
-            target=self.send_server_worker, args=(out_data,), daemon=True
-        )
-        listener_thread.start()
+        self.send_threading = threading.Thread(target=self.send_server_worker, args=(out_data,), daemon=True)
+        self.send_threading.start()
 
     def handle_client_send(self, out_data):
         # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
         payload = (json.dumps(out_data) + "\n").encode("utf-8")
         # payload = (json.dumps(out_data) + "\n").encode("utf-8")
         self.client.sendall(payload)
-        self.client.close()
+        # self.client.close()
 
     def send_server_worker(self, out_data):
         # Wait for the socket file to be created by the receiver container
@@ -148,15 +162,27 @@ class UnixSocketServer:
                 time.sleep(0.5)
 
         while True:
-            if self.scheme == "unix":
-                self.client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-                self.client.connect(self.socket_path)  # Connects to "/sockets/app.sock"
-            else:
-                self.client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                self.client.connect((self.hostname, self.port))
+            try:
+                if self.scheme == "unix":
+                    self.client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    self.client.connect(self.socket_path)  # Connects to "/sockets/app.sock"
+                else:
+                    self.client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                    self.client.connect((self.hostname, self.port))
 
-            self.send_thread = threading.Thread(target=self.handle_client_send, args=(out_data,), daemon=True)
-            self.send_thread.start()
+                self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data,), daemon=True)
+                self.send_handle_threading.start()
+                # 3. Wait here until the sender thread exits (e.g., on disconnect)
+                self.send_handle_threading.join()
+
+            except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
+                logger.error(f"Connection failed: {e}. Retrying in 2 seconds...")
+                print(f"Connection failed: {e}. Retrying in 2 seconds...")
+                time.sleep(2)
+
+            finally:
+                if hasattr(self, "client"):
+                    self.client.close()
 
     def request(self):
         self.start_send(self.request_info)
