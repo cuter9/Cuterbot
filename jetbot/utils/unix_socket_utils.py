@@ -203,7 +203,6 @@ class UnixSocketSession:
         self.handle_sending()
 
 
-
     def close(self, wait: bool = True):
         """Unblocks the reader thread and optionally waits for it to finish."""
         if not self._closed:
