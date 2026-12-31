@@ -180,7 +180,7 @@ class PowerStatsManager(HasTraits, UnixSocketSession):
         self.ack_info = {ACKNOWLEDGE:DATA_ACK, "power consumption": self.power_consumption}
         print(f"ack_info : {self.ack_info}")
         logger.info(f"ack_info : {self.ack_info}")
-        self.acknowledge()
+        # self.acknowledge()
 
     def listen_request(self):
         # self.start_recv()

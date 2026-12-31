@@ -192,6 +192,16 @@ class UnixSocketSession:
             self.close()
             return False
 
+    def request(self):
+        self.out_data = self.request_info
+        self.handle_sending()
+
+
+    def acknowledge(self):
+        self.out_data = self.ack_info
+        self.handle_sending()
+
+
 
     def close(self, wait: bool = True):
         """Unblocks the reader thread and optionally waits for it to finish."""
