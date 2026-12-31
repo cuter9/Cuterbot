@@ -87,7 +87,7 @@ def get_power_states():
         return in_curr, in_volt, in_pwr
 
 COLS = ["time", "current", "voltage", "power"]
-class PowerStatsManager(HasTraits, UnixSocketServer):
+class PowerStatsManager(HasTraits, UnixSocketSession):
     power_in = List(trait=Float(), default_value=[]).tag(config=True)
     power_consumption = Dict(
         key_trait=Unicode(), value_trait=Dict(
@@ -106,6 +106,7 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        UnixSocketSession.__init__(self, role='Server')
 
         self.system_in = pd.DataFrame(columns=COLS).astype(float)
         self.cpu = pd.DataFrame(columns=COLS).astype(float)
@@ -182,7 +183,7 @@ class PowerStatsManager(HasTraits, UnixSocketServer):
         self.acknowledge()
 
     def listen_request(self):
-        self.start_recv()
+        # self.start_recv()
         while True:
             if self.recv_info:
                 print(f"recv_info : {self.recv_info}")
