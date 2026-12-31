@@ -192,6 +192,7 @@ class UnixSocketSession:
             self.close()
             return False
 
+
     def request(self):
         self.out_data = self.request_info
         self.handle_sending()
