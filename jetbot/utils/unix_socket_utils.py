@@ -51,7 +51,7 @@ class UnixSocketSession:
         self.send_lock = threading.Lock()  # Rule 1: Protects sendall()
         # self.recv_queue = queue.Queue()
         self._closed = False
-        self.out_data_queue = queue.Queue()
+        self.out_data = None
         self.recv_handle_threading = None
         self.server_setup_threading = None
 
@@ -105,6 +105,10 @@ class UnixSocketSession:
 
     def setup_client_session(self):
         # socket_path = "/sockets/app.sock"
+        # 1. Wait for the server's .sock file and connect
+        while not os.path.exists(self.socket_path):
+            time.sleep(0.5)
+
         if self.scheme == "unix":
             self.session = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             # setup client session
@@ -176,10 +180,10 @@ class UnixSocketSession:
         if self._closed:
             return False
         try:
-            print(f"[Send Handler for {self.role}] The data to be sent {self.out_data_queue}")
-            logger.error(f"[Send Handler for {self.role}] The data to be sent {self.out_data_queue}")
+            print(f"[Send Handler for {self.role}] The data to be sent {self.out_data}")
+            logger.error(f"[Send Handler for {self.role}] The data to be sent {self.out_data}")
             # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
-            payload = (json.dumps(self.out_data_queue) + "\n").encode("utf-8")
+            payload = (json.dumps(self.out_data) + "\n").encode("utf-8")
             with self.send_lock:
                 self.master.sendall(payload)
 
