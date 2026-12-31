@@ -48,6 +48,7 @@ class UnixSocketServer:
         self.server = None
         self.server_setup()
         self.client = None
+        self.setup_client()
 
     def server_setup(self):
         # socket_path = "/sockets/app.sock"
