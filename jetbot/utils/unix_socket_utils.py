@@ -233,7 +233,7 @@ class UnixSocketServer:
                     _client.connect((self.hostname, self.port))
                     logger.info(f"[Main Send Thread] Connected to {self.hostname}:{self.port}")
                  """
-                self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data, _client), daemon=True)
+                self.send_handle_threading = threading.Thread(target=self.handle_client_send, args=(out_data,), daemon=True)
                 self.send_handle_threading.start()
                 # 3. Wait here until the sender thread exits (e.g., on disconnect)
                 self.send_handle_threading.join()
