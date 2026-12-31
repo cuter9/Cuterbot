@@ -173,25 +173,39 @@ class UnixSocketServer:
         #    _received = False
 
     def setup_client(self):
-        try:
-            if self.scheme == "unix":
-                self.client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-                self.client.connect(self.socket_path)  # Connects to "/sockets/app.sock"
-                logger.error(f"[Main Send Thread] Connect to {self.socket_path}")
-                print(f"[Main Send Thread] Connect to {self.socket_path}")
+        if self.scheme == "unix":
+            while not os.path.exists(self.socket_path):
+                logger.error(f"[Main Send Thread] Unix Socket does not exits, Recheck in 0.5 seconds...")
+                print(f"[Main Send Thread] Unix Socket does not exits, Recheck in 0.5 seconds...")
+                time.sleep(0.5)
+        n = 0
+        while True:
 
-            else:
-                self.client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                self.client.connect((self.hostname, self.port))
-                logger.info(f"[Main Send Thread] Connected to {self.hostname}:{self.port}")
+            if n >= 10:
+                logger.error(f"[Main Send Thread] Creating Client tries {n} failed tries")
+                print(f"[Main Send Thread] Creating Client tries {n} failed ")
+                break
 
-        except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
-            logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
-            print(f"[Main Send Thread] Connection failed: {e}. Retrying in 0.2 seconds...")
-            pass
+            n += 1
+            try:
+                if self.scheme == "unix":
+                    self.client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    self.client.connect(self.socket_path)  # Connects to "/sockets/app.sock"
+                    logger.error(f"[Main Send Thread] Connect to {self.socket_path}")
+                    print(f"[Main Send Thread] Connect to {self.socket_path}")
 
-        finally:
-            time.sleep(2)
+                else:
+                    self.client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                    self.client.connect((self.hostname, self.port))
+                    logger.info(f"[Main Send Thread] Connected to {self.hostname}:{self.port}")
+
+            except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
+                logger.error(f"[Main Send Thread] Creat Client failed: {e}. Retrying in 2 seconds...")
+                print(f"[Main Send Thread] Creat Client failed: {e}. Retrying in 2 seconds...")
+                pass
+
+            finally:
+                time.sleep(2)
 
 
     def start_send(self, out_data):
@@ -201,9 +215,9 @@ class UnixSocketServer:
 
     def send_server_worker(self, out_data):
         # Wait for the socket file to be created by the receiver container
-        if self.scheme == "unix":
-            while not os.path.exists(self.socket_path):
-                time.sleep(0.5)
+        #if self.scheme == "unix":
+        #    while not os.path.exists(self.socket_path):
+        #        time.sleep(0.5)
 
         while True:
             try:
@@ -224,9 +238,9 @@ class UnixSocketServer:
                 # 3. Wait here until the sender thread exits (e.g., on disconnect)
                 self.send_handle_threading.join()
 
-            except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
-                logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
-                print(f"[Main Send Thread] Connection failed: {e}. Retrying in 0.2 seconds...")
+           # except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
+           #     logger.error(f"[Main Send Thread] Connection failed: {e}. Retrying in 2 seconds...")
+           #     print(f"[Main Send Thread] Connection failed: {e}. Retrying in 0.2 seconds...")
 
             finally:
                 time.sleep(2)
@@ -240,7 +254,7 @@ class UnixSocketServer:
 
 
 
-    def handle_client_send(self, out_data, _client):
+    def handle_client_send(self, out_data,):
         try:
             logger.error(f"[Main Send Thread] The data to be sent {out_data}")
             print(f"[Main Send Thread] The data to be sent {out_data}")
