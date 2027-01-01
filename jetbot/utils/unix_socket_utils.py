@@ -32,7 +32,7 @@ logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
                      ],)
 
 class UnixSocketSession(HasTraits):
-    receive_instant = Bool(default_value=False).tag(config=True)
+    flag_receive_instant = Bool(default_value=False).tag(config=True)
     """
     instant_info = Dict(
         key_trait=Unicode(), value_trait=Dict(
@@ -180,7 +180,7 @@ class UnixSocketSession(HasTraits):
                         if line.strip():
                             _info = json.loads(line)
                             self.instant_info = _info
-                            self.receive_instant = not self.receive_instant
+                            self.flag_receive_instant = not self.flag_receive_instant
                             self.in_data_queue.put(_info, timeout=0.5)
 
                 time.sleep(0.5)
