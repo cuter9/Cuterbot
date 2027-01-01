@@ -137,8 +137,8 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         self._thread.start()
 
         # self.setup_session()
-        self._thread_listen = threading.Thread(target=self.listen_request)
-        self._thread_listen.start()
+        # self._thread_listen = threading.Thread(target=self.listen_request)
+        # self._thread_listen.start()
 
         print("Thread for power record is started ")
 
