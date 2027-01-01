@@ -14,9 +14,11 @@ from jetbot.utils.unix_socket_utils import *
 
 LOG_PATH = os.getenv("LOG_PATH", "/var/log/cuterbot/display.log")
 logger = logging.getLogger(__name__)
-logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s',
                      handlers = [
-                         logging.FileHandler(LOG_PATH, encoding="utf-8"),])
+                         logging.FileHandler(LOG_PATH, encoding="utf-8"),
+                         logging.StreamHandler(),
+                     ])
 
 
 def notebooks_dir():
