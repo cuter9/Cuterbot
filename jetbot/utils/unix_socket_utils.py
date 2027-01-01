@@ -120,7 +120,7 @@ class UnixSocketSession(HasTraits):
 
     def setup_client_session(self):
         # socket_path = "/sockets/app.sock"
-        # 1. Wait for the server's .sock file and connect
+        # 1. Wait for the server's .sock file is released for session connection
         while not os.path.exists(self.socket_path):
             time.sleep(0.5)
 
