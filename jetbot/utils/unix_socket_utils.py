@@ -8,7 +8,7 @@ import threading
 import logging
 from traitlets import HasTraits, Dict, Unicode, List, Float, default
 
-# Thread-safe queue to pass received data from the socket thread to your main script
+# socket_path = "/sockets/app.sock"
 APP_HOST = os.getenv("APP_HOST", "unix:///sockets/app.sock")
 LOG_PATH = os.getenv("LOG_PATH", "/var/log/cuterbot/display.log")
 
@@ -92,7 +92,6 @@ class UnixSocketSession(HasTraits):
             # logger.info(f"[Session SetUp for {self.role}] Session setup is finished on socket --> {self.socket_path}")
 
     def setup_server_session(self):
-        # socket_path = "/sockets/app.sock"
         if self.scheme == "unix":
             # Atomically remove stale socket without a race condition
             try:
@@ -128,7 +127,6 @@ class UnixSocketSession(HasTraits):
 
 
     def setup_client_session(self):
-        # socket_path = "/sockets/app.sock"
         # 1. Wait for the server's .sock file is released for session connection
         while not os.path.exists(self.socket_path):
             time.sleep(0.5)
@@ -234,7 +232,7 @@ class UnixSocketSession(HasTraits):
 
         try:
             # print(f"[Send Handler for {self.role}] The data to be sent {self.out_data}")
-            logger.error(f"[Send Handler for {self.role}] The data to be sent {self.out_data}")
+            logger.error(f"[Send Handler for {self.role}] The data to be sent : {self.out_data}")
             # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
             payload = (json.dumps(self.out_data) + "\n").encode("utf-8")
             with self.send_lock:
