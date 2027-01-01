@@ -177,6 +177,7 @@ class UnixSocketSession(HasTraits):
                     logger.info(f"[Receiving Handler for {self.role}] Start Loading Received Data!")
                     for line in f:
                         if self._closed:
+                            logger.info(f"[Receiving Handler for {self.role}] Receiving Handler is closed before reading!")
                             break
                         if line.strip():
                             _info = json.loads(line)
