@@ -6,7 +6,7 @@ import time
 from urllib.parse import urlparse
 import threading
 import logging
-from traitlets import HasTraits, Dict, Unicode, List, Float
+from traitlets import HasTraits, Dict, Unicode, List, Float, default
 
 # Thread-safe queue to pass received data from the socket thread to your main script
 APP_HOST = os.getenv("APP_HOST", "unix:///sockets/app.sock")
@@ -36,11 +36,17 @@ class UnixSocketSession(HasTraits):
             value_trait=List(Float()),
         ),).tag(config=True)
 
+    @default("instant_info")
+    def _default_instant_info(self):
+        # Runs fresh for every new PowerMonitor() instance
+        return {
+            "System": {"start_time": [], "end_time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
+            "CPU": {"start_time": [], "end_time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
+            "GPU": {"start_time": [], "end_time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
+        }
+
     def __init__(self, role: str = "Server", max_queue_size: int = 1000, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-        # self.master = None
-
         self.role = role
         self.sock = None
         self.session = None
