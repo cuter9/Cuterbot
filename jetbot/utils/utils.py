@@ -173,14 +173,21 @@ class PowerStatsManager(HasTraits, UnixSocketSession):
         self.power_consumption["System"]["max_current"].append(float(window_df["current"].max()))
         self.power_consumption["System"]["min_voltage"].append(float(window_df["voltage"].min()))
 
+
     def publish_power_stats(self, time_period):
+        self.save_power_stats(time_period)
+        self.ack_info = {ACKNOWLEDGE:DATA_BACK_ACK, "power consumption": self.power_consumption}
+        print(f"ack_info : {self.ack_info}")
+        logger.info(f"ack_info : {self.ack_info}")
+        self.acknowledge()
+
+
+    def save_power_stats(self, time_period):
         start_time = time_period[0]
         end_time = time_period[1]
         self.power_stats(start_time, end_time)
-        self.ack_info = {ACKNOWLEDGE:DATA_ACK, "power consumption": self.power_consumption}
-        print(f"ack_info : {self.ack_info}")
-        logger.info(f"ack_info : {self.ack_info}")
-        # self.acknowledge()
+        return "SAVED"
+
 
     def listen_request(self):
         # self.start_recv()
@@ -189,9 +196,15 @@ class PowerStatsManager(HasTraits, UnixSocketSession):
                 print(f"recv_info : {self.recv_info}")
                 logger.info(f"recv_info : {self.recv_info}")
                 req_keys = list(self.recv_info.keys())
-                if REQUEST in req_keys and self.recv_info[REQUEST] == DATA_REQ:
+                if REQUEST in req_keys and self.recv_info[REQUEST] == DATA_BACK_REQ:
                     if "time_period" in req_keys:
                         self.publish_power_stats(self.recv_info["time_period"])
+
+                if REQUEST in req_keys and self.recv_info[REQUEST] == DATA_SAVE_REQ:
+                    if "time_period" in req_keys:
+                        save_status = self.save_power_stats(self.recv_info["time_period"])
+                        self.ack_info = {ACKNOWLEDGE: DATA_SAVE_ACK, "save status": save_status}
+                        self.acknowledge()
 
             time.sleep(2)
 

@@ -133,7 +133,7 @@ class RoadCruiser(HasTraits, UnixSocketSession):
         end_time = time.time()
         self.execution_time_rc["model"].append(end_time - start_time)
 
-        self.request_info = {REQUEST: DATA_REQ, "time_period":[start_time, end_time]}
+        self.request_info = {REQUEST: DATA_SAVE_REQ, "time_period":[start_time, end_time]}
         self.request()
 
         # self.pwr_record.power_stats()

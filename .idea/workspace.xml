@@ -49,61 +49,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="9.836579527689788E-132" />
-      <entry key="S5" value="5.881062480140769E-53" />
-      <entry key="S10" value="1.0809637910956959E-26" />
-      <entry key="S30" value="3.5072832053339974E-9" />
-      <entry key="S60" value="8.386693009886496E-5" />
-      <entry key="M2" value="0.013645239907359705" />
-      <entry key="M5" value="0.41970312805884435" />
-      <entry key="M10" value="1.8287591583699694" />
-      <entry key="M15" value="3.6766954608768128" />
-      <entry key="M30" value="13.964655065137286" />
-      <entry key="H1" value="43.40695080341181" />
-      <entry key="H2" value="86.86209482689297" />
-      <entry key="H4" value="130.47980122847144" />
-      <entry key="D1" value="495.62643027376913" />
-      <entry key="W1" value="1285.4657405845128" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0000055481914802" />
-      <entry key="S60" value="1.0032696506290824" />
-      <entry key="M2" value="1.080882064020685" />
-      <entry key="M5" value="1.625639931597754" />
-      <entry key="M10" value="2.5002162736234563" />
-      <entry key="M15" value="3.1533235471893435" />
-      <entry key="M30" value="4.480571850071984" />
-      <entry key="H1" value="6.277063460289163" />
-      <entry key="H2" value="8.252327087079" />
-      <entry key="H4" value="10.078555561736692" />
-      <entry key="D1" value="32.74585039656553" />
-      <entry key="W1" value="82.55473051725443" />
+      <entry key="S2" value="1.000072275114062" />
+      <entry key="S5" value="1.0415040075436064" />
+      <entry key="S10" value="1.4128596007983942" />
+      <entry key="S30" value="3.4630500983780497" />
+      <entry key="S60" value="5.538124834977206" />
+      <entry key="M2" value="8.75666432193088" />
+      <entry key="M5" value="16.221090810585856" />
+      <entry key="M10" value="23.21463882583202" />
+      <entry key="M15" value="27.574602489530314" />
+      <entry key="M30" value="39.71446740139285" />
+      <entry key="H1" value="68.98177705783442" />
+      <entry key="H2" value="113.41261999314082" />
+      <entry key="H4" value="159.10817231657333" />
+      <entry key="D1" value="526.4774712252919" />
+      <entry key="W1" value="1318.3206109076004" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.0756778742541734E-233" />
+      <entry key="S2" value="5.728514279089285E-59" />
+      <entry key="S5" value="5.23991662604743E-24" />
+      <entry key="S10" value="2.6843358678397953E-12" />
+      <entry key="S30" value="2.070734091536862E-4" />
+      <entry key="S60" value="0.020706186919565637" />
+      <entry key="M2" value="0.23335642263819492" />
+      <entry key="M5" value="1.2823536425665414" />
+      <entry key="M10" value="2.75056271496501" />
+      <entry key="M15" value="3.8120117664519606" />
+      <entry key="M30" value="5.820781993090923" />
+      <entry key="H1" value="8.145341958084405" />
+      <entry key="H2" value="10.526538862206767" />
+      <entry key="H4" value="12.643160631185472" />
+      <entry key="D1" value="35.53314921422489" />
+      <entry key="W1" value="85.48049435717515" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.2032974614762216E-14" />
-      <entry key="MS500" value="0.001644654206266438" />
-      <entry key="S2" value="0.20138107276218756" />
-      <entry key="S5" value="0.526753536461775" />
-      <entry key="S10" value="0.7257778836956765" />
-      <entry key="S30" value="0.898677162776261" />
-      <entry key="S60" value="0.951208349703197" />
-      <entry key="M2" value="1.0665398680980689" />
-      <entry key="M5" value="2.0284355874970332" />
-      <entry key="M10" value="4.314201416535107" />
-      <entry key="M15" value="6.816075491155794" />
-      <entry key="M30" value="18.431080501589204" />
-      <entry key="H1" value="49.668755402737226" />
-      <entry key="H2" value="95.10123334711889" />
-      <entry key="H4" value="140.549149154074" />
-      <entry key="D1" value="528.3670695576855" />
-      <entry key="W1" value="1368.0186188050493" />
+      <entry key="MS100" value="0.8350879194283694" />
+      <entry key="MS500" value="0.9645981845841383" />
+      <entry key="S2" value="0.9910712343282659" />
+      <entry key="S5" value="1.028906229364027" />
+      <entry key="S10" value="1.3674477729784618" />
+      <entry key="S30" value="3.383460052606275" />
+      <entry key="S60" value="5.483496189811779" />
+      <entry key="M2" value="8.922217295359236" />
+      <entry key="M5" value="17.445965178205697" />
+      <entry key="M10" value="25.920127009429628" />
+      <entry key="M15" value="31.349125103111273" />
+      <entry key="M30" value="45.507524584988644" />
+      <entry key="H1" value="77.10468208126079" />
+      <entry key="H2" value="123.92208996683603" />
+      <entry key="H4" value="171.7400020090504" />
+      <entry key="D1" value="562.0050250234611" />
+      <entry key="W1" value="1403.7991949602404" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -114,30 +114,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "WebServerToolWindowPanel.toolwindow.highlight.mappings": "true",
-    "WebServerToolWindowPanel.toolwindow.highlight.symlinks": "true",
-    "WebServerToolWindowPanel.toolwindow.show.date": "false",
-    "WebServerToolWindowPanel.toolwindow.show.permissions": "false",
-    "WebServerToolWindowPanel.toolwindow.show.size": "false",
-    "git-widget-placeholder": "v2.50",
-    "last_opened_file_path": "D:/Course_Demos/NTUC/AI_Lecture_Demos/Cuterbot/jetbot/utils",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.highlight.mappings&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.highlight.symlinks&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;v2.50&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Course_Demos/NTUC/AI_Lecture_Demos/Cuterbot/jetbot/utils&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\Course_Demos\NTUC\AI_Lecture_Demos\Cuterbot\jetbot\utils" />
@@ -167,30 +167,7 @@
       <workItem from="1798039921634" duration="63620000" />
       <workItem from="1798361466292" duration="121000" />
       <workItem from="1798509062368" duration="6060000" />
-    </task>
-    <task id="LOCAL-00043" summary="add traitlets for execution_time_rc and power_consumption_rc">
-      <option name="closed" value="true" />
-      <created>1798541412181</created>
-      <option name="number" value="00043" />
-      <option name="presentableId" value="LOCAL-00043" />
-      <option name="project" value="LOCAL" />
-      <updated>1798541412181</updated>
-    </task>
-    <task id="LOCAL-00044" summary="add traitlets for execution_time_rc and power_consumption_rc">
-      <option name="closed" value="true" />
-      <created>1798542049673</created>
-      <option name="number" value="00044" />
-      <option name="presentableId" value="LOCAL-00044" />
-      <option name="project" value="LOCAL" />
-      <updated>1798542049673</updated>
-    </task>
-    <task id="LOCAL-00045" summary="add traitlets for execution_time_rc and power_consumption_rc">
-      <option name="closed" value="true" />
-      <created>1798542692750</created>
-      <option name="number" value="00045" />
-      <option name="presentableId" value="LOCAL-00045" />
-      <option name="project" value="LOCAL" />
-      <updated>1798542692750</updated>
+      <workItem from="1798778645302" duration="1449000" />
     </task>
     <task id="LOCAL-00046" summary="add traitlets for execution_time_rc and power_consumption_rc">
       <option name="closed" value="true" />
@@ -560,7 +537,31 @@
       <option name="project" value="LOCAL" />
       <updated>1798740078861</updated>
     </task>
-    <option name="localTasksCounter" value="92" />
+    <task id="LOCAL-00092" summary="add traitlets for execution_time_rc and power_consumption_rc">
+      <option name="closed" value="true" />
+      <created>1798740599277</created>
+      <option name="number" value="00092" />
+      <option name="presentableId" value="LOCAL-00092" />
+      <option name="project" value="LOCAL" />
+      <updated>1798740599277</updated>
+    </task>
+    <task id="LOCAL-00093" summary="add traitlets for execution_time_rc and power_consumption_rc">
+      <option name="closed" value="true" />
+      <created>1798740690105</created>
+      <option name="number" value="00093" />
+      <option name="presentableId" value="LOCAL-00093" />
+      <option name="project" value="LOCAL" />
+      <updated>1798740690105</updated>
+    </task>
+    <task id="LOCAL-00094" summary="add traitlets for execution_time_rc and power_consumption_rc">
+      <option name="closed" value="true" />
+      <created>1798740754267</created>
+      <option name="number" value="00094" />
+      <option name="presentableId" value="LOCAL-00094" />
+      <option name="project" value="LOCAL" />
+      <updated>1798740754267</updated>
+    </task>
+    <option name="localTasksCounter" value="95" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

@@ -13,11 +13,13 @@ LOG_PATH = os.getenv("LOG_PATH", "/var/log/cuterbot/display.log")
 
 REQUEST = "request"
 SESSION_REQ = 11
-DATA_REQ = 12
+DATA_BACK_REQ = 12
+DATA_SAVE_REQ = 13
 
 ACKNOWLEDGE = "acknowledge"
 SESSION_ACK = 21
-DATA_ACK = 21
+DATA_BACK_ACK = 22
+DATA_SAVE_ACK = 23
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
