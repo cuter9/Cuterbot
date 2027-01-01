@@ -190,16 +190,16 @@ class RoadCruiser(UnixSocketSession, HasTraits):
         self.request()
         self.get_message()
         self.power_consumption = self.recv_message
-        
+
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
-        self.get_power_stats()
         print("start stopping road cruiser!")
-        self.capturer.unobserve_all()
+        # self.capturer.unobserve_all()
         time.sleep(1.0)
 
         self.robot.stop()
         self.capturer.stop()
+        self.get_power_stats()
 
         # plot execution time of road cruiser model processing
         model_name = "road cruiser model"
