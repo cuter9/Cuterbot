@@ -232,7 +232,7 @@ class UnixSocketSession(HasTraits):
 
         except (OSError, json.JSONDecodeError) as e:
             logger.error(f"[Send Handler for {self.role}] Sending data failed: {e}")
-            self.close()
+            self.close_session()
             return False
 
 
@@ -246,7 +246,7 @@ class UnixSocketSession(HasTraits):
         self.handle_sending()
 
 
-    def close(self, wait: bool = True):
+    def close_session(self, wait: bool = True):
         """Unblocks the reader thread and optionally waits for it to finish."""
         if not self._closed:
             self._closed = True

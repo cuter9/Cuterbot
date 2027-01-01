@@ -211,4 +211,4 @@ class RoadCruiser(HasTraits, UnixSocketSession):
         # plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
         # plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
 
-        self.stop_session()
+        self.close_session()
