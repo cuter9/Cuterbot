@@ -177,7 +177,10 @@ class UnixSocketSession(HasTraits):
 
                 time.sleep(0.5)
 
-        except (OSError, json.JSONDecodeError):
+            logger.info(f"[Receiving Handler for {self.role}] Receiving Handler closed!")
+
+        except (OSError, json.JSONDecodeError) as e:
+            logger.error(f"[Send Handler for {self.role}] Receiving data failed: {e}")
             pass
 
         # If the connection dropped and you want auto-reconnect, wait briefly and loop again

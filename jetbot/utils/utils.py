@@ -189,7 +189,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
     def listen_request(self, change):
         _recv_req = change['new']
         # print(f"Received Request: {_recv_req}")
-        logger.info(f"Received Request : {_recv_req}")
+        logger.info(f"{self.role} Received Request  : {_recv_req}")
         req_keys = list(_recv_req.keys())
         if REQUEST in req_keys and _recv_req[REQUEST] == DATA_BACK_REQ:
             if "time_period" in req_keys:
