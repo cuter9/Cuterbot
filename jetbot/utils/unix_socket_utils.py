@@ -83,13 +83,16 @@ class UnixSocketSession(HasTraits):
 
     def session_init(self):
         if self.role == "Server":
-            self._closed = False
+            self._closed_send = False
+            self._closed_recv = False
             self.server_setup_threading = threading.Thread(target=self.setup_server_session_recv, daemon=True)
             self.server_setup_threading.start()
 
             self.setup_server_session_send()
 
         elif self.role == "Client":
+            self._closed_send = False
+            self._closed_recv = False
             self.server_setup_threading = threading.Thread(target=self.setup_client_session_recv, daemon=True)
             self.server_setup_threading.start()
 
@@ -202,11 +205,6 @@ class UnixSocketSession(HasTraits):
             # setup client session
             self.sock.connect((self.hostname, self.port))
             self.session_send = self.sock
-
-        self._closed = False
-        self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "client_overflow.jsonl")
-        self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
-        self.recv_handle_threading.start()
 
 
     def _spill_oldest_to_disk(self, batch_size_dump: int = 100):
