@@ -65,7 +65,6 @@ class RoadCruiser(UnixSocketSession, HasTraits):
         self.device = None
         self.rc_is_loaded = True
         self.power_consumption = self.instant_info
-        # self.setup_session(request=True)    # request connection session to PowerStatsManager
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
