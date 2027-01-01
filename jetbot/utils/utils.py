@@ -173,7 +173,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
     def publish_power_stats(self, time_period):
         self.save_power_stats(time_period)
         self.ack_info = {ACKNOWLEDGE:DATA_BACK_ACK, "power consumption": self.power_consumption}
-        print(f"ack_info : {self.ack_info}")
+        # print(f"ack_info : {self.ack_info}")
         logger.info(f"ack_info : {self.ack_info}")
         self.acknowledge()
 
@@ -182,6 +182,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         start_time = time_period[0]
         end_time = time_period[1]
         self.power_stats(start_time, end_time)
+        logger.info(f"Power Consumption: {self.power_consumption} from {start_time} to {end_time}")
         return "SAVED"
 
 
