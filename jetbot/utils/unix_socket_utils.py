@@ -61,8 +61,8 @@ class UnixSocketSession(HasTraits):
         # self.listener_thread = None
         # self.recv_threading = None
         # self.send_thread = None
-        self.server = None
-        self.client = None
+        # self.server = None
+        # self.client = None
         self.send_lock = threading.Lock()  # Rule 1: Protects sendall()
         # self.recv_queue = queue.Queue()
         self._closed = False
@@ -100,6 +100,7 @@ class UnixSocketSession(HasTraits):
             self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             # setup session for server
             self.sock.bind(self.socket_path)
+            os.chmod(self.socket_path, 0o666)
             # print(f"[Server Session SetUp] Server is Listening on {self.socket_path}...")
             logger.info(f"[Server Session SetUp] Server is Listening on {self.socket_path}...")
             self.sock.listen(5)
@@ -107,7 +108,6 @@ class UnixSocketSession(HasTraits):
             # execution pauses on that line until an incoming connection arrives.
             _conn, _ = self.sock.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
             self.session = _conn
-            os.chmod(self.socket_path, 0o666)
             # print(f"[Server Session SetUp] Server Session is setup on socket --> {self.socket_path}")
             logger.info(f"[Server Session SetUp] Server session is setup on socket --> {self.socket_path}")
         else:
