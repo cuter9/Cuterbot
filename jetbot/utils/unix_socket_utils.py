@@ -25,7 +25,7 @@ DATA_SAVE_ACK = 23
 DATA_WHOLE_ACK = 24
 
 logger = logging.getLogger(__name__)
-logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s',
                      handlers = [
                          logging.FileHandler(LOG_PATH, encoding="utf-8"),
                          logging.StreamHandler(),
