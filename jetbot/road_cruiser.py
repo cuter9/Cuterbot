@@ -34,11 +34,6 @@ class RoadCruiser(UnixSocketSession, HasTraits):
     execution_time_rc = Dict(key_trait=Unicode(), value_trait=List(),
                              default_value={"model": [], "controller": []}).tag(config=True)
 
-    power_consumption = Dict(
-        key_trait=Unicode(), value_trait=Dict(
-            key_trait=Unicode(),
-            value_trait=List(Float()),
-        ),).tag(config=True)
 
     def __init__(self, init_sensor_rc=False, **kwargs):
         super().__init__(**kwargs)
@@ -69,7 +64,7 @@ class RoadCruiser(UnixSocketSession, HasTraits):
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
         self.rc_is_loaded = True
-        self.power_consumption_recode = []
+        # self.power_consumption_recode = []
         # self.setup_session(request=True)    # request connection session to PowerStatsManager
 
     def load_road_cruiser(self):
