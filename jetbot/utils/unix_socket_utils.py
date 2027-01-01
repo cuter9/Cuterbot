@@ -54,9 +54,11 @@ class UnixSocketSession(HasTraits):
     def __init__(self, role: str = "Server", max_queue_size: int = 1000, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+
         self.role = role
         self.sock = None
-        self.session = None
+        self.session_recv = None
+        self.session_send = None
         self.parsed = urlparse(APP_HOST)
         self.scheme = self.parsed.scheme
         self.socket_path = self.parsed.path     # Extracts "/sockets/app.sock"
@@ -70,7 +72,8 @@ class UnixSocketSession(HasTraits):
         self.ack_info = None
         self.acknowledge = None
         self.send_lock = threading.Lock()  # Rule 1: Protects sendall()
-        self._closed = False
+        self._closed_send = False
+        self._closed_recv = None
         self.out_data = None
         self.recv_handle_threading = None
         self.server_setup_threading = None
@@ -80,13 +83,21 @@ class UnixSocketSession(HasTraits):
 
     def session_init(self):
         if self.role == "Server":
-            self.server_setup_threading = threading.Thread(target=self.setup_server_session, daemon=True)
+            self._closed = False
+            self.server_setup_threading = threading.Thread(target=self.setup_server_session_recv, daemon=True)
             self.server_setup_threading.start()
 
-        elif self.role == "Client":
-            self.setup_client_session()
+            self.setup_server_session_send()
 
-    def setup_server_session(self):
+        elif self.role == "Client":
+            self.server_setup_threading = threading.Thread(target=self.setup_client_session_recv, daemon=True)
+            self.server_setup_threading.start()
+
+            self.setup_client_session_send()
+
+
+    # Server Session setup
+    def setup_server_session_recv(self):
         if self.scheme == "unix":
             # Atomically remove stale socket without a race condition
             try:
@@ -104,25 +115,23 @@ class UnixSocketSession(HasTraits):
             # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
             # execution pauses on that line until an incoming connection arrives.
             _conn, _ = self.sock.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
-            self.session = _conn
+            self.session_recv = _conn
             # print(f"[Server Session SetUp] Server Session is setup on socket --> {self.socket_path}")
-            logger.info(f"[Session SetUp for {self.role}] Server session is setup on socket --> {self.socket_path}")
-
+            logger.info(f"[Session SetUp for {self.role}] Session for Sever Receiving is setup on socket --> {self.socket_path}")
         else:
             self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             # setup server session
             self.sock.bind((self.hostname, self.port))
             self.sock.listen(5)
             _conn, _ = self.sock.accept()
-            self.session = _conn
+            self.session_recv = _conn
 
-        self._closed = False
         self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "server_overflow.jsonl")
         self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
         self.recv_handle_threading.start()
 
 
-    def setup_client_session(self):
+    def setup_server_session_send(self):
         # 1. Wait for the server's .sock file is released for session connection
         while not os.path.exists(self.socket_path):
             time.sleep(0.5)
@@ -131,19 +140,74 @@ class UnixSocketSession(HasTraits):
             self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             # setup client session
             self.sock.connect(self.socket_path)
-            self.session = self.sock
+            self.session_send = self.sock
             # print(f"[Client Session SetUp] Client session is setup on socket --> {self.socket_path}")
-            logger.info(f"[Session SetUp for {self.role}] Client session is setup on socket --> {self.socket_path}")
+            logger.info(f"[Session SetUp for {self.role}] Session for Server Sending is setup on socket --> {self.socket_path}")
         else:
             self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             # setup client session
             self.sock.connect((self.hostname, self.port))
-            self.session = self.sock
+            self.session_send = self.sock
+
+
+    # Client Session setup
+    def setup_client_session_recv(self):
+        if self.scheme == "unix":
+            # Atomically remove stale socket without a race condition
+            try:
+                os.remove(self.socket_path)
+            except FileNotFoundError:
+                pass
+
+            self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            # setup session for server
+            self.sock.bind(self.socket_path)
+            os.chmod(self.socket_path, 0o666)
+            # print(f"[Server Session SetUp] Server is Listening on {self.socket_path}...")
+            logger.info(f"[Session SetUp for {self.role}] Client is Listening on {self.socket_path}...")
+            self.sock.listen(5)
+            # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
+            # execution pauses on that line until an incoming connection arrives.
+            _conn, _ = self.sock.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
+            self.session_recv = _conn
+            # print(f"[Server Session SetUp] Server Session is setup on socket --> {self.socket_path}")
+            logger.info(f"[Session SetUp for {self.role}] Session for Client Receiving is setup on socket --> {self.socket_path}")
+        else:
+            self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            # setup server session
+            self.sock.bind((self.hostname, self.port))
+            self.sock.listen(5)
+            _conn, _ = self.sock.accept()
+            self.session_recv = _conn
+
+        self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "client_overflow.jsonl")
+        self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
+        self.recv_handle_threading.start()
+
+
+    def setup_client_session_send(self):
+        # 1. Wait for the server's .sock file is released for session connection
+        while not os.path.exists(self.socket_path):
+            time.sleep(0.5)
+
+        if self.scheme == "unix":
+            self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            # setup client session
+            self.sock.connect(self.socket_path)
+            self.session_send = self.sock
+            # print(f"[Client Session SetUp] Client session is setup on socket --> {self.socket_path}")
+            logger.info(f"[Session SetUp for {self.role}] Session for Client Sending is setup on socket --> {self.socket_path}")
+        else:
+            self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            # setup client session
+            self.sock.connect((self.hostname, self.port))
+            self.session_send = self.sock
 
         self._closed = False
         self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "client_overflow.jsonl")
         self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
         self.recv_handle_threading.start()
+
 
     def _spill_oldest_to_disk(self, batch_size_dump: int = 100):
         """Drains a batch of oldest messages to disk without dropping any data."""
@@ -167,16 +231,16 @@ class UnixSocketSession(HasTraits):
     def handle_receiving(self):
         logger.info(f"[Receiving Handler for {self.role}] Receiving Handler is starting...")
         try:
-            while not self._closed:  # ✅ Stays in the exact same stack frame forever
+            while not self._closed_recv:  # ✅ Stays in the exact same stack frame forever
                 if self.in_data_queue.full():
                     # self.get_message()
                     # If queue is full, dump oldest 100 items to disk instead of dropping them
                     self._spill_oldest_to_disk(batch_size_dump=100)
 
-                with self.session.makefile("r", encoding="utf-8") as f:
+                with self.session_recv.makefile("r", encoding="utf-8") as f:
                     logger.info(f"[Receiving Handler for {self.role}] Start Loading Received Data!")
                     for line in f:
-                        if self._closed:
+                        if self._closed_recv:
                             logger.info(f"[Receiving Handler for {self.role}] Receiving Handler is closed before reading!")
                             break
                         if line.strip():
@@ -212,7 +276,7 @@ class UnixSocketSession(HasTraits):
 
 
     def handle_sending(self):
-        if self._closed:
+        if self._closed_send:
             return False
 
         try:
@@ -221,11 +285,11 @@ class UnixSocketSession(HasTraits):
             # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
             payload = (json.dumps(self.out_data) + "\n").encode("utf-8")
             with self.send_lock:
-                self.session.sendall(payload)
+                self.session_send.sendall(payload)
 
         except (OSError, json.JSONDecodeError) as e:
             logger.error(f"[Send Handler for {self.role}] Sending data failed: {e}")
-            self.close_session()
+            self.close_session_send()
             return False
 
 
@@ -239,23 +303,38 @@ class UnixSocketSession(HasTraits):
         self.handle_sending()
 
 
-    def close_session(self, wait: bool = True):
+    def close_session_send(self, wait: bool = True):
         """Unblocks the reader thread and optionally waits for it to finish."""
-        if not self._closed:
-            self._closed = True
+        if not self._closed_send:
+            self._closed_send = True
 
             try:
                 # shutdown() immediately wakes up blocked recv() across threads on Linux
-                self.session.shutdown(socket.SHUT_RDWR)
+                self.session_send.shutdown(socket.SHUT_RDWR)
             except OSError:
                 pass
 
             try:
-                self.session.close()
+                self.session_send.close()
             except OSError:
                 pass
 
 
+    def close_session_recv(self, wait: bool = True):
+        """Unblocks the reader thread and optionally waits for it to finish."""
+        if not self._closed_recv:
+            self._closed_recv = True
+
+            try:
+                # shutdown() immediately wakes up blocked recv() across threads on Linux
+                self.session_recv.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+
+            try:
+                self.session_recv.close()
+            except OSError:
+                pass
 
     """
     def handle_receiving(self):
