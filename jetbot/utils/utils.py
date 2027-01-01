@@ -119,6 +119,8 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         self.max_current = None
         self.min_volt = None
 
+        self.session_init()
+
         # self.socket_server = UnixSocketServer()
 
     def __del__(self):

@@ -76,6 +76,8 @@ class UnixSocketSession(HasTraits):
         self.recv_handle_threading = None
         self.server_setup_threading = None
 
+
+    def session_init(self):
         if self.role == "Server":
             self.server_setup_threading = threading.Thread(target=self.setup_server_session, daemon=True)
             self.server_setup_threading.start()
