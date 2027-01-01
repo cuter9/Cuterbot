@@ -193,13 +193,15 @@ class RoadCruiser(UnixSocketSession, HasTraits):
 
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
-        print("start stopping road cruiser!")
-        # self.capturer.unobserve_all()
-        time.sleep(1.0)
+        self.get_power_stats()
+        time.sleep(2)
 
+        print("start stopping road cruiser!")
+        self.capturer.unobserve_all()
+        time.sleep(1.0)
         self.robot.stop()
         self.capturer.stop()
-        self.get_power_stats()
+
 
         # plot execution time of road cruiser model processing
         model_name = "road cruiser model"

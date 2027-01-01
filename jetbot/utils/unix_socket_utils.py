@@ -169,6 +169,7 @@ class UnixSocketSession(HasTraits):
                     self._spill_oldest_to_disk(batch_size_dump=100)
 
                 with self.session.makefile("r", encoding="utf-8") as f:
+                    logger.info(f"[Receiving Handler for {self.role}] Start Loading Received Data!")
                     for line in f:
                         if self._closed:
                             break

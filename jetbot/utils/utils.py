@@ -173,7 +173,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         self.save_power_stats(time_period)
         self.ack_info = {ACKNOWLEDGE:DATA_BACK_ACK, "power consumption": self.power_consumption}
         # print(f"ack_info : {self.ack_info}")
-        logger.info(f"ack_info : {self.ack_info}")
+        logger.info(f"[Power Stats Manager] Acknowledge to Client with Data : {self.ack_info}")
         self.acknowledge()
 
 
@@ -181,7 +181,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         start_time = time_period[0]
         end_time = time_period[1]
         self.power_stats(start_time, end_time)
-        logger.info(f"Power Consumption: {self.power_consumption} from {start_time} to {end_time}")
+        logger.info(f"[Power Stats Manager] Power Consumption: {self.power_consumption} from {start_time} to {end_time}")
         return "SAVED"
 
 
@@ -189,7 +189,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
     def listen_request(self, change):
         _recv_req = change['new']
         # print(f"Received Request: {_recv_req}")
-        logger.info(f"{self.role} Received Request  : {_recv_req}")
+        logger.info(f"[Power Stats Manager] {self.role} Received Request  : {_recv_req}")
         req_keys = list(_recv_req.keys())
         if REQUEST in req_keys and _recv_req[REQUEST] == DATA_BACK_REQ:
             if "time_period" in req_keys:
