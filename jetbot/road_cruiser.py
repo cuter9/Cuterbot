@@ -41,9 +41,9 @@ class RoadCruiser(HasTraits, UnixSocketSession):
         ),).tag(config=True)
 
     def __init__(self, init_sensor_rc=False, role='Client',  **kwargs):
-        # super().__init__(**kwargs)
-        HasTraits.__init__(self)
         UnixSocketSession.__init__(self, role=role)
+        super().__init__(**kwargs)
+        # HasTraits.__init__(self)
 
         self.cruiser_model_type_pth = None
         self.cruiser_model_pth = None
