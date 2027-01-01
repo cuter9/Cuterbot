@@ -183,7 +183,7 @@ class UnixSocketSession(HasTraits):
         """Non-blocking helper for any thread to read received dicts."""
         if os.path.isfile(self.spill_path):
             for line in open(self.spill_path):
-                self.recv_message = json.loads(line)
+                self.recv_message.append(json.loads(line))
         try:
             self.recv_message.append(self.in_data_queue.get_nowait())
             logger.info(f"[Receiving Handler for {self.role}] New info is received for next Processing: {self.recv_message}")
