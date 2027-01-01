@@ -6,7 +6,7 @@ import time
 from urllib.parse import urlparse
 import threading
 import logging
-from traitlets import HasTraits, Dict, Unicode, List, Float, default,Any
+from traitlets import HasTraits, Dict, Unicode, List, Float, default,Any, Bool
 
 # socket_path = "/sockets/app.sock"
 APP_HOST = os.getenv("APP_HOST", "unix:///sockets/app.sock")
@@ -32,7 +32,7 @@ logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
                      ],)
 
 class UnixSocketSession(HasTraits):
-    instant_info = Any()
+    receive_instant = Bool(default_value=False).tag(config=True)
     """
     instant_info = Dict(
         key_trait=Unicode(), value_trait=Dict(
@@ -52,6 +52,7 @@ class UnixSocketSession(HasTraits):
 
     def __init__(self, role: str = "Server", max_queue_size: int = 1000, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
         self.role = role
         self.sock = None
         self.session = None
@@ -72,6 +73,9 @@ class UnixSocketSession(HasTraits):
         self.out_data = None
         self.recv_handle_threading = None
         self.server_setup_threading = None
+        self.receive_instant = True
+        self.instant_info = None
+
 
     def session_init(self):
         if self.role == "Server":
@@ -176,6 +180,7 @@ class UnixSocketSession(HasTraits):
                         if line.strip():
                             _info = json.loads(line)
                             self.instant_info = _info
+                            self.receive_instant = not self.receive_instant
                             self.in_data_queue.put(_info, timeout=0.5)
 
                 time.sleep(0.5)
