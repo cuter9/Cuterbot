@@ -91,8 +91,13 @@ class UnixSocketSession(HasTraits):
     def setup_server_session(self):
         # socket_path = "/sockets/app.sock"
         if self.scheme == "unix":
-            if os.path.exists(self.socket_path):
+            # Atomically remove stale socket without a race condition
+            try:
                 os.remove(self.socket_path)
+            except FileNotFoundError:
+                pass
+            # if os.path.exists(self.socket_path):
+            #    os.remove(self.socket_path)
             self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             # setup session for server
             self.sock.bind(self.socket_path)
