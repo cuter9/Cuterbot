@@ -87,7 +87,7 @@ def get_power_states():
         return in_curr, in_volt, in_pwr
 
 COLS = ["time", "current", "voltage", "power"]
-class PowerStatsManager(HasTraits, UnixSocketSession):
+class PowerStatsManager(UnixSocketSession, HasTraits):
     power_in = List(trait=Float(), default_value=[]).tag(config=True)
     power_consumption = Dict(
         key_trait=Unicode(), value_trait=Dict(

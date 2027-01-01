@@ -17,7 +17,7 @@ from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
 from jetbot.utils.unix_socket_utils import *
 # from jetbot.utils.unix_socket_utils import UnixSocketSession
 
-class RoadCruiser(HasTraits, UnixSocketSession):
+class RoadCruiser(UnixSocketSession, HasTraits):
     cruiser_model = Unicode(default_value='').tag(config=True)
     type_cruiser_model = Unicode(default_value='').tag(config=True)
     cruiser_model_preprocess = Unicode(default_value='').tag(config=True)
@@ -41,9 +41,8 @@ class RoadCruiser(HasTraits, UnixSocketSession):
         ),).tag(config=True)
 
     def __init__(self, init_sensor_rc=False, role='Client',  **kwargs):
-        UnixSocketSession.__init__(self, role=role)
         super().__init__(**kwargs)
-        # HasTraits.__init__(self)
+        UnixSocketSession.__init__(self, role=role)
 
         self.cruiser_model_type_pth = None
         self.cruiser_model_pth = None
