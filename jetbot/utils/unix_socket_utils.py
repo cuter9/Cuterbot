@@ -83,17 +83,13 @@ class UnixSocketSession(HasTraits):
             self.server_setup_threading.start()
             # self.master = self.server
             # print(f"[Server Session SetUp] Server session setup is finished on socket --> {self.socket_path}")
-            logger.info(f"[Server Session SetUp] Server session setup is finished on socket --> {self.socket_path}")
+            # logger.info(f"[Session SetUp for {self.role}] Session setup is finished on socket --> {self.socket_path}")
 
         elif self.role == "Client":
             self.setup_client_session()
             # self.master = self.client
             # print(f"[Client Session SetUp] Client session setup is finished on socket --> {self.socket_path}")
-            logger.info(f"[Client Session SetUp] Client session setup is finished on socket --> {self.socket_path}")
-
-        self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
-        self.recv_handle_threading.start()
-
+            # logger.info(f"[Session SetUp for {self.role}] Session setup is finished on socket --> {self.socket_path}")
 
     def setup_server_session(self):
         # socket_path = "/sockets/app.sock"
@@ -110,14 +106,15 @@ class UnixSocketSession(HasTraits):
             self.sock.bind(self.socket_path)
             os.chmod(self.socket_path, 0o666)
             # print(f"[Server Session SetUp] Server is Listening on {self.socket_path}...")
-            logger.info(f"[Server Session SetUp] Server is Listening on {self.socket_path}...")
+            logger.info(f"[Session SetUp for {self.role}] Server is Listening on {self.socket_path}...")
             self.sock.listen(5)
             # Freezes ONLY this background thread until a sender connects; server.accept() is a blocking call by default,
             # execution pauses on that line until an incoming connection arrives.
             _conn, _ = self.sock.accept() # wait and accept() always returns a 2-item tuple: (client_socket, client_address)
             self.session = _conn
             # print(f"[Server Session SetUp] Server Session is setup on socket --> {self.socket_path}")
-            logger.info(f"[Server Session SetUp] Server session is setup on socket --> {self.socket_path}")
+            logger.info(f"[Session SetUp for {self.role}] Server session is setup on socket --> {self.socket_path}")
+
         else:
             self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             # setup server session
@@ -126,8 +123,8 @@ class UnixSocketSession(HasTraits):
             _conn, _ = self.sock.accept()
             self.session = _conn
 
-        # self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
-        # self.recv_handle_threading.start()
+        self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
+        self.recv_handle_threading.start()
 
 
     def setup_client_session(self):
@@ -142,15 +139,15 @@ class UnixSocketSession(HasTraits):
             self.sock.connect(self.socket_path)
             self.session = self.sock
             # print(f"[Client Session SetUp] Client session is setup on socket --> {self.socket_path}")
-            logger.info(f"[Client Session SetUp] Client session is setup on socket --> {self.socket_path}")
+            logger.info(f"[Session SetUp for {self.role}] Client session is setup on socket --> {self.socket_path}")
         else:
             self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             # setup client session
             self.sock.connect((self.hostname, self.port))
             self.session = self.sock
 
-        # self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
-        # self.recv_handle_threading.start()
+        self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
+        self.recv_handle_threading.start()
 
     """
     def handle_receiving(self):
@@ -195,6 +192,7 @@ class UnixSocketSession(HasTraits):
 
 
     def handle_receiving(self):
+        logger.info(f"[Receiving Handler for {self.role}] Receiving Handler is starting...")
         try:
             while not self._closed:  # ✅ Stays in the exact same stack frame forever
                 if self.in_data_queue.full():

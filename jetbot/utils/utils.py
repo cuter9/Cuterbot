@@ -119,10 +119,6 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         self.max_current = None
         self.min_volt = None
 
-        self.session_init()
-
-        # self.socket_server = UnixSocketServer()
-
     def __del__(self):
         self.stop()
 
@@ -138,9 +134,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         self._thread = threading.Thread(target=self._run)
         self._thread.start()
 
-        # self.setup_session()
-        # self._thread_listen = threading.Thread(target=self.listen_request)
-        # self._thread_listen.start()
+        self.session_init()
 
         print("Thread for power record is started ")
 
