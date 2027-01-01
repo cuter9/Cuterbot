@@ -158,7 +158,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         self._running = False
         self._thread.join()
         self._thread_listen.join()
-        self.stop_session()
+        self.close_session()
 
         print("Thread for power record is stopped")
 
