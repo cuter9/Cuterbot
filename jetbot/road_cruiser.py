@@ -64,7 +64,7 @@ class RoadCruiser(UnixSocketSession, HasTraits):
         self.observe(self.select_gpu, names=['use_gpu'])
         self.device = None
         self.rc_is_loaded = True
-        # self.power_consumption_recode = []
+        self.power_consumption = self.instant_info
         # self.setup_session(request=True)    # request connection session to PowerStatsManager
 
     def load_road_cruiser(self):
