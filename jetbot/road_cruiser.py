@@ -39,6 +39,7 @@ class RoadCruiser(UnixSocketSession, HasTraits):
         super().__init__(**kwargs)
         UnixSocketSession.__init__(self, role="Client")
 
+
         self.cruiser_model_type_pth = None
         self.cruiser_model_pth = None
         self.preprocess = None
@@ -66,7 +67,8 @@ class RoadCruiser(UnixSocketSession, HasTraits):
         self.rc_is_loaded = True
 
         self.session_init()
-        self.power_consumption = self.instant_info
+        self.instant_power_consumption = self.instant_info
+        self.power_consumption = None
 
     def load_road_cruiser(self):
         pth_model_name = self.cruiser_model.split('/')[-1].split('.')[0].split('_', 4)[-1].split('-')[0]
@@ -204,6 +206,12 @@ class RoadCruiser(UnixSocketSession, HasTraits):
                        cruiser_model_str)
         plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
                        "Controller")
+
+        self.request_info = {REQUEST: DATA_WHOLE_REQ}
+        self.request()
+        self.get_message()
+        self.power_consumption = self.recv_message
+
         # plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
         # plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
 

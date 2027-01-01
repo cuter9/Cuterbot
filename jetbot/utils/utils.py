@@ -202,6 +202,10 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
                 self.ack_info = {ACKNOWLEDGE: DATA_SAVE_ACK, "save status": save_status}
                 self.acknowledge()
 
+        if REQUEST in req_keys and _recv_req[REQUEST] == DATA_WHOLE_REQ:
+            # self.get_message()
+            self.ack_info = {ACKNOWLEDGE: DATA_WHOLE_ACK, "power consumption": self.power_consumption}
+            self.acknowledge()
 
     """
     def listen_request(self, change):

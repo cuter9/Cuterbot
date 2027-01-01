@@ -16,11 +16,13 @@ REQUEST = "request"
 SESSION_REQ = 11
 DATA_BACK_REQ = 12
 DATA_SAVE_REQ = 13
+DATA_WHOLE_ACK = 14
 
 ACKNOWLEDGE = "acknowledge"
 SESSION_ACK = 21
 DATA_BACK_ACK = 22
 DATA_SAVE_ACK = 23
+DATA_WHOLE_REQ = 24
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
@@ -57,8 +59,8 @@ class UnixSocketSession(HasTraits):
         self.port = self.parsed.port
         self.max_queue_size= max_queue_size
         self.in_data_queue = queue.Queue()
-        self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "overflow.jsonl")
-        self.recv_message = None
+        self.spill_path = None
+        self.recv_message = []
         self.request_info = None
         self.ack_info = None
         self.acknowledge = None
@@ -106,6 +108,7 @@ class UnixSocketSession(HasTraits):
             _conn, _ = self.sock.accept()
             self.session = _conn
 
+        self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "server_overflow.jsonl")
         self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
         self.recv_handle_threading.start()
 
@@ -128,6 +131,7 @@ class UnixSocketSession(HasTraits):
             self.sock.connect((self.hostname, self.port))
             self.session = self.sock
 
+        self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "client_overflow.jsonl")
         self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
         self.recv_handle_threading.start()
 
@@ -177,8 +181,11 @@ class UnixSocketSession(HasTraits):
 
     def get_message(self):
         """Non-blocking helper for any thread to read received dicts."""
+        if os.path.isfile(self.spill_path):
+            for line in open(self.spill_path):
+                self.recv_message = json.loads(line)
         try:
-            self.recv_message = self.in_data_queue.get_nowait()
+            self.recv_message.append(self.in_data_queue.get_nowait())
             logger.info(f"[Receiving Handler for {self.role}] New info is received for next Processing: {self.recv_message}")
             # print(f"[Receiving Handler for {self.role}] New info is received for next Processing:", self.recv_info)
             return self.recv_message
