@@ -179,7 +179,7 @@ class UnixSocketSession(HasTraits):
 
                 time.sleep(0.5)
 
-            logger.info(f"[Receiving Handler for {self.role}] Receiving Handler closed!")
+            logger.info(f"[Receiving Handler for {self.role}] Receiving Handler is closed!")
 
         except (OSError, json.JSONDecodeError) as e:
             logger.error(f"[Send Handler for {self.role}] Receiving data failed: {e}")
