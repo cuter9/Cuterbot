@@ -15,7 +15,7 @@ from jetbot import Camera, bgr8_to_jpeg
 from jetbot import Robot
 from jetbot.utils.model_selection import load_model, ClassifierPreprocessV1
 from jetbot.utils.unix_socket_utils import *
-
+# from jetbot.utils.unix_socket_utils import UnixSocketSession
 
 class RoadCruiser(HasTraits, UnixSocketSession):
     cruiser_model = Unicode(default_value='').tag(config=True)
@@ -40,9 +40,9 @@ class RoadCruiser(HasTraits, UnixSocketSession):
             value_trait=List(Float()),
         ),).tag(config=True)
 
-    def __init__(self, init_sensor_rc=False, **kwargs):
+    def __init__(self, init_sensor_rc=False, role='Client',  **kwargs):
         super().__init__(**kwargs)
-        UnixSocketSession.__init__(self, role='Client')
+        UnixSocketSession.__init__(self, role=role)
 
         self.cruiser_model_type_pth = None
         self.cruiser_model_pth = None

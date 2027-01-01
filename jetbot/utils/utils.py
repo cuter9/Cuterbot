@@ -189,25 +189,43 @@ class PowerStatsManager(HasTraits, UnixSocketSession):
         return "SAVED"
 
 
-    def listen_request(self):
+    @observe("instant_info")
+    def listen_request(self, change):
+        _recv_req = change['new']
+        # print(f"Received Request: {_recv_req}")
+        logger.info(f"Received Request : {_recv_req}")
+        req_keys = list(_recv_req.keys())
+        if REQUEST in req_keys and _recv_req[REQUEST] == DATA_BACK_REQ:
+            if "time_period" in req_keys:
+                self.publish_power_stats(_recv_req["time_period"])
+
+        if REQUEST in req_keys and _recv_req[REQUEST] == DATA_SAVE_REQ:
+            if "time_period" in req_keys:
+                save_status = self.save_power_stats(_recv_req["time_period"])
+                self.ack_info = {ACKNOWLEDGE: DATA_SAVE_ACK, "save status": save_status}
+                self.acknowledge()
+
+
+    """
+    def listen_request(self, change):
         # self.start_recv()
         while True:
-            if self.recv_info:
-                print(f"recv_info : {self.recv_info}")
-                logger.info(f"recv_info : {self.recv_info}")
-                req_keys = list(self.recv_info.keys())
-                if REQUEST in req_keys and self.recv_info[REQUEST] == DATA_BACK_REQ:
+            if self.recv_message:
+                # print(f"received message : {self.recv_message}")
+                logger.info(f"received message : {self.recv_message}")
+                req_keys = list(self.recv_message.keys())
+                if REQUEST in req_keys and self.recv_message[REQUEST] == DATA_BACK_REQ:
                     if "time_period" in req_keys:
-                        self.publish_power_stats(self.recv_info["time_period"])
+                        self.publish_power_stats(self.recv_message["time_period"])
 
-                if REQUEST in req_keys and self.recv_info[REQUEST] == DATA_SAVE_REQ:
+                if REQUEST in req_keys and self.recv_message[REQUEST] == DATA_SAVE_REQ:
                     if "time_period" in req_keys:
-                        save_status = self.save_power_stats(self.recv_info["time_period"])
+                        save_status = self.save_power_stats(self.recv_message["time_period"])
                         self.ack_info = {ACKNOWLEDGE: DATA_SAVE_ACK, "save status": save_status}
                         self.acknowledge()
 
             time.sleep(2)
-
+    """
 
 
 
