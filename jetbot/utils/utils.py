@@ -135,7 +135,6 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         self._thread.start()
 
         self.session_init()
-
         print("Thread for power record is started ")
 
     @observe("power_in")

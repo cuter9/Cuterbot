@@ -6,7 +6,7 @@ import time
 from urllib.parse import urlparse
 import threading
 import logging
-from traitlets import HasTraits, Dict, Unicode, List, Float, default
+from traitlets import HasTraits, Dict, Unicode, List, Float, default,Any
 
 # socket_path = "/sockets/app.sock"
 APP_HOST = os.getenv("APP_HOST", "unix:///sockets/app.sock")
@@ -32,6 +32,8 @@ logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(message)s',
                      ],)
 
 class UnixSocketSession(HasTraits):
+    instant_info = Any()
+    """
     instant_info = Dict(
         key_trait=Unicode(), value_trait=Dict(
             key_trait=Unicode(),
@@ -46,6 +48,7 @@ class UnixSocketSession(HasTraits):
             "CPU": {"start_time": [], "end_time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
             "GPU": {"start_time": [], "end_time": [], "avg_power":[], "max_power":[], "max_current":[], "min_voltage":[]},
         }
+    """
 
     def __init__(self, role: str = "Server", max_queue_size: int = 1000, *args, **kwargs):
         super().__init__(*args, **kwargs)

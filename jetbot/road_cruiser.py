@@ -185,8 +185,15 @@ class RoadCruiser(UnixSocketSession, HasTraits):
             print("The model can not be loaded, start stopping!")
             self.stop_rc()
 
+    def get_power_stats(self):
+        self.request_info = {REQUEST: DATA_WHOLE_REQ}
+        self.request()
+        self.get_message()
+        self.power_consumption = self.recv_message
+        
     def stop_rc(self):
         from jetbot.utils import plot_exec_time
+        self.get_power_stats()
         print("start stopping road cruiser!")
         self.capturer.unobserve_all()
         time.sleep(1.0)
@@ -206,11 +213,6 @@ class RoadCruiser(UnixSocketSession, HasTraits):
                        cruiser_model_str)
         plot_exec_time(self.execution_time_rc["controller"][1:], model_name,
                        "Controller")
-
-        self.request_info = {REQUEST: DATA_WHOLE_REQ}
-        self.request()
-        self.get_message()
-        self.power_consumption = self.recv_message
 
         # plot_exec_time(self.pwr_record.power_consumption["System"]["avg_power"][1:], model_name, "Average Power Consumption")
         # plot_exec_time(self.pwr_record.power_consumption["System"]["max_power"][1:], model_name, "Maximum Power Consumption")
