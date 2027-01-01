@@ -1,5 +1,7 @@
 JETBOT_CAMERA=${1:-opencv_gst_camera}
 
+# app_shared_sockets --> /var/lib/docker/volumes/app_shared_sockets
+
 sudo docker run -it -d \
     --restart always \
     --runtime nvidia \

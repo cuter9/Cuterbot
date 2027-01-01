@@ -6,6 +6,8 @@ if [[ -z "$JETBOT_JUPYTER_MEMORY_SWAP" ]]; then
 	export JETBOT_JUPYTER_MEMORY_SWAP=-1
 fi
 
+# app_shared_sockets --> /var/lib/docker/volumes/app_shared_sockets
+
 if [[ -z "$JETBOT_JUPYTER_MEMORY" ]]; then
 	sudo docker run -it -d \
 	    --restart always \

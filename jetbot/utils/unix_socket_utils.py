@@ -58,38 +58,23 @@ class UnixSocketSession(HasTraits):
         self.max_queue_size= max_queue_size
         self.in_data_queue = queue.Queue()
         self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "overflow.jsonl")
-        # self.recv_info = None
         self.recv_message = None
-        # self.conn = None
         self.request_info = None
         self.ack_info = None
         self.acknowledge = None
-        # self.listener_thread = None
-        # self.recv_threading = None
-        # self.send_thread = None
-        # self.server = None
-        # self.client = None
         self.send_lock = threading.Lock()  # Rule 1: Protects sendall()
-        # self.recv_queue = queue.Queue()
         self._closed = False
         self.out_data = None
         self.recv_handle_threading = None
         self.server_setup_threading = None
 
-
     def session_init(self):
         if self.role == "Server":
             self.server_setup_threading = threading.Thread(target=self.setup_server_session, daemon=True)
             self.server_setup_threading.start()
-            # self.master = self.server
-            # print(f"[Server Session SetUp] Server session setup is finished on socket --> {self.socket_path}")
-            # logger.info(f"[Session SetUp for {self.role}] Session setup is finished on socket --> {self.socket_path}")
 
         elif self.role == "Client":
             self.setup_client_session()
-            # self.master = self.client
-            # print(f"[Client Session SetUp] Client session setup is finished on socket --> {self.socket_path}")
-            # logger.info(f"[Session SetUp for {self.role}] Session setup is finished on socket --> {self.socket_path}")
 
     def setup_server_session(self):
         if self.scheme == "unix":
@@ -98,8 +83,7 @@ class UnixSocketSession(HasTraits):
                 os.remove(self.socket_path)
             except FileNotFoundError:
                 pass
-            # if os.path.exists(self.socket_path):
-            #    os.remove(self.socket_path)
+
             self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             # setup session for server
             self.sock.bind(self.socket_path)
@@ -147,28 +131,6 @@ class UnixSocketSession(HasTraits):
         self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
         self.recv_handle_threading.start()
 
-    """
-    def handle_receiving(self):
-        # Reads one complete JSON message from a connected client.
-        try:
-            with self.master.makefile("r", encoding="utf-8") as f:
-                for line in f:
-                    _info = json.loads(line)
-                    self.in_data_queue.put(_info)
-
-                logger.info(f"[Receiving Handler for {self.role}] Raw Data is received : {self.recv_info}")
-                print(f"[Receiving Handler for {self.role}] Raw Data is received: {self.recv_info}")
-
-        except (OSError, json.JSONDecodeError) as e:
-            # Safely ignore abrupt disconnects when sender closes the socket
-            logger.error(f"[Receiving Handler for {self.role}] Receieving data failed: {e}")
-            pass
-
-        finally:
-            self.close()
-    """
-
-
     def _spill_oldest_to_disk(self, batch_size_dump: int = 100):
         """Drains a batch of oldest messages to disk without dropping any data."""
         spilled = []
@@ -187,7 +149,6 @@ class UnixSocketSession(HasTraits):
                 f"[Receiving Handler for {self.role}] Queue full: dumped"
                 f" {len(spilled)} items to {self.spill_path}"
             )
-
 
     def handle_receiving(self):
         logger.info(f"[Receiving Handler for {self.role}] Receiving Handler is starting...")
@@ -269,6 +230,30 @@ class UnixSocketSession(HasTraits):
                 self.session.close()
             except OSError:
                 pass
+
+
+
+    """
+    def handle_receiving(self):
+        # Reads one complete JSON message from a connected client.
+        try:
+            with self.master.makefile("r", encoding="utf-8") as f:
+                for line in f:
+                    _info = json.loads(line)
+                    self.in_data_queue.put(_info)
+
+                logger.info(f"[Receiving Handler for {self.role}] Raw Data is received : {self.recv_info}")
+                print(f"[Receiving Handler for {self.role}] Raw Data is received: {self.recv_info}")
+
+        except (OSError, json.JSONDecodeError) as e:
+            # Safely ignore abrupt disconnects when sender closes the socket
+            logger.error(f"[Receiving Handler for {self.role}] Receieving data failed: {e}")
+            pass
+
+        finally:
+            self.close()
+    """
+
 
 
     """
