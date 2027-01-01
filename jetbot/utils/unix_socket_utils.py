@@ -111,6 +111,7 @@ class UnixSocketSession(HasTraits):
             _conn, _ = self.sock.accept()
             self.session = _conn
 
+        self._closed = False
         self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "server_overflow.jsonl")
         self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
         self.recv_handle_threading.start()
@@ -134,6 +135,7 @@ class UnixSocketSession(HasTraits):
             self.sock.connect((self.hostname, self.port))
             self.session = self.sock
 
+        self._closed = False
         self.spill_path = os.path.join("/", self.socket_path.split("/")[0], "client_overflow.jsonl")
         self.recv_handle_threading = threading.Thread(target=self.handle_receiving, daemon=True)
         self.recv_handle_threading.start()
