@@ -181,6 +181,7 @@ class UnixSocketSession(HasTraits):
                         if line.strip():
                             _info = json.loads(line)
                             self.instant_info = _info
+                            logger.info(f"[Receiving Handler for {self.role}] Data Received: {self.instant_info}")
                             # self.flag_receive_instant = not self.flag_receive_instant
                             self.in_data_queue.put(_info, timeout=0.5)
 
