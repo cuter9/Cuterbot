@@ -73,7 +73,6 @@ class UnixSocketSession(HasTraits):
         if self.role == "Server":
             self.server_setup_threading = threading.Thread(target=self.setup_server_session, daemon=True)
             self.server_setup_threading.start()
-            self.setup_server_session()
             # self.master = self.server
             # print(f"[Server Session SetUp] Server session setup is finished on socket --> {self.socket_path}")
             logger.info(f"[Server Session SetUp] Server session setup is finished on socket --> {self.socket_path}")
