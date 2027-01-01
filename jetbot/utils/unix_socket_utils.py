@@ -72,8 +72,7 @@ class UnixSocketSession(HasTraits):
         self.ack_info = None
         self.acknowledge = None
         self.send_lock = threading.Lock()  # Rule 1: Protects sendall()
-        self._closed_send = False
-        self._closed_recv = None
+        self._closed = False
         self.out_data = None
         self.recv_handle_threading = None
         self.server_setup_threading = None
@@ -229,7 +228,7 @@ class UnixSocketSession(HasTraits):
     def handle_receiving(self):
         logger.info(f"[Receiving Handler for {self.role}] Receiving Handler is starting...")
         try:
-            while not self._closed_recv:  # ✅ Stays in the exact same stack frame forever
+            while not self._closed:  # ✅ Stays in the exact same stack frame forever
                 if self.in_data_queue.full():
                     # self.get_message()
                     # If queue is full, dump oldest 100 items to disk instead of dropping them
@@ -238,7 +237,7 @@ class UnixSocketSession(HasTraits):
                 with self.session_recv.makefile("r", encoding="utf-8") as f:
                     logger.info(f"[Receiving Handler for {self.role}] Start Loading Received Data!")
                     for line in f:
-                        if self._closed_recv:
+                        if self._closed:
                             logger.info(f"[Receiving Handler for {self.role}] Receiving Handler is closed before reading!")
                             break
                         if line.strip():
@@ -274,7 +273,7 @@ class UnixSocketSession(HasTraits):
 
 
     def handle_sending(self):
-        if self._closed_send:
+        if self._closed:
             return False
 
         try:
@@ -287,7 +286,7 @@ class UnixSocketSession(HasTraits):
 
         except (OSError, json.JSONDecodeError) as e:
             logger.error(f"[Send Handler for {self.role}] Sending data failed: {e}")
-            self.close_session_send()
+            self.close_session()
             return False
 
 
@@ -301,38 +300,25 @@ class UnixSocketSession(HasTraits):
         self.handle_sending()
 
 
-    def close_session_send(self, wait: bool = True):
+    def close_session(self, wait: bool = True):
         """Unblocks the reader thread and optionally waits for it to finish."""
-        if not self._closed_send:
-            self._closed_send = True
+        if not self._closed:
+            self._closed = True
 
             try:
                 # shutdown() immediately wakes up blocked recv() across threads on Linux
                 self.session_send.shutdown(socket.SHUT_RDWR)
+                self.session_recv.shutdown(socket.SHUT_RDWR)
+
             except OSError:
                 pass
 
             try:
                 self.session_send.close()
-            except OSError:
-                pass
-
-
-    def close_session_recv(self, wait: bool = True):
-        """Unblocks the reader thread and optionally waits for it to finish."""
-        if not self._closed_recv:
-            self._closed_recv = True
-
-            try:
-                # shutdown() immediately wakes up blocked recv() across threads on Linux
-                self.session_recv.shutdown(socket.SHUT_RDWR)
-            except OSError:
-                pass
-
-            try:
                 self.session_recv.close()
             except OSError:
                 pass
+
 
     """
     def handle_receiving(self):
