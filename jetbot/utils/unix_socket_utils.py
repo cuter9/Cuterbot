@@ -51,9 +51,9 @@ class UnixSocketSession(HasTraits):
         }
     """
 
-    def __init__(self, role: str = "Server", max_queue_size: int = 1000, *args, **kwargs):
+    def __init__(self, max_queue_size: int = 1000, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.role = role
+        self.role = None
         self.sock = None
         self.session = None
         self.parsed = urlparse(APP_HOST)
@@ -77,7 +77,8 @@ class UnixSocketSession(HasTraits):
         self.instant_info = None
 
 
-    def session_init(self):
+    def session_init(self, role=None):
+        self.role = role
         if self.role == "Server":
             logger.info(f"[Initial Session SetUp for {self.role}] Start to initiate ...")
             self.server_setup_threading = threading.Thread(target=self.setup_server_session, daemon=True)

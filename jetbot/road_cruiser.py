@@ -37,8 +37,7 @@ class RoadCruiser(UnixSocketSession, HasTraits):
 
     def __init__(self, init_sensor_rc=False, **kwargs):
         super().__init__(**kwargs)
-        UnixSocketSession.__init__(self, role="Client")
-
+        # UnixSocketSession.__init__(self, role="Client")
 
         self.cruiser_model_type_pth = None
         self.cruiser_model_pth = None
@@ -66,7 +65,7 @@ class RoadCruiser(UnixSocketSession, HasTraits):
         self.device = None
         self.rc_is_loaded = True
 
-        self.session_init()
+        self.session_init(role='Client')
         self.instant_power_consumption = self.instant_info
         self.power_consumption = None
 

@@ -108,7 +108,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        UnixSocketSession.__init__(self, role='Server')
+        #UnixSocketSession.__init__(self, role='Server')
 
         self.system_in = pd.DataFrame(columns=COLS).astype(float)
         self.cpu = pd.DataFrame(columns=COLS).astype(float)
@@ -136,7 +136,7 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         self._thread = threading.Thread(target=self._run)
         self._thread.start()
 
-        self.session_init()
+        self.session_init(role='Server')
         print("Thread for power record is started ")
 
     @observe("power_in")
