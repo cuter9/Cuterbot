@@ -53,6 +53,7 @@ class UnixSocketSession(HasTraits):
 
     def __init__(self, max_queue_size: int = 1000, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
         self.role = None
         self.sock = None
         self.session = None
@@ -71,7 +72,7 @@ class UnixSocketSession(HasTraits):
         self.send_lock = threading.Lock()  # Rule 1: Protects sendall()
         self._closed = False
         self.out_data = None
-        self.recv_handle_threading = None
+        self.receiving_threading = None
         self.server_setup_threading = None
         self.receive_instant = True
         self.instant_info = None
@@ -118,6 +119,8 @@ class UnixSocketSession(HasTraits):
             _conn, _ = self.sock.accept()
             self.session = _conn
 
+        self.receiving_threading = threading.Thread(target=self.handle_receiving, daemon=True)
+        self.receiving_threading.start()
 
     def setup_client_session(self):
         # 1. Wait for the server's .sock file is released for session connection
