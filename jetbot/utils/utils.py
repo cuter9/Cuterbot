@@ -187,9 +187,9 @@ class PowerStatsManager(UnixSocketSession, HasTraits):
         return "SAVED"
 
 
-    @observe("flag_receive")
+    @observe("flag_received")
     def listen_request(self, change):
-        _flag_receive = change['new']
+        _flag_received = change['new']
         _recv_req = self.instant_info
         # print(f"Received Request: {_recv_req}")
         logger.info(f"[Power Stats Manager] {self.role} Received Request  : {_recv_req}")
