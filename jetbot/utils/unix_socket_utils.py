@@ -79,10 +79,12 @@ class UnixSocketSession(HasTraits):
 
     def session_init(self):
         if self.role == "Server":
+            logger.info(f"[Initial Session SetUp for {self.role}] Start to initiate ...")
             self.server_setup_threading = threading.Thread(target=self.setup_server_session, daemon=True)
             self.server_setup_threading.start()
 
         elif self.role == "Client":
+            logger.info(f"[Initial Session SetUp for {self.role}] Start to initiate ...")
             self.setup_client_session()
 
 
