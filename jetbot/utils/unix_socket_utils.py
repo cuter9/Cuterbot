@@ -122,18 +122,29 @@ class UnixSocketSession(HasTraits):
         while not os.path.exists(self.socket_path):
             time.sleep(0.5)
 
-        if self.scheme == "unix":
-            self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-            # setup client session
-            self.sock.connect(self.socket_path)
-            self.session = self.sock
-            # print(f"[Client Session SetUp] Client session is setup on socket --> {self.socket_path}")
-            logger.info(f"[Session SetUp for {self.role}] Client session is setup on socket --> {self.socket_path}")
-        else:
-            self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            # setup client session
-            self.sock.connect((self.hostname, self.port))
-            self.session = self.sock
+        for attempts in range(1, 101):
+            try:
+                if self.scheme == "unix":
+                    self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    # setup client session
+                    self.sock.connect(self.socket_path)
+                    self.session = self.sock
+                    # print(f"[Client Session SetUp] Client session is setup on socket --> {self.socket_path}")
+                    logger.info(f"[Session SetUp for {self.role}] Client session is setup on socket --> {self.socket_path}")
+                else:
+                    self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                    # setup client session
+                    self.sock.connect((self.hostname, self.port))
+                    self.session = self.sock
+                return
+
+            except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
+                print(f"[Client] Attempt {attempts}/100 failed ({e}), retrying in 1s...")
+                time.sleep(1)
+
+        raise ConnectionError(
+            f"[Client] Failed to connect after 100 attempts: {self.socket_path}"
+        )
 
 
     def _spill_oldest_to_disk(self, batch_size_dump: int = 100):
