@@ -122,6 +122,7 @@ class UnixSocketSession(HasTraits):
         self.receiving_threading = threading.Thread(target=self.handle_receiving, daemon=True)
         self.receiving_threading.start()
 
+
     def setup_client_session(self):
         # 1. Wait for the server's .sock file is released for session connection
         while not os.path.exists(self.socket_path):
@@ -226,14 +227,15 @@ class UnixSocketSession(HasTraits):
 
         try:
             # print(f"[Send Handler for {self.role}] The data to be sent {self.out_data}")
-            logger.error(f"[Send Handler for {self.role}] The data to be sent : {self.out_data}")
+            logger.error(f"[Send Handler for {self.role}] The Data To Be Sent: {self.out_data}")
             # for list of float data, e.g.  floats = [3.14, 2.718, 1.618, 99.95]
             payload = (json.dumps(self.out_data) + "\n").encode("utf-8")
             with self.send_lock:
                 self.session.sendall(payload)
+            logger.error(f"[Send Handler for {self.role}] The Data Has Been Sent: {self.out_data}")
 
         except (OSError, json.JSONDecodeError) as e:
-            logger.error(f"[Send Handler for {self.role}] Sending data failed: {e}")
+            logger.error(f"[Send Handler for {self.role}] Sending Data Failed: {e}")
             self.close_session()
             return False
 
