@@ -32,8 +32,8 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s',
                      ],)
 
 class UnixSocketSession(HasTraits):
-    # flag_receive_instant = Bool(default_value=False).tag(config=True)
-    instant_info = Any()
+    flag_received = Bool(default_value=False).tag(config=True)
+    # instant_info = Any()
     """
     instant_info = Dict(
         key_trait=Unicode(), value_trait=Dict(
@@ -53,7 +53,6 @@ class UnixSocketSession(HasTraits):
 
     def __init__(self, role: str = "Server", max_queue_size: int = 1000, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
         self.role = role
         self.sock = None
         self.session = None
@@ -139,7 +138,7 @@ class UnixSocketSession(HasTraits):
                 return
 
             except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
-                print(f"[Client] Attempt {attempts}/100 failed ({e}), retrying in 1s...")
+                logger.info(f"[Client] Attempt {attempts}/100 failed ({e}), retrying in 1s...")
                 time.sleep(1)
 
         raise ConnectionError(
@@ -185,6 +184,7 @@ class UnixSocketSession(HasTraits):
                             _info = json.loads(line)
                             self.instant_info = _info
                             logger.info(f"[Receiving Handler for {self.role}] Data Received: {self.instant_info}")
+                            self.flag_received = not self.flag_received
                             # self.flag_receive_instant = not self.flag_receive_instant
                             self.in_data_queue.put(_info, timeout=0.5)
 
