@@ -145,7 +145,7 @@ class UnixSocketSession(HasTraits):
                 time.sleep(1)
 
         raise ConnectionError(
-            f"[Session SetUp for {self.role}] Failed to connect after 100 attempts: {self.socket_path}"
+            f"[Session SetUp for {self.role}] Failed to connect Server after 100 attempts: {self.socket_path}"
         )
 
 
