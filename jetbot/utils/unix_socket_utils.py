@@ -141,11 +141,11 @@ class UnixSocketSession(HasTraits):
                 return
 
             except (socket.error, FileNotFoundError, ConnectionRefusedError) as e:
-                logger.info(f"[Client] Attempt {attempts}/100 failed ({e}), retrying in 1s...")
+                logger.info(f"[Session SetUp for {self.role}] Attempt {attempts}/100 failed ({e}), retrying in 1s...")
                 time.sleep(1)
 
         raise ConnectionError(
-            f"[Client] Failed to connect after 100 attempts: {self.socket_path}"
+            f"[Session SetUp for {self.role}] Failed to connect after 100 attempts: {self.socket_path}"
         )
 
 
