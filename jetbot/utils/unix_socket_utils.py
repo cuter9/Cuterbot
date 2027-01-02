@@ -203,7 +203,8 @@ class UnixSocketSession(HasTraits):
 
     def get_message(self):
         """Non-blocking helper for any thread to read received dicts."""
-        if os.path.isfile(self.spill_path):
+        # if os.path.isfile(self.spill_path):
+        if os.path.exists(self.spill_path):
             for line in open(self.spill_path):
                 self.recv_message.append(json.loads(line))
         try:
